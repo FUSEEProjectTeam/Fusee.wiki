@@ -1,4 +1,4 @@
-[[http://webuser.hs-furtwangen.de/~mch/Fusee/FuseeLogo.png|width=240px]]
+[[http://webuser.hs-furtwangen.de/~mch/Fusee/FuseeLogo360.png]]
 
 == What is Fusee? ==
 
