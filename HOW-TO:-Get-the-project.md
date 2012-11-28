@@ -1,4 +1,4 @@
-Some of you might be unfamiliar with the git procedure. Here is some help to get the Project with its submodules (currently one).
+Some of you might be unfamiliar with the git procedure. Here is some help to get Fusee with its submodules (currently one).
 
 Beforhand you should have installed a Git tool,  (You can get it here: http://git-scm.com/) Use the Git Bash to do the following:
 
