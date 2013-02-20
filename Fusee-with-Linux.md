@@ -15,7 +15,7 @@ To get them via apt-get take a look at [badgerports](http://badgerports.org/) fi
 
 ## Fusee
 
-We recommend to install [Git](http://wiki.ubuntuusers.de/Git) and clone our Fusee repository and the submodule ([HowTo](https://github.com/FUSEEProjectTeam/Fusee/wiki/HOW-TO:-Get-the-project)). Then open Engine.sln with MonoDevelop and you're ready to go. If you don't know where to start, take a look at our HowTo.
+We recommend to install [Git](http://wiki.ubuntuusers.de/Git) and clone our Fusee repository and the submodule ([HowTo](https://github.com/FUSEEProjectTeam/Fusee/wiki/HOW-TO:-Get-the-project)). In MonoDevelop go to the settings and choose MSBuild/XBuild as the build tool. Then open Engine.sln and you're ready to go. If you don't know where to start, take a look at our HowTo.
 
 ## Limitations
 
