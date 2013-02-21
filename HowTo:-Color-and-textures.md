@@ -1,4 +1,4 @@
-Set a variable from type IShaderParam for each color respectively texture. And set variables for each of your objects from type ImageData and ITexture. Load the Image data for each ImageData variable. Create the Images in the ITexture Variable. Now you can map it on objects and render the meshs.
+Set a variable from type IShaderParam for each color respectively texture. And set variables for each of your models from type ImageData and ITexture. Load the Image data for each ImageData variable. Create the Images in the ITexture Variable. Now you can map it on models and render the meshs.
 
 > Samplecode:
 > protected IShaderParam VColorParam;
