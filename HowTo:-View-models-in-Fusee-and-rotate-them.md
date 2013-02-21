@@ -1,4 +1,4 @@
-For the movement, you need variables for the angles of your Object. You need one for save the speed and the damping. And one for the rotationspeed. Set variables from type mesh for each object. Manupalate the variable for the anglespeed and add it to the angle. Call this Values in a matrix for the coordinates. It’s a variable with float4x4 as type. Create an object variable as float4x4 and fill it with a multiply by a rotation matrix and the transalition matrix. Manupulate the angles with mousemovement.
+For the movement, you need variables for the angles of your model. You need one for save the speed and the damping. And one for the rotationspeed. Set variables from type mesh for each model. Manupalate the variable for the anglespeed and add it to the angle. Call this Values in a matrix for the coordinates. It’s a variable with float4x4 as type. Create an model variable as float4x4 and fill it with a multiply by a rotation matrix and the transalition matrix. Manupulate the angles with mousemovement.
 
 
 
