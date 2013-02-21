@@ -6,7 +6,7 @@ For the visualization you need a Pixel Shader and a Vertex Shader. Programm the 
 > #version 120
 
 > /* Copies incoming vertex color without change.
-> _* Applies the transformation matrix to vertex position.
+>  Applies the transformation matrix to vertex position.
 > */
 
 > attribute vec2 fuUV;
