@@ -4,18 +4,37 @@ This article will give you an overview on how to develop with Fusee on Ubuntu 12
 
 ### Packages
 
-You will need these two packages:
+You'll need these two packages:
 
 - mono-complete
 - monodevelop
 
-To get them via apt-get take a look at [badgerports](http://badgerports.org/) first, then use:
+_**badgerports**_
+
+This is probably the most convenient way to start with Fusee. These packages have been tested on Ubuntu 12.04 and they should work without any problems. To get mono 2.10.8.1 and MonoDevelop 3.0.3.2 on Ubuntu 12.04 via apt-get take a look at [badgerports](http://badgerports.org/), then use:
 
 ``sudo apt-get install mono-complete monodevelop``
 
-### Source
+_**meebey**_
 
-The badgerports might be outdated. You can use [this script](https://github.com/nathanb/iws-snippets/blob/master/mono-install-scripts/ubuntu/install_mono-master.sh) by nathanb to fetch all necessary sources from GitHub and to build the most recent version of mono. Take a look at his [other scripts](https://github.com/nathanb/iws-snippets/tree/master/mono-install-scripts/ubuntu) for doing the same with MonoDevelop (however, you have to modify the scripts to get the most recent version).
+A more recent version of mono (3.0) is available with [these preview packages](https://www.meebey.net/posts/mono_3.0_preview_debian_ubuntu_packages/). Add this line to your /etc/apt/sources.list:
+
+``deb http://debian.meebey.net/experimental/mono /``
+
+Then use:
+
+``sudo apt-get update``
+
+``sudo apt-get install mono-complete``
+
+However, you'll still need MonoDevelop from badgerports (see above).
+### Sources
+
+badgerports and meebey might be outdated. You can use [this script](https://github.com/firegrass/mono-installer-script/blob/master/mono_build.sh) by Patrick McEvoy to fetch all necessary sources with [Git](http://wiki.ubuntuusers.de/Git) and to build the most recent version of mono and MonoDevelop. Download the script, then use:
+
+``./mono_build.sh -v master -a``
+
+_Warning: Building from sources will probably fail. This hasn't been tested! You shouldn't do that if you don't know what you're doing._
 
 ## Fusee
 
