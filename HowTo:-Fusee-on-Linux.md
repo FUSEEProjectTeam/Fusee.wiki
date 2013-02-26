@@ -23,15 +23,22 @@ A more recent version of mono (3.0) is available with [these preview packages](h
 
 Then use:
 
-`sudo apt-get update`
-
-`sudo apt-get install mono-complete`
+    sudo apt-get update
+    sudo apt-get install mono-complete
 
 However, you'll still need MonoDevelop from badgerports (see above).
 
 ### Sources
 
-badgerports and meebey might be outdated. Install mono and MonoDevelop as shown above. Then follow [this guide](http://forums.osgrid.org/viewtopic.php?f=14&t=4625) to update mono to the most recent version on GitHub. Type `mono --version` afterwards for more information.
+badgerports and meebey might be outdated. Install mono and MonoDevelop as shown above. Then update mono to the most recent version on GitHub and restart. For more information check the official [README](https://github.com/mono/mono/blob/master/README).
+
+    sudo -s
+    apt-get install libpng3 libpng3-dev libtool libjpeg8 libjpeg8-dev libtiff5 libtiff5-dev libexif12 libexif-dev libgif4 libgif-dev libpango1.0-0 libpango1.0-dev libatk1.0-0 libatk1.0-dev libgtk-3-0 libgtk-3-dev gtk-sharp2 bison automake autoconf make gcc build-essential xorg-dev libfreetype6 libfontconfig libfontconfig-dev gettext libglib2.0-dev git mono-complete
+    cd /opt
+    git clone https://github.com/mono/mono.git
+    cd mono
+    ./autogen.sh --prefix=/usr/local
+    make
 
 _Warning: Compiling from sources might fail. This hasn't been tested! You shouldn't do that if you don't know what you're doing._
 
