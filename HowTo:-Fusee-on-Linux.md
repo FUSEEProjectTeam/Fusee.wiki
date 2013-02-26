@@ -40,9 +40,15 @@ _Warning: Compiling from sources might fail. This hasn't been tested! You should
 
 _either: **mono-project.com**_
 
-    wget http://download.mono-project.com/sources/mono/mono-3.0.4.tar.gz
-    tar zxvf mono-3.0.4.tar.gz
+    wget http://download.mono-project.com/sources/mono/mono-3.0.4.tar.bz2
+    tar zxvf mono-3.0.4.tar.bz2
     cd mono-3.0.4
+    ./configure --prefix=/usr/local
+    make && make install
+
+    wget http://download.mono-project.com/sources/monodevelop/monodevelop-4.0.tar.bz2
+    tar zxvf monodevelop-4.0.tar.bz2
+    cd monodevelop-4.0
     ./configure --prefix=/usr/local
     make && make install
 
@@ -51,6 +57,11 @@ _or: **GitHub**_
     apt-get install git
     git clone https://github.com/mono/mono.git mono-master
     cd mono-master
+    ./autogen.sh --prefix=/usr/local
+    make && make install
+
+    git clone https://github.com/mono/monodevelop.git monodevelop-master
+    cd monodevelop-master
     ./autogen.sh --prefix=/usr/local
     make && make install
 
