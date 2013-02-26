@@ -15,7 +15,7 @@ To get them via apt-get take a look at [badgerports](http://badgerports.org/) fi
 
 ### Source
 
-The badgerports might be outdated. You can take [this script](https://github.com/nathanb/iws-snippets/blob/master/mono-install-scripts/ubuntu/install_mono-master.sh) by nathanb to fetch all necessary sources from GitHub and to build the most recent version of mono. Take a look at his [other scripts](https://github.com/nathanb/iws-snippets/tree/master/mono-install-scripts/ubuntu) for doing the same with MonoDevelop (however, you have to modify the scripts to get the most recent version).
+The badgerports might be outdated. You can use [this script](https://github.com/nathanb/iws-snippets/blob/master/mono-install-scripts/ubuntu/install_mono-master.sh) by nathanb to fetch all necessary sources from GitHub and to build the most recent version of mono. Take a look at his [other scripts](https://github.com/nathanb/iws-snippets/tree/master/mono-install-scripts/ubuntu) for doing the same with MonoDevelop (however, you have to modify the scripts to get the most recent version).
 
 ## Fusee
 
