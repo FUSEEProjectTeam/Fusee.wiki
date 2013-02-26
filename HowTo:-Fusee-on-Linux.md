@@ -30,17 +30,29 @@ However, you'll still need MonoDevelop from badgerports (see above).
 
 ### Sources
 
-badgerports and meebey might be outdated. Install mono and MonoDevelop as shown above. Then update mono to the most recent version on GitHub and restart. For more information check the official [README](https://github.com/mono/mono/blob/master/README).
-
-    sudo -s
-    apt-get install libpng3 libpng3-dev libtool libjpeg8 libjpeg8-dev libtiff5 libtiff5-dev libexif12 libexif-dev libgif4 libgif-dev libpango1.0-0 libpango1.0-dev libatk1.0-0 libatk1.0-dev libgtk-3-0 libgtk-3-dev gtk-sharp2 bison automake autoconf make gcc build-essential xorg-dev libfreetype6 libfontconfig libfontconfig-dev gettext libglib2.0-dev git mono-complete
-    cd /opt
-    git clone https://github.com/mono/mono.git
-    cd mono
-    ./autogen.sh --prefix=/usr/local
-    make
+badgerports and meebey might be outdated. Install mono and MonoDevelop as shown above. Then update mono to the most recent version on [mono-project.com](http://download.mono-project.com/sources/mono/) or [GitHub](https://github.com/mono/mono) and restart. For more information check the official [README](https://github.com/mono/mono/blob/master/README).
 
 _Warning: Compiling from sources might fail. This hasn't been tested! You shouldn't do that if you don't know what you're doing._
+
+    sudo -s
+    apt-get install gcc g++ bison gettext automake autoconf make mono-complete monodevelop
+    cd /usr/local/src
+
+_either: **mono-project.com**_
+
+    wget http://download.mono-project.com/sources/mono/mono-3.0.4.tar.gz
+    tar zxvf mono-3.0.4.tar.gz
+    cd mono-3.0.4
+    ./configure --prefix=/usr/local
+    make && make install
+
+_or: **GitHub**_
+
+    apt-get install git
+    git clone https://github.com/mono/mono.git mono-master
+    cd mono-master
+    ./autogen.sh --prefix=/usr/local
+    make && make install
 
 ## Fusee
 
