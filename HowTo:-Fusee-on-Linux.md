@@ -38,21 +38,21 @@ _Warning: Compiling from sources might fail. This hasn't been tested! You should
     apt-get install gcc g++ bison gettext automake autoconf make mono-complete monodevelop
     cd /usr/local/src
 
-_either: **mono-project.com**_
+_either: **mono-project.com**_ (stable)
 
     wget http://download.mono-project.com/sources/mono/mono-3.0.4.tar.bz2
-    tar zxvf mono-3.0.4.tar.bz2
+    tar --bzip2 -xvf mono-3.0.4.tar.bz2
     cd mono-3.0.4
     ./configure --prefix=/usr/local
     make && make install
 
     wget http://download.mono-project.com/sources/monodevelop/monodevelop-4.0.tar.bz2
-    tar zxvf monodevelop-4.0.tar.bz2
+    tar --bzip2 -xvf monodevelop-4.0.tar.bz2
     cd monodevelop-4.0
     ./configure --prefix=/usr/local
     make && make install
 
-_or: **GitHub**_
+_or: **GitHub**_ (unstable)
 
     apt-get install git
     git clone https://github.com/mono/mono.git mono-master
