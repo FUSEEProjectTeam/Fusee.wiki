@@ -23,18 +23,17 @@ A more recent version of mono (3.0) is available with [these preview packages](h
 
 Then use:
 
-``sudo apt-get update``
+`sudo apt-get update`
 
-``sudo apt-get install mono-complete``
+`sudo apt-get install mono-complete`
 
 However, you'll still need MonoDevelop from badgerports (see above).
+
 ### Sources
 
-badgerports and meebey might be outdated. You can use [this script](https://github.com/firegrass/mono-installer-script/blob/master/mono_build.sh) by Patrick McEvoy to fetch all necessary sources with [Git](http://wiki.ubuntuusers.de/Git) and to build the most recent version of mono and MonoDevelop. Download the script, then use:
+badgerports and meebey might be outdated. Install mono and MonoDevelop as shown above. Then follow [this guide](http://forums.osgrid.org/viewtopic.php?f=14&t=4625) to update mono to the most recent version on GitHub. Type `mono --version` afterwards for more information.
 
-``./mono_build.sh -v master -a``
-
-_Warning: Building from sources will probably fail. This hasn't been tested! You shouldn't do that if you don't know what you're doing._
+_Warning: Compiling from sources might fail. This hasn't been tested! You shouldn't do that if you don't know what you're doing._
 
 ## Fusee
 
@@ -43,4 +42,3 @@ We recommend to install [Git](http://wiki.ubuntuusers.de/Git) and clone our Fuse
 ### Limitations
 
 Unfortunately, it's not possible to use JSIL for translating your source to a web application yet.
-
