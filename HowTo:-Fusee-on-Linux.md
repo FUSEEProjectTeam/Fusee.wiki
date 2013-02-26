@@ -35,17 +35,18 @@ badgerports and meebey might be outdated. Install mono and MonoDevelop as shown 
 _Warning: Compiling from sources might fail. This hasn't been tested! You shouldn't do that if you don't know what you're doing._
 
     sudo -s
-    apt-get install gcc g++ bison gettext automake autoconf make mono-complete monodevelop
-    cd /usr/local/src
-
+    apt-get install libpng3 libpng3-dev libtool libtiff4 libtiff4-dev libexif12 libexif-dev libgif4 libgif-dev libpango1.0-dev libatk1.0-dev libgtk-3-0 libgtk-3-dev bison automake autoconf make gcc gtk-sharp2 build-essential xorg-dev libfreetype6 libfontconfig libfontconfig-dev gettext libglib2.0-dev git mono-complete libjpeg-dev libjpeg8-dev libjpeg-turbo8-dev
+    
 _either: **mono-project.com**_ (stable)
 
+    cd /usr/local/src
     wget http://download.mono-project.com/sources/mono/mono-3.0.4.tar.bz2
     tar --bzip2 -xvf mono-3.0.4.tar.bz2
     cd mono-3.0.4
     ./configure --prefix=/usr/local
     make && make install
 
+    cd /usr/local/src
     wget http://download.mono-project.com/sources/monodevelop/monodevelop-4.0.tar.bz2
     tar --bzip2 -xvf monodevelop-4.0.tar.bz2
     cd monodevelop-4.0
