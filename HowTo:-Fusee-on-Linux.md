@@ -11,13 +11,13 @@ You'll need these two packages:
 
 _**badgerports**_
 
-This is probably the most convenient way to start with Fusee. These packages have been tested on Ubuntu 12.04 and they should work without any problems. To get mono 2.10.8.1 and MonoDevelop 3.0.3.2 on Ubuntu 12.04 via apt-get take a look at [badgerports](http://badgerports.org/), then use:
+This is probably the most convenient way to start with Fusee. These packages have been tested on Ubuntu 12.04 and they should work without any problems (the cross compiler JSIL won't work, though). To get mono 2.10.8.1 and MonoDevelop 3.0.3.2 on Ubuntu 12.04 via apt-get take a look at [badgerports](http://badgerports.org/), then use:
 
 ``sudo apt-get install mono-complete monodevelop``
 
 _**meebey**_
 
-A more recent version of mono (3.0) is available with [these preview packages](https://www.meebey.net/posts/mono_3.0_preview_debian_ubuntu_packages/). Add this line to your /etc/apt/sources.list:
+A more recent version of mono (3.0) is available with [these preview packages](https://www.meebey.net/posts/mono_3.0_preview_debian_ubuntu_packages/). This version is necessary if you want to translate your source code to a web application with JSIL. Add this line to your /etc/apt/sources.list:
 
 ``deb http://debian.meebey.net/experimental/mono /``
 
@@ -69,7 +69,3 @@ _or: **GitHub**_ (unstable)
 ## Fusee
 
 We recommend to install [Git](http://wiki.ubuntuusers.de/Git) and clone our Fusee repository and the submodule ([HowTo](https://github.com/FUSEEProjectTeam/Fusee/wiki/HOW-TO:-Get-the-project)). In MonoDevelop go to the settings and choose MSBuild/XBuild as the build tool. Then open Engine.sln and you're ready to go. If you don't know where to start, take a look at our HowTo.
-
-### Limitations
-
-Unfortunately, it's not possible to use JSIL for translating your source to a web application yet.
