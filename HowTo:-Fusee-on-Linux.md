@@ -4,67 +4,56 @@ This article will give you an overview on how to develop with Fusee on Ubuntu 12
 
 ### Packages
 
-You'll need these two packages:
+This is probably the most convenient way to start with Fusee. It has been tested on Ubuntu 12.04 and should work without any problems. You'll need two packages:
 
 - mono-complete
 - monodevelop
 
-_**badgerports**_
+To get mono 2.10.8.1 and MonoDevelop 3.0.3.2 on Ubuntu 12.04 via apt-get we can use the repository [badgerports](http://badgerports.org/). However, as mono 2.10.81 is too old to work with JSIL, you wouldn't be able to translate your source code to a web application. So we additionally need the [experimental mono 3.0 package](https://www.meebey.net/posts/mono_3.0_preview_debian_ubuntu_packages/) by meebey.
 
-This is probably the most convenient way to start with Fusee. These packages have been tested on Ubuntu 12.04 and they should work without any problems (the cross compiler JSIL won't work, though). To get mono 2.10.8.1 and MonoDevelop 3.0.3.2 on Ubuntu 12.04 via apt-get take a look at [badgerports](http://badgerports.org/), then use:
+    sudo sh -c 'echo "deb http://badgerports.org precise main" >> /etc/apt/sources.list.d/mono.list
+    sudo sh -c 'echo "deb http://debian.meebey.net/experimental/mono /" >> /etc/apt/sources.list.d/mono.list
 
-``sudo apt-get install mono-complete monodevelop``
-
-_**meebey**_
-
-A more recent version of mono (3.0) is available with [these preview packages](https://www.meebey.net/posts/mono_3.0_preview_debian_ubuntu_packages/). This version is necessary if you want to translate your source code to a web application with JSIL. Add this line to your /etc/apt/sources.list:
-
-``deb http://debian.meebey.net/experimental/mono /``
-
-Then use:
+    gpg --keyserver subkeys.pgp.net --recv 0E1FAD0C
+    gpg --export --armor 0E1FAD0C | sudo apt-key add -
 
     sudo apt-get update
-    sudo apt-get install mono-complete
+    sudo apt-get install mono-complete monodevelop 
 
-However, you'll still need MonoDevelop from badgerports (see above).
+Now you're ready to go.
 
 ### Sources
 
-badgerports and meebey might be outdated. Install mono and MonoDevelop as shown above. Then update mono to the most recent version on [mono-project.com](http://download.mono-project.com/sources/mono/) or [GitHub](https://github.com/mono/mono) and restart. For more information check the official [README](https://github.com/mono/mono/blob/master/README).
+_Warning: Compiling from sources might fail. This hasn't been tested! Skip if you don't know what you're doing._
 
-_Warning: Compiling from sources might fail. This hasn't been tested! You shouldn't do that if you don't know what you're doing._
+badgerports and meebey might be outdated. Install mono and MonoDevelop as shown above. Then update mono to the most recent version on [mono-project.com](http://download.mono-project.com/sources/mono/) or [GitHub](https://github.com/mono/mono) and restart. For more information check the official [README](https://github.com/mono/mono/blob/master/README).
+    
+_either: **mono-project.com**_ _(stable)_
 
     sudo -s
-    apt-get install libpng3 libpng3-dev libtool libtiff4 libtiff4-dev libexif12 libexif-dev libgif4 libgif-dev libpango1.0-dev libatk1.0-dev libgtk-3-0 libgtk-3-dev bison automake autoconf make gcc gtk-sharp2 build-essential xorg-dev libfreetype6 libfontconfig libfontconfig-dev gettext libglib2.0-dev mono-complete libjpeg-dev libjpeg8-dev libjpeg-turbo8-dev
-    
-_either: **mono-project.com**_ (stable)
+    apt-get install mono-complete bison automake autoconf make gcc build-essential xorg-dev gettext
 
     cd /usr/local/src
     wget http://download.mono-project.com/sources/mono/mono-3.0.4.tar.bz2
     tar --bzip2 -xvf mono-3.0.4.tar.bz2
+
     cd mono-3.0.4
     ./configure --prefix=/usr
     make && make install
 
+_or: **GitHub**_ _(unstable)_
+
+    sudo -s
+    apt-get install mono-complete bison automake autoconf make gcc build-essential xorg-dev gettext git
+
     cd /usr/local/src
-    wget http://download.mono-project.com/sources/monodevelop/monodevelop-4.0.tar.bz2
-    tar --bzip2 -xvf monodevelop-4.0.tar.bz2
-    cd monodevelop-4.0
-    ./configure --prefix=/usr
-    make && make install
-
-_or: **GitHub**_ (unstable)
-
-    apt-get install git
     git clone https://github.com/mono/mono.git mono-master
+
     cd mono-master
     ./autogen.sh --prefix=/usr
     make && make install
 
-    git clone https://github.com/mono/monodevelop.git monodevelop-master
-    cd monodevelop-master
-    ./autogen.sh --prefix=/usr
-    make && make install
+Updating MonoDevelop is possible but too complex for this article. If you're still interested, take a look at MonoDevelop on [mono-project.com](http://download.mono-project.com/sources/monodevelop/) or on [GitHub](https://github.com/mono/monodevelop.git) and at the required dependencies [gnome-sharp](https://github.com/mono/gnome-sharp) and [gtk-sharp](https://github.com/mono/gtk-sharp).
 
 ## Fusee
 
