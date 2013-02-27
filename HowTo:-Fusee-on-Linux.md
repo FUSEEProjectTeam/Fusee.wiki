@@ -31,7 +31,7 @@ badgerports and meebey might be outdated. Install mono and MonoDevelop as shown 
 _either: **mono-project.com**_ _(stable)_
 
     sudo -s
-    apt-get install mono-complete bison automake autoconf make gcc build-essential xorg-dev gettext
+    apt-get install mono-complete bison automake autoconf make libtool gcc build-essential xorg-dev gettext
 
     cd /usr/local/src
     wget http://download.mono-project.com/sources/mono/mono-3.0.5.tar.bz2
@@ -44,7 +44,7 @@ _either: **mono-project.com**_ _(stable)_
 _or: **GitHub**_ _(unstable)_
 
     sudo -s
-    apt-get install mono-complete bison automake autoconf make gcc build-essential xorg-dev gettext git
+    apt-get install mono-complete bison automake autoconf make libtool gcc build-essential xorg-dev gettext git
 
     cd /usr/local/src
     git clone https://github.com/mono/mono.git mono-master
