@@ -34,10 +34,10 @@ _either: **mono-project.com**_ _(stable)_
     apt-get install mono-complete bison automake autoconf make gcc build-essential xorg-dev gettext
 
     cd /usr/local/src
-    wget http://download.mono-project.com/sources/mono/mono-3.0.4.tar.bz2
-    tar --bzip2 -xvf mono-3.0.4.tar.bz2
+    wget http://download.mono-project.com/sources/mono/mono-3.0.5.tar.bz2
+    tar --bzip2 -xvf mono-3.0.5.tar.bz2
 
-    cd mono-3.0.4
+    cd mono-3.0.5
     ./configure --prefix=/usr
     make && make install
 
