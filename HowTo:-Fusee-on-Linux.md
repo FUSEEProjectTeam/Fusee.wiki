@@ -9,7 +9,7 @@ This is probably the most convenient way to start with Fusee. It has been tested
 - mono-complete
 - monodevelop
 
-To get mono 2.10.8.1 and MonoDevelop 3.0.3.2 on Ubuntu 12.04 via apt-get we can use the repository [badgerports](http://badgerports.org/). However, as mono 2.10.81 is too old to work with JSIL, you wouldn't be able to translate your source code to a web application. So we additionally need the [experimental mono 3.0 package](https://www.meebey.net/posts/mono_3.0_preview_debian_ubuntu_packages/) by meebey.
+To get mono 2.10.8.1 and MonoDevelop 3.0.3.2 on Ubuntu 12.04 via apt-get you can use the repository [badgerports](http://badgerports.org/). However, as mono 2.10.81 is too old to work with JSIL, you wouldn't be able to translate your source code to a web application. So you additionally need the [experimental mono 3.0 package](https://www.meebey.net/posts/mono_3.0_preview_debian_ubuntu_packages/) by meebey.
 
     sudo sh -c 'echo "deb http://badgerports.org precise main" >> /etc/apt/sources.list.d/mono.list
     sudo sh -c 'echo "deb http://debian.meebey.net/experimental/mono /" >> /etc/apt/sources.list.d/mono.list
