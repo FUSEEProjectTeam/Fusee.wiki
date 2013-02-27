@@ -14,7 +14,7 @@ To get mono 2.10.8.1 and MonoDevelop 3.0.3.2 on Ubuntu 12.04 via apt-get you can
     sudo sh -c 'echo "deb http://badgerports.org precise main" >> /etc/apt/sources.list.d/mono.list'
     sudo sh -c 'echo "deb http://debian.meebey.net/experimental/mono /" >> /etc/apt/sources.list.d/mono.list'
 
-    gpg --keyserver subkeys.pgp.net --recv 0E1FAD0C
+    gpg --keyserver pgpkeys.mit.edu --recv 0E1FAD0C
     gpg --export --armor 0E1FAD0C | sudo apt-key add -
 
     sudo apt-get update
