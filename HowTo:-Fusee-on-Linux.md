@@ -38,7 +38,7 @@ _either: **mono-project.com**_ _(stable)_
     tar --bzip2 -xvf mono-3.0.5.tar.bz2
 
     cd mono-3.0.5
-    ./configure --prefix=/usr
+    ./configure --prefix=`pkg-config --variable=prefix mono`
     make && make install
 
 _or: **GitHub**_ _(unstable)_
@@ -50,7 +50,7 @@ _or: **GitHub**_ _(unstable)_
     git clone https://github.com/mono/mono.git mono-master
 
     cd mono-master
-    ./autogen.sh --prefix=/usr
+    ./autogen.sh --prefix=`pkg-config --variable=prefix mono`
     make && make install
 
 Updating MonoDevelop is possible but too complex for this article. If you're still interested, take a look at MonoDevelop on [mono-project.com](http://download.mono-project.com/sources/monodevelop/) or on [GitHub](https://github.com/mono/monodevelop.git) and at the required dependencies [gnome-sharp](https://github.com/mono/gnome-sharp) and [gtk-sharp](https://github.com/mono/gtk-sharp).
