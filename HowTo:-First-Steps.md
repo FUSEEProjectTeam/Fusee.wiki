@@ -304,14 +304,14 @@ The new created variables get the textures, shaders and the function to create t
 
 **Code**
 
-The whole Code.
+    The whole Code.
 
-using System.IO;
-using Fusee.Engine;
-using Fusee.Math;
+    using System.IO;
+    using Fusee.Engine;
+    using Fusee.Math;
 
-namespace Examples.Simple
-{
+    namespace Examples.Simple
+    {
     public class Simple : RenderCanvas
     {
        //Pixel and Vertex Shader
