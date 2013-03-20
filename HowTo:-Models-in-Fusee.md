@@ -1,3 +1,0 @@
-Create a 3D model in your 3D modelling software and export it as wavefront (.obj). Then add “.model” at the end of the file name to the extension. E. g. [name].obj.model. Then go in your Project directory, into the Assets Folder and insert the file. Then open your project in Visual Studio. Open the Assets Folder in Visual Studio, too. Select the file. In the properties box are the properties of the selected file. Change in output_directory from “not copy” to “if new copy”.
-
-![if new copy](http://webuser.hs-furtwangen.de/~meierinh/Fusee_Bilder/ifnewcopy.png)
