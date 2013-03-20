@@ -30,7 +30,7 @@ Open your Fusee directory and open the path src/Engine. By starting Engine.sln, 
 
 **Insert the template in Visual Studio**
 
-Switch to this path: Fusee\GitProjectHelp\Project Templates. There is a folder named “FuseeExamplesApp”. Zip the content in the template folder (e.g. FuseeExamplesApp) and name it as the folder. Copy the zip file to C:\Users\[user name]\My Documents\Visual Studio [Version]\Templates\ProjectTemplates\Visual C#\FUSEE\. Open Visual Studio and load the FUSEE engine. You can now use the template to add w projea nect via the "Add -> New Project" dialog.
+Switch to this path: Fusee\GitProjectHelp\Project Templates. There is a folder named “FuseeExamplesApp”. Zip the content in the template folder (e.g. FuseeExamplesApp) and name it as the folder. Copy the zip file to C:\Users\[user name]\My Documents\Visual Studio [Version]\Templates\ProjectTemplates\Visual C#\FUSEE\. Open Visual Studio and load the FUSEE engine. You can now use the template to add a new project via the "Add -> New Project" dialog.
 
 Start a new project
 Click on File -> New -> New Project.
@@ -44,11 +44,11 @@ Then choose a name for your project and click ok.
        {
            // is called on startup
        }
-In the init function, you will initialize what starts, when you compile the programm.
+Within the init function will be initialized, what is going to start, when you compile the program.
 
         public override void RenderAFrame()
        {
-           // is called once a frame
+           // is called once per frame
        }
 The RenderAFrame function changes the current image and variable change during the term.
 
@@ -60,7 +60,7 @@ The RenderAFrame function changes the current image and variable change during t
            var aspectRatio = Width / (float)Height;
            RC.Projection = float4x4.CreatePerspectiveFieldOfView(MathHelper.PiOver4, aspectRatio, 1, 10000);
        }
-The resize function changes the image, when you change the window size.
+The resize function adjusts the image, if you change the window size.
 
 
 
@@ -72,15 +72,22 @@ The resize function changes the image, when you change the window size.
 The main function will start the programm.
 
 **Objects in Fusee**
-Create a model in a 3D modeling program of your choice. Export it as a Wavefront and rename it so that the ending looks like this. NAME.obj.model.
+Create a model in a 3D modeling program of your choice. Export it as a Wavefront (.obj) and rename it. The extension should be like this: NAME.obj.model .
+
+
 ![Export to Wavefront](http://webuser.hs-furtwangen.de/~meierinh/Fusee_Bilder/wavefront.png)
 
-Then go in your Project directory, into the Assets Folder and insert the file. Then open your project in Visual Studio. Open the Assets Folder in Visual Studio, too. Select the file. In the properties box are the properties of the selected file. Change in output_directory from “not copy” to “if new copy”.
+
+
+Insert the file into the Assets folder and open your project in Visual Studio as well as the Assets folder and select your file. In the properties box you can see its properties. Change within “In output_directory” from “not copy” to “if new, copy”.
+
+
 ![copy](http://webuser.hs-furtwangen.de/~meierinh/Fusee_Bilder/kpierenwennneuer.png)
 
 **Shader**
 
-Write 2 globle shader. They will be used in the hole class. A vertex shader and a pixel shader.
+Write a global vertex shader and a global pixel shader, which will be used in the whole class.
+
 
        protected string Vs = @"
             #version 120
@@ -140,7 +147,7 @@ Write 2 globle shader. They will be used in the hole class. A vertex shader and 
 
 **Meshs in Fusee (Code)**
 
-Now you have to set the globale variables to get to the methods from all the models and anglevariable.
+Now you have to set the globale variables to be able to get to the methods from all the models and angle variables.
 
 //Variables for the angles
        private static float _angleHorz = 0.0f, _angleVert = 0.0f, _angleVelHorz = 0, _angleVelVert = 0, _rotationSpeed = 10.0f, _damping = 0.95f;
@@ -151,7 +158,7 @@ Now you have to set the globale variables to get to the methods from all the mod
        protected IShaderParam VColorParam;
 
 
-The variables, models and shades going to be initialized. This happens in the init method.
+The variables, models and shades are going to be initialized in the init method.
 
          _angleHorz = 0;
            _rotationSpeed = 10.0f;
@@ -160,7 +167,7 @@ The variables, models and shades going to be initialized. This happens in the in
            VColorParam = sp.GetShaderParam("vColor");
            RC.ClearColor = new float4(1, 1, 1, 1);
 
-In this method you write how the model reacts then you move the mouse and in which angle you can see it.
+In this method you write how the model reacts to movements of the mouse and in which angle the model will be shown.
 
 
 RC.Clear(ClearFlags.Color| ClearFlags.Depth);
@@ -270,8 +277,7 @@ To create the textures you need the shader to manage the variables.
            {
                gl_FragColor = texture2D(texture1, vUV); //for texture
            }";
-
-To set the data from the textures to map the meshes you’ll going to need variables from type IShaderParam, ImageData and ITexture. In the following examples you use 2 different variables. To do that you need to set a new variable.
+To assign the data and to map the textures on the meshs, variables of the following types will be needed: IShaderParam, ImageData and ITexture. In the following example two different variables will be used. It’s necessary to set a new variable for each texture.
 
        protected IShaderParam VColorParam;
        protected IShaderParam _vTextureParam;
@@ -280,9 +286,7 @@ To set the data from the textures to map the meshes you’ll going to need varia
        protected ITexture _iTex1;
        protected ITexture _iTex2;
 
-
-
-The new created variables get the textures, shaders and the function to create the textures. Next the textures get mapped to the mesh with the RenderAFrame-function.
+The new variables will be given the texture, the shaders and the function for creating textures. Afterwards the textures will be mapped on the mesh in the RenderAFrame function.
 
            _vTextureParam = sp.GetShaderParam("texture1");
 
