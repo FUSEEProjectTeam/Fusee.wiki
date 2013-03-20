@@ -1,1 +1,0 @@
-Open your Fusee directory and open the path src/Engine. By starting Engine.sln, you will start the engine.
