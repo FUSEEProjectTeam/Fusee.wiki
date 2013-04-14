@@ -26,7 +26,7 @@ Download Fusee as a zip-file with the following Link:
 
 **Start the engine**
 
-Open your Fusee directory and open the path src/Engine. By starting Engine.sln, you will start the engine.
+Open your Fusee directory. By starting Engine.sln, you will start the engine.
 
 **Insert the template in Visual Studio**
 
