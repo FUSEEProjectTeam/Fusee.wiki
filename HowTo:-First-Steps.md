@@ -18,15 +18,13 @@ Use your Git Software and download Fusee with the following Link:
 
 ***
 
-**Download it without Git**
 
-Download Fusee as a zip-file with the following Link:
-
-    https://github.com/FUSEEProjectTeam/Fusee/archive/develop.zip
 
 **Start the engine**
 
 Open your Fusee directory. By starting Engine.sln, you will start the engine.
+
+***
 
 **Insert the template in Visual Studio**
 
@@ -83,6 +81,8 @@ Insert the file into the Assets folder and open your project in Visual Studio as
 
 
 ![copy](http://webuser.hs-furtwangen.de/~meierinh/Fusee_Bilder/kpierenwennneuer.png)
+
+***
 
 **Shader**
 
@@ -144,6 +144,8 @@ Write a global vertex shader and a global pixel shader, which will be used in th
 
                gl_FragColor = texture2D(texture_planet, vUV) ; //vColor * dot(vNormal, vec3(0, 0, 1));
            }";
+
+***
 
 **Meshs in Fusee (Code)**
 
@@ -221,6 +223,8 @@ Finally the model going to render.
            RC.SetShaderParam(VColorParam, new float4(0.8f, 0.5f, 0, 1));
            RC.Render(MeshFace);
            Present();
+
+***
 
 **Textures**
 
@@ -305,6 +309,8 @@ The new variables will be given the texture, the shaders and the function for cr
           
            //mapping
            RC.SetShaderParamTexture(_vTextureParam, _iTex2);
+
+**
 
 **Code**
 
