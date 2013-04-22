@@ -16,6 +16,10 @@ Use your Git Software and download Fusee with the following Link:
 
      https://github.com/FUSEEProjectTeam/Fusee.git
 
+Example with GitHub for Windows
+
+Download [GitHub for Windows](http://windows.github.com/) and install the software. Then click to GitHub/Fusee. And click [Clone in Windows](github-windows://openRepo/https://github.com/FUSEEProjectTeam/Fusee). Now the Fusee Project is in your selected.
+
 ***
 
 
