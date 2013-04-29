@@ -78,7 +78,7 @@ The main function will start the programm.
 **Objects in Fusee**
 Create a model in a 3D modeling program of your choice. Export it as a Wavefront (.obj) and rename it. The extension should be like this: NAME.obj.model .
 
-
+The follwing screenshot is in Blender. In most 3D modeling software, it works similarly.
 ![Export to Wavefront](http://webuser.hs-furtwangen.de/~meierinh/Fusee_Bilder/wavefront.png)
 
 
