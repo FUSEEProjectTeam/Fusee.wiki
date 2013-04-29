@@ -18,7 +18,7 @@ Use your Git Software and download Fusee with the following Link:
 
 Example with GitHub for Windows
 
-Download [GitHub for Windows](http://windows.github.com/) and install the software. Then click to GitHub/Fusee. And click [Clone in Windows](github-windows://openRepo/https://github.com/FUSEEProjectTeam/Fusee). Now the Fusee Project is in your selected.
+Download [GitHub for Windows](http://windows.github.com/) and install the software. Then click to GitHub/Fusee. And click [Clone in Windows](github-windows://openRepo/https://github.com/FUSEEProjectTeam/Fusee). Now the Fusee Project appears in GitHub for Windows.
 
 ***
 
@@ -26,7 +26,7 @@ Download [GitHub for Windows](http://windows.github.com/) and install the softwa
 
 **Start the engine**
 
-Open your Fusee directory. By starting Engine.sln, you will start the engine.
+Open your Fusee directory. By starting Engine.sln, you will start the engine. If no other directory is specified, so you can find the engine in the C: \ Users \ NAME \ Fusee \ Fusee. If you want to work with the Fusee version "binaries", which is excluded from development, you will find the engine in C: \ Users \ NAME \ Fusee \ Fusee Binary Example.
 
 ***
 
