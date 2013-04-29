@@ -42,11 +42,13 @@ Then choose a name for your project and click ok.
 
 ![new Fusee project](http://webuser.hs-furtwangen.de/~meierinh/Fusee_Bilder/NewFuseeProject.png)
 
+This creats a new Fusee project and adds an empty frame for your new Fusee application. The code contains two methods.
+
         public override void Init()
        {
            // is called on startup
        }
-Within the init function will be initialized, what is going to start, when you compile the program.
+The RenderAFrame method is called once per frame (each time Fusee asks your application to generate an image. Typically this method will functionality to read state from input devices (see the Input class) and image drawing code using the RenderContext class.
 
         public override void RenderAFrame()
        {
