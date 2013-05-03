@@ -30,19 +30,11 @@ Open your Fusee directory. By starting Engine.sln, you will start the engine. If
 
 ***
 
-**Insert the template in Visual Studio**
+***Insert a project***
 
-Switch to this path: Fusee\Help\Project Templates. There is a folder named “FuseeExamplesApp”. Zip the content in the template folder (e.g. FuseeExamplesApp) and name it as the folder. Copy the zip file to C:\Users\[user name]\My Documents\Visual Studio [Version]\Templates\ProjectTemplates\Visual C#\FUSEE\. Open Visual Studio and load the FUSEE engine. You can now use the template to add a new project via the "Add -> New Project" dialog.
+If you have start the engine, you have to go into the Fusee dirctory. Where the engine is. Then you open the "Help" folder. There is an executable file which named "fuProjectGen.exe". If you start these file, you will create a new project. It appears in the example folder of the engine.
 
-Start a new project
-Click on File -> New -> New Project.
-![new project](http://webuser.hs-furtwangen.de/~meierinh/Fusee_Bilder/NewProject.png)
-
-Then choose a name for your project and click ok.
-
-![new Fusee project](http://webuser.hs-furtwangen.de/~meierinh/Fusee_Bilder/NewFuseeProject.png)
-
-This creats a new Fusee project and adds an empty frame for your new Fusee application. The code contains two methods.
+This is the Init method. Here is the definition of what should not change during the render and remain constant.
 
         public override void Init()
        {
