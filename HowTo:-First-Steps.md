@@ -24,6 +24,15 @@ If this does not work, register on GitHub. However, registration is not necessar
 
 If you do not want to register, try using SourceTree.
 
+Download SourceTree [here](http://sourcetreeapp.com/). 
+
+Then clone the project by clicking on clone and copying the address.
+
+![Click on Clone](http://webuser.hs-furtwangen.de/~meierinh/Fusee_Bilder/SourceTree_01.png)
+
+![Insert the address](http://webuser.hs-furtwangen.de/~meierinh/Fusee_Bilder/SourceTree_02.png)
+
+
 ***
 
 
