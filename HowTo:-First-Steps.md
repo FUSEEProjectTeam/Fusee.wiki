@@ -49,6 +49,10 @@ If you have start the engine, you have to go into the Fusee dirctory. Where the 
 
 ![fuProjectGen](http://webuser.hs-furtwangen.de/~meierinh/Fusee_Bilder/fuProjectGen.png)
 
+Project in VisualStudio 2010
+
+![fuProjectGen](http://webuser.hs-furtwangen.de/~meierinh/Fusee_Bilder/fuProjectGen.png)
+
 
 This is the Init method. Here is the definition of what should not change during the render and remain constant.
 
