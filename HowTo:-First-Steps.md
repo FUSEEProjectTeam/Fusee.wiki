@@ -6,6 +6,7 @@ Before you start Fusee, you need the following software:
 * 3D modeling software (Blender, Cinema 4D)
 * Git / Github / Smart Git (optional)
 * C# experience
+* .NET 4.0 or newer ([Download](http://www.microsoft.com/net))
 
 
 **Download**
