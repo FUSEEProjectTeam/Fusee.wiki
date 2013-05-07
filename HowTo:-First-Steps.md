@@ -47,6 +47,9 @@ Open your Fusee directory. By starting Engine.sln, you will start the engine. If
 
 If you have start the engine, you have to go into the Fusee dirctory. Where the engine is. Then you open the "Help" folder. There is an executable file which named "fuProjectGen.exe". If you start these file, you will create a new project. It appears in the example folder of the engine.
 
+![fuProjectGen](http://webuser.hs-furtwangen.de/~meierinh/Fusee_Bilder/fuProjectGen.png)
+
+
 This is the Init method. Here is the definition of what should not change during the render and remain constant.
 
         public override void Init()
