@@ -333,7 +333,7 @@ The new variables will be given the texture, the shaders and the function for cr
 
 **Code**
 
-    The whole Code.
+    //The whole Code.
 
     using System.IO;
     using Fusee.Engine;
