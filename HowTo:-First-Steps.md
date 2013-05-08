@@ -11,7 +11,7 @@ Before you start Fusee, you need the following software:
 
 **Download**
 
-**Download it with Git**
+**Download Fusee with Git**
 
 Use your Git Software and download Fusee with the following Link:
 
@@ -19,9 +19,9 @@ Use your Git Software and download Fusee with the following Link:
 
 Example with GitHub for Windows
 
-Download [GitHub for Windows](http://windows.github.com/) and install the software. Then click to GitHub/Fusee. And click [Clone in Windows](github-windows://openRepo/https://github.com/FUSEEProjectTeam/Fusee). Now the Fusee Project appears in GitHub for Windows. 
+Download [GitHub for Windows](http://windows.github.com/) and install the software. Then click GitHub/Fusee and click [Clone in Windows](github-windows://openRepo/https://github.com/FUSEEProjectTeam/Fusee). Now the Fusee Project appears in GitHub for Windows. 
 
-If this does not work, register on GitHub. However, registration is not necessary.
+If you own a GitHub account register on GitHub. If you don’t own one you can use SoureTree.
 
 If you do not want to register, try using SourceTree.
 
@@ -46,7 +46,7 @@ Open your Fusee directory. By starting Engine.sln, you will start the engine. If
 
 ***Insert a project***
 
-If you have start the engine, you have to go into the Fusee dirctory. Where the engine is. Then you open the "Help" folder. There is an executable file which named "fuProjectGen.exe". If you start these file, you will create a new project. It appears in the example folder of the engine.
+If you have start the engine, you have to go into the Fusee dirctory theres the engine. Then you open the "Help" folder. There is an executable file which named "fuProjectGen.exe". If you start these file, you will create a new project. It appears in the example folder of the engine.
 
 ![fuProjectGen](http://webuser.hs-furtwangen.de/~meierinh/Fusee_Bilder/fuProjectGen.png)
 
@@ -71,7 +71,7 @@ The RenderAFrame function changes the current image and variable change during t
 
         public override void Resize()
        {
-           // is called when the window is resized
+          // is called when the window resizes
            RC.Viewport(0, 0, Width, Height);
 
            var aspectRatio = Width / (float)Height;
@@ -91,7 +91,7 @@ The main function will start the programm.
 **Objects in Fusee**
 Create a model in a 3D modeling program of your choice. Export it as a Wavefront (.obj) and rename it. The extension should be like this: NAME.obj.model .
 
-The follwing screenshot is in Blender. In most 3D modeling software, it works similarly.
+The follwing screenshot shos Blender. The most 3D modeling software, works similarly.
 ![Export to Wavefront](http://webuser.hs-furtwangen.de/~meierinh/Fusee_Bilder/wavefront.png)
 
 
@@ -151,7 +151,7 @@ Write a global vertex shader and a global pixel shader, which will be used in th
            uniform vec4 vColor;
            varying vec3 vNormal;
 
-           //Variablen für Texturen im Pixelshader
+           //Variables for textures in the pixel shader
            uniform sampler2D texture_planet;
            varying vec2 vUV;
                        
