@@ -21,7 +21,7 @@ Example with GitHub for Windows
 
 Download [GitHub for Windows](http://windows.github.com/) and install the software. Then click GitHub/Fusee and click [Clone in Windows](github-windows://openRepo/https://github.com/FUSEEProjectTeam/Fusee). Now the Fusee Project appears in GitHub for Windows. 
 
-If you own a GitHub account register on GitHub. If you don’t own one you can use SoureTree.
+If you have a GitHub account register on GitHub. If you don’t have one you can use SoureTree.
 
 If you do not want to register, try using SourceTree.
 
@@ -40,13 +40,13 @@ Then clone the project by clicking on clone and copying the address.
 
 **Start the engine**
 
-Open your Fusee directory. By starting Engine.sln, you will start the engine. If no other directory is specified, so you can find the engine in the C: \ Users \ NAME \ Fusee \ Fusee. If you want to work with the Fusee version "binaries", which is excluded from development, you will find the engine in C: \ Users \ NAME \ Fusee \ Fusee Binary Example.
+Open your Fusee directory. By starting Engine.sln, you will start the engine. If no other directory is specified, you will find the engine in the C: \ Users \ NAME \ Fusee \ Fusee. If you want to work with the Fusee version "binaries", which is an excerpt from development, you will find the engine in C: \ Users \ NAME \ Fusee \ Fusee Binary Example.
 
 ***
 
 ***Insert a project***
 
-If you have start the engine, you have to go into the Fusee dirctory theres the engine. Then you open the "Help" folder. There is an executable file which named "fuProjectGen.exe". If you start these file, you will create a new project. It appears in the example folder of the engine.
+If you have started the engine, you have to go into the Fusee directory theres the engine. Then you open the "Help" folder. There is an executable named "fuProjectGen.exe". Running it will ask you to name your project and you'll be provided with a virgin FUSEE project. You find it in the example folder of the engine.
 
 ![fuProjectGen](http://webuser.hs-furtwangen.de/~meierinh/Fusee_Bilder/fuProjectGen.png)
 
@@ -61,7 +61,7 @@ This is the Init method. Here is the definition of what should not change during
        {
            // is called on startup
        }
-The RenderAFrame method is called once per frame (each time Fusee asks your application to generate an image. Typically this method will functionality to read state from input devices (see the Input class) and image drawing code using the RenderContext class.
+The RenderAFrame method is called once per frame (each time Fusee asks your application to generate an image. Typically this method will read states from input devices (see the Input class) and contain image drawing code using the RenderContext class.
 
         public override void RenderAFrame()
        {
@@ -89,14 +89,14 @@ The resize function adjusts the image, if you change the window size.
 The main function will start the programm.
 
 **Objects in Fusee**
-Create a model in a 3D modeling program of your choice. Export it as a Wavefront (.obj) and rename it. The extension should be like this: NAME.obj.model .
+Create a model in a 3D modeling program of your choice. Export it as a Wavefront (.obj) and rename it. The extension should be modified like this: NAME.obj.model .
 
-The follwing screenshot shos Blender. The most 3D modeling software, works similarly.
+The follwing screenshot shows Blender. Most 3D modeling software work similarly.
 ![Export to Wavefront](http://webuser.hs-furtwangen.de/~meierinh/Fusee_Bilder/wavefront.png)
 
 
 
-Insert the file into the Assets folder and open your project in Visual Studio as well as the Assets folder and select your file. In the properties box you can see its properties. Change within “In output_directory” from “not copy” to “if new, copy”.
+Insert the file into the Assets folder of your porject. Open your project in Visual Studio as well as the Assets folder and select your file. In the properties box you can see its properties. Change within “In output_directory” from “not copy” to “if new, copy”.
 
 
 ![copy](http://webuser.hs-furtwangen.de/~meierinh/Fusee_Bilder/kpierenwennneuer.png)
