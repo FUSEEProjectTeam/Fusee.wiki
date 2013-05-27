@@ -104,7 +104,7 @@ Afterwards, the camera is placed in the scene and you will be given a light shad
 
     DirectionalLight directionallight= new DirectionalLight(0);
 
-           kamera.AddComponent(directionallight);
+           camera.AddComponent(directionallight);
            SceneManager.Manager.AddSceneEntity(camera );
 
 Finally, the applied rotation of the scene in which it is assigned an object is created with the rotational properties and is appended and started by SceneManement.
@@ -130,3 +130,175 @@ Now the scene management must of course still in the RenderAFrame method.
 And also be clarified in the Resize method must change the camera even when the window size is not distorted.
 
     SceneCam.Resize(Width , Height);
+
+
+***
+
+    //Main
+    using System.IO;
+    using Fusee.Engine;
+    using Fusee.SceneManagement;
+    using Fusee.Math;
+
+    namespace Examples.Scene_Management_Tut
+    {
+    public class Scene_Management_Tut : RenderCanvas
+    {
+
+        Camera SceneCam = new Camera();
+        // is called on startup
+        public override void Init()
+        {
+            SceneManager.RC = RC;
+            Geometry object1 = MeshReader.ReadWavefrontObj(new StreamReader(@"Assets/Teapot.obj.model"));
+           
+            SceneEntity teapot = new SceneEntity("teapot", new SourceMaterial(MoreShaders.GetShader("diffuse2",RC),"Assets/world_map.jpg"),new Renderer(object1));
+            SceneEntity teapot2 = new SceneEntity("teapot", new SourceMaterial(MoreShaders.GetShader("diffuse2", RC), "Assets/jupiter.jpg"), new Renderer(object1));
+            SceneEntity teapot3 = new SceneEntity("teapot", new SourceMaterial(MoreShaders.GetShader("diffuse2", RC), "Assets/world_map.jpg"), new Renderer(object1));
+            teapot.AddChild(teapot2);
+            teapot2.transform.GlobalPosition = new float3(-300,0,0);
+            teapot2.AddChild(teapot3);
+            teapot3.transform.GlobalPosition = new float3(-500, 0, 0);
+            SceneEntity camera = new SceneEntity("Camera",new cameracontrol()); 
+            camera.AddComponent(SceneCam);
+            DirectionalLight directionallight = new DirectionalLight(0);
+            camera.AddComponent(directionallight );
+            SceneManager.Manager.AddSceneEntity(camera);
+            teapotaction teaaction = new teapotaction();
+            teapotaction teaaction2 =  new teapotaction();
+
+            teapot.AddComponent(teaaction);
+            teapot2.AddComponent(teaaction2);
+            teaaction.Init(teapot);
+            teaaction2.Init(teapot2);
+            SceneManager.Manager.AddSceneEntity(teapot);//teapot is added
+            SceneManager.Manager.StartActionCode();
+            RC.ClearColor = new float4(0.1f, 0.1f, 0.5f, 1);
+        }
+
+        // is called once a frame
+        public override void RenderAFrame()
+        {
+            SceneManager.Manager.Traverse(this);
+            RC.Clear(ClearFlags.Color | ClearFlags.Depth);
+
+            //Present();
+        }
+
+        // is called when the window was resized
+        public override void Resize()
+        {
+            SceneCam.Resize(Width , Height); 
+            RC.Viewport(0, 0, Width, Height);
+
+         //   var aspectRatio = Width / (float)Height;
+           // RC.Projection = float4x4.CreatePerspectiveFieldOfView(MathHelper.PiOver4, aspectRatio, 1, 10000);
+        }
+
+        public static void Main()
+        {
+            var app = new Scene_Management_Tut();
+            app.Run();
+        }
+    }
+    }
+
+***
+
+    //teapotaction
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+    using System.Text;
+    using Fusee.Engine;
+    using Fusee.Math;
+    using Fusee.SceneManagement;
+
+    namespace Examples.Scene_Management_Tut
+    {
+    public class teapotaction:ActionCode
+
+    {
+        public override void Update()
+        {
+            transform.LocalEulerAngles += new float3(0, 20 * (float)Time.Instance.DeltaTime, 0);
+        }
+        
+    }
+    }
+
+***
+
+
+    //Material
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+    using System.Text;
+    using Fusee.Engine;
+    using Fusee.Math;
+    using Fusee.SceneManagement;
+
+    namespace Examples.Scene_Management_Tut
+    {
+    public class SourceMaterial : Material
+    {
+        public IShaderParam Textureparam;
+        public ITexture Tex;
+
+        public SourceMaterial(ShaderProgram shaderProgram)
+        {
+            sp = shaderProgram;
+        }
+
+        public SourceMaterial(ShaderProgram shaderProgram, string texturepath)
+        {
+            sp = shaderProgram;
+            Textureparam = sp.GetShaderParam("texture1");
+            ImageData Image = SceneManager.RC.LoadImage(texturepath);
+            Tex = SceneManager.RC.CreateTexture(Image);
+        }
+
+        public override void Update(RenderContext renderContext)
+        {
+            renderContext.SetShader(sp);
+            renderContext.SetShaderParamTexture(Textureparam, Tex);
+
+        }
+    }
+    }
+
+
+***
+
+
+    //Cameracontrol
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+    using System.Text;
+    using Fusee.Math;
+    using Fusee.SceneManagement;
+
+    namespace Examples.Scene_Management_Tut
+    {
+    public class cameracontrol:ActionCode
+       
+    {
+        public override void Start()
+        {
+            
+           transform.LocalPosition = new float3(0,0,1000);
+
+
+        }
+        public override void Update()
+        {
+            base.Update();
+        }
+    }
+    }
+
+
+
+
