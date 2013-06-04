@@ -8,15 +8,18 @@ A Shader contains parameters, you have to set. For example textures, colors or o
 Set the Shader in RenderContext, create parameter handels from type IShaderParam and fill it with shader parameters.
 
 //Set the Shader
+
 `RC.SetShader(_sp);`
 
 //Get the shader parameter and assign it to the created handle
+
 `IShaderParam color = RC.GetShaderParam(_sp, "color");`
 
 
 Now you can set the shader values, using your handles
 
 //Fill the shader parameter with a random color
+
 `RC.SetShaderParam(color, new float4(1,0,0,1);`
 
 
