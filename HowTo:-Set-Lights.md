@@ -13,7 +13,7 @@ Description: Set the light status of the specific light
 Description: Sets the diffuse color of the specific light
 
 `RC.SetLightDiffuse(lightIndex, float4 DiffuseColor);`
-
+<br>
 
 Description: Sets the ambient color of the specific light
 
