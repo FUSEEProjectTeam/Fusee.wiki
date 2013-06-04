@@ -69,4 +69,4 @@ Parameters, you have to set:
 * float specularLevel;
 * float shininess;
 
-Hint: Set a light to use this shader.
+Hint: [Set a light](https://github.com/FUSEEProjectTeam/Fusee/wiki/HowTo:-Set-Lights) to use this shader.
