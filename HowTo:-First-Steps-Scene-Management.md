@@ -51,7 +51,7 @@ Now mesh objects are created
 
     Geometry object1 = MeshReader.ReadWavefrontObj(new StreamReader(@"Assets/Teapot.obj.model"));
 
-    //The object that holds the whole thing together is called Sceneentity
+    //The object that holds the whole thing together is called SceneEntity
 
            SceneEntity teapot = new SceneEntity("teapot", new Material(MoreShaders.GetShader("diffuse2",RC),"Assets/world_map.jpg"),new Renderer(object1));
 
