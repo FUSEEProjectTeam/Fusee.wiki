@@ -1,14 +1,14 @@
-Before you read the SceneEntity HowTo you should understand the FirstSteps of Fusee.
+Before you read the SceneEntity HowTo you should understand the FirstSteps HowTo of Fusee.
 
-* You will learn how to manage the SceneManagement in example of a rotation. To do that you need a Meshobject in the assets folder and a texture.
+* You will learn how to use the SceneManagement with the example of a rotation. To do that you need a Meshobject in the assets folder and a texture.
 
-First a global camaraobject is added to the scene. The SceneManagement function have to be called in the Init-Methode
+First a global camaraobject is added to the scene. The SceneManagement function has to be called in the Init-Methode
 
     SceneManager.RC = RC;
 
-Now you will created two geometryobjects for the SceneManagement. In this example it will be three.
+Now you have to create two geometryobjects for the SceneManagement. In this example there will be three.
 
-But before that happens, a class of the material must be created. In these methods for textures and shaders are applied.
+But first, a material-class has to be created. In these methods the textures and shaders will be applied.
 
 
        public IShaderParam Textureparam;
@@ -72,7 +72,7 @@ In this example, a class is created, which can rotate the mesh objects.
            transform.LocalEulerAngles += new float3(0, 20 * (float)Time.Instance.DeltaTime, 0);
        }
 
-Next, the objects are attached to the objects of which they are to be dependent. And also, the position is determined.
+Next, the objects are attached to the objects they should depend on. The position is also determined.
 
     teapot.AddChild(teapot2);
 
@@ -86,14 +86,14 @@ Next, the objects are attached to the objects of which they are to be dependent.
 
     //the third Teapot got an offset of 500 pixels to the second Teapot. So the Teapot is on the left side.
 
-Now we need to determine where the camera is in the picture and for that we write a class with a variable in there the informations inside.
+Now we need to determine the camera position and so we have write a class with a variable in it, containing the necessary information.
 
     transform.LocalPosition = new float3(0,0,1000);
 
     //the camara is now on the backside
 
 
-A variable for the camera properties is created. It is of type SceneEntyty and gets the newly created camera control as a constructor parameter.
+A variable for the camera properties is created. It is of type SceneEntyty and receives the created camera control as constructor.
 
     SceneEntity camera= new SceneEntity("Camera",new cameracontrol());
 
