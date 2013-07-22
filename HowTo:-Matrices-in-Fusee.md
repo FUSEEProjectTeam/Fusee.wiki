@@ -6,6 +6,7 @@ Fusee uses the float4x4 class for Matrix operations. The class file is located i
 The float4x4 class has the following characteristics:
 *  Row-Major Matrix layout
 *  Premultiplication of float3, float4 objects, e.g. `float3 result = float3*float4x4;`
+
 ![float4x4 Layout](https://raw.github.com/wiki/FUSEEProjectTeam/Fusee/float4x4layout.png)
 
 ### Why is that important to know?
