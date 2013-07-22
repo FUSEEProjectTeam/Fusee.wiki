@@ -13,22 +13,24 @@ Fusee float3 result = float3*float4x4 is equivalent to vec3 result = mat4 * vec3
 
 ### General explanation of row-major vs. column-major
 Matrices are associative: A * (B * C) = (A * B) * C. 
-Matrices are NOT commutative: A * B != B * A. (in words: A multiplied by B is not equal to B multiplied by A.)
+Matrices are NOT commutative: A * B != B * A. 
+(in words: A multiplied by B is not equal to B multiplied by A.)
+
 Row-major matrices are working as follows: D = A*B*C, in words: D is equal to first A, then B, then C.
 Column-major matrices are working as follows: D = A*B*C, in words: D is equal to first C, then B, then A.
 
 If you want to transform a vector from its local coordinates to another coordinate system you usually want to transform the vector through multiplication with a matrix(=another coordinate system). The following example shows how this can be achieved in Fusee and inside of GLSL context.
 
 Fusee (Row-major) point transformation Example:
-`float3 localPoint = new float3(0,10,-10);
-float3 pointInViewCoordinates = localPoint * RC.View;`
+`float3 localPoint = new float3(0,10,-10);`
+`float3 pointInViewCoordinates = localPoint * RC.View;`
 
 In literature this approach is called Premultiplication of a vector to a matrix. 
 This example is equivalent to the following. 
 
 GLSL (Column-major) point transformation Example:
-`vec3 localPoint = vec3(0,10,-10);
-vec3 pointInViewCoordinates = FUSEE_V * localPoint;`
+`vec3 localPoint = vec3(0,10,-10);`
+`vec3 pointInViewCoordinates = FUSEE_V * localPoint;`
 
 In literature this approach is called Postmultiplication of a vector to a matrix.
 
@@ -37,5 +39,6 @@ No, the conversion is handled by OpenTK, you do not need to worry about row and 
 
 ### I need to convert a Row-Major matrix to Column-major order.
 You can convert matrices from one order to another using float4x4.Transpose.
-`float4x4 matrixinRowMajorOrder = float4x4.Transpose(matrixInColumnMajorOrder);
-float4x4 matrixInColumnMajorOrder = float4x4.Transpose(matrixinRowMajorOrder);`
+`float4x4 matrixinRowMajorOrder = float4x4.Transpose(matrixInColumnMajorOrder);`
+`float4x4 matrixInColumnMajorOrder = float4x4.Transpose(matrixinRowMajorOrder);`
+
