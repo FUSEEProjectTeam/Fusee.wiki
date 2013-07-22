@@ -9,7 +9,7 @@ The float4x4 class has the following characteristics:
 
 ### Why is that important to know?
 The OpenTK implementation, which is relying on OpenGL, does "convert" float4x4 row-major matrices to column-major matrices. This can be confusing when writing shaders where vectors need to be transformed, because OpenGL is using column major matrices and postmultiplication of vectors. While this seems to be very uncomfortable the only thing that needs to be considered is: 
-Fusee float3 result = float3*float4x4 is equivalent to vec3 result = mat4 * vec3 in GLSL context.
+Fusee `float3 result = float3*float4x4` is equivalent to `vec3 result = mat4 * vec3` in GLSL context.
 
 ### General explanation of row-major vs. column-major
 Matrices are associative: A * (B * C) = (A * B) * C. 
