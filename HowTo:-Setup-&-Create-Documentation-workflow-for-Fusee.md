@@ -1,0 +1,23 @@
+### Getting Started
+To keep Fusee documentation up to date several tools are used in addition to Microsoft Visual Studio.
+In order to create documentation .chm's and webpages the following software needs to be installed:
+* Ghostdoc(free version): [http://submain.com/products/ghostdoc.aspx](http://submain.com/products/ghostdoc.aspx)
+* Sandcastle Help File Builder: [http://shfb.codeplex.com/](http://shfb.codeplex.com/)
+
+## Setup and create documentation workflow for Fusee
+### Enable XML Documentation Files in target project
+![Enable XML comments in Visual Studio](https://raw.github.com/wiki/FUSEEProjectTeam/Fusee/EnableXMlComments.jpg)
+
+### Document your work with Ghostdoc
+![Create Comments with Ghostdoc](https://raw.github.com/wiki/FUSEEProjectTeam/Fusee/Createcomments.jpg)
+
+
+### Open Engine.shfbproj inside Fusee's main directory with Sandcastle Help File Builder
+![Prepare Sandcastle Help File Builder](https://raw.github.com/wiki/FUSEEProjectTeam/Fusee/preparesandcastlebuilder.jpg)
+
+
+### Hints for Building documentation with Sandcastle Help File Builder
+* Before Building the Project make sure that the output folder is as desired, you can configure this setting in Sandcastle Help File Builder -> Project Properties -> Paths
+* Try not to output documentation files into folders that already contain files. Your old files could get lost.
+* After pressing Build Project in Sandcastle Help File Builder observe the error output, it shows when files are not properly documented and comments are missing.
+* Ignore warnings that look like that: "Warn: ResolveReferenceLinksComponent2". This warnings do not affect the quality of the documentation files output.
