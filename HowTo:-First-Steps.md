@@ -1,6 +1,4 @@
-**Preparation**
-
-Before you start Fusee, you need the following software:
+Before you can start with Fusee, you need the following software:
 
 * Microsoft Visual Studio
 * 3D modeling software (Blender, Cinema 4D)
@@ -8,12 +6,13 @@ Before you start Fusee, you need the following software:
 * C# experience
 * .NET 4.0 or newer ([Download](http://www.microsoft.com/net))
 
+***
 
-**Download**
+**1. Download**
 
-**Download Fusee with Git**
+***Download Fusee with Git***
 
-Use your Git Software and download Fusee with the following Link:
+Use your Git Software and download Fusee with the following link:
 
      https://github.com/FUSEEProjectTeam/Fusee.git
 
@@ -21,9 +20,9 @@ Example with GitHub for Windows
 
 Download [GitHub for Windows](http://windows.github.com/) and install the software. Then click GitHub/Fusee and click [Clone in Windows](github-windows://openRepo/https://github.com/FUSEEProjectTeam/Fusee). Now the Fusee Project appears in GitHub for Windows. 
 
-If you have a GitHub account register on GitHub. If you don’t have one you can use SoureTree.
+If you don't have a GitHub account and don't want to register, you can use SoureTree.
 
-If you do not want to register, try using SourceTree.
+***Download Fusee with SourceTree***
 
 Download SourceTree [here](http://sourcetreeapp.com/). 
 
@@ -33,20 +32,17 @@ Then clone the project by clicking on clone and copying the address.
 
 ![Insert the address](http://webuser.hs-furtwangen.de/~meierinh/Fusee_Bilder/SourceTree_02.png)
 
-
 ***
 
-
-
-**Start the engine**
+**2. Open Fusee**
 
 Open your Fusee directory. By starting Engine.sln, you will start the engine. If no other directory is specified, you will find the engine in the C: \ Users \ NAME \ Fusee \ Fusee. If you want to work with the Fusee version "binaries", which is an excerpt from development, you will find the engine in C: \ Users \ NAME \ Fusee \ Fusee Binary Example.
 
 ***
 
-***Insert a project***
+**3. Start a new Project**
 
-If you have started the engine, you have to go into the Fusee directory theres the engine. Then you open the "Help" folder. There is an executable named "fuProjectGen.exe". Running it will ask you to name your project and you'll be provided with a virgin FUSEE project. You find it in the example folder of the engine.
+If you have started Fusee, you have to go into the Fusee directory. Then you open the "Help" folder. There is an executable named "fuProjectGen.exe". Running it will ask you to name your project and you'll be provided with an empty FUSEE project. You find it in the example folder of the engine.
 
 ![fuProjectGen](http://webuser.hs-furtwangen.de/~meierinh/Fusee_Bilder/fuProjectGen.png)
 
@@ -79,8 +75,6 @@ The RenderAFrame function changes the current image and variable change during t
        }
 The resize function adjusts the image, if you change the window size.
 
-
-
        public static void Main()
        {
            var app = new FuseeExampleApp1();
@@ -88,22 +82,22 @@ The resize function adjusts the image, if you change the window size.
        }
 The main function will start the programm.
 
-**Objects in Fusee**
-Create a model in a 3D modeling program of your choice. Export it as a Wavefront (.obj) and rename it. The extension should be modified like this: NAME.obj.model .
+***
 
-The follwing screenshot shows Blender. Most 3D modeling software work similarly.
+**4. Objects in Fusee**
+
+Create a model in a 3D modeling program of your choice. Export it as a Wavefront (.obj) and rename it. The extension should be modified like this: _NAME.obj.model_.
+
+The following screenshot shows Blender. Most other 3D modeling software are similar.
 ![Export to Wavefront](http://webuser.hs-furtwangen.de/~meierinh/Fusee_Bilder/wavefront.png)
 
-
-
 Insert the file into the Assets folder of your porject. Open your project in Visual Studio as well as the Assets folder and select your file. In the properties box you can see its properties. Change within “In output_directory” from “not copy” to “if new, copy”.
-
 
 ![copy](http://webuser.hs-furtwangen.de/~meierinh/Fusee_Bilder/kpierenwennneuer.png)
 
 ***
 
-**Shader**
+**5. Shader**
 
 Write a global vertex shader and a global pixel shader, which will be used in the whole class.
 
@@ -166,7 +160,7 @@ Write a global vertex shader and a global pixel shader, which will be used in th
 
 ***
 
-**Meshs in Fusee (Code)**
+**6. Meshs in Fusee (Code)**
 
 Now you have to set the globale variables to be able to get to the methods from all the models and angle variables.
 
@@ -245,7 +239,7 @@ Finally the model going to render.
 
 ***
 
-**Textures**
+**7. Textures**
 
 To create the textures you need the shader to manage the variables.
 
@@ -331,7 +325,7 @@ The new variables will be given the texture, the shaders and the function for cr
 
 **
 
-**Code**
+**8. Code**
 
     //The whole Code.
 
