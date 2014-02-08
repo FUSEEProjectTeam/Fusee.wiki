@@ -1,5 +1,9 @@
 In this HowTo we will take a look at the new GUI system in Fusee. You will learn how to write static text onto the screen, how to make custom styled buttons and how to load a background image in 10 easy steps. Fortunately, you don't need to know anything about 3D rendering because Fusee will do the complicated work for you! So let's get started and let's write a simple "spot the difference" game.
 
+<p align="center">
+<img src="https://raw.github.com/wiki/FUSEEProjectTeam/Fusee/spotthediff_screen.jpg", alt="This is what the game will look like" /> 
+</p>
+
 ***
 
 **1. Preparation**
