@@ -21,9 +21,10 @@ In order to use the precompile tool 3 informations are required. The path of you
 **Loading object from disk:**
 `MySerializer _ser = new MySerializer();`
 `using (var file = File.OpenRead(@"Assets/Teapot.protobuf.model")){_currentMesh = _ser.Deserialize(file, null, typeof(Mesh)) as Mesh;}`
+After execution a Mesh object is returned to the variable _currentMesh.
 
 **Saving object to disk:**
-`Mesh temp = MeshReader.LoadMesh(@"Assets/Teapot.obj.model");`
+`Mesh temp = MeshReader.LoadMesh(@"Assets/Teapot.obj.model"); //This is the object that will be saved`
             `using (var file = File.Create(@"Assets/Teapot2.protobuf.model"))
             {
                 _ser.Serialize(file,temp);
