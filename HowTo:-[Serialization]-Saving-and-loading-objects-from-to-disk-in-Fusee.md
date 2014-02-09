@@ -18,7 +18,7 @@ In order to use the precompile tool 3 informations are required. The path of you
 
 3. The precompile tool has generated a Serializer.dll. You are ready to use serialization in your projects by just referencing the Serializer.dll. Now you can simply save any object of type person from memory to disk and load it back again whenever needed. 
 
-**Loading object to disk:**
+**Loading object from disk:**
 `MySerializer _ser = new MySerializer();`
 `using (var file = File.OpenRead(@"Assets/Teapot.protobuf.model")){_currentMesh = _ser.Deserialize(file, null, typeof(Mesh)) as Mesh;}`
 
