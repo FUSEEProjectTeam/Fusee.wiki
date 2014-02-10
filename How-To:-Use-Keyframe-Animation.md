@@ -27,6 +27,11 @@ For a channel it's essentialy to know how he has to interpolate. This informatio
 The second value in the constructor generates a new keyframe in the channel with the time 0 and the given value.
 
 ### 4.
+After this is done youjust need to create keyframes. A keyframe is generic, that means for every keyframe you decide what type he has. The first value the constructor takes is the time the second value is the value that the keyframe has at that time. After that you have to add the keyframes to one of the channels we created before. Be careful the types have to match or it wont work. Every channel has the AddKeyframe() method. This method requires a keyframe. You're allowed to give him a reference to a keyframe or create a new one at this point. Were nearly done. Now we have to add the channels to the Animation we made bevor (here myAnim).The method AddAnimation requires a channel, the Object that shall be animated and the path to the field or property in the object that shall be manipulated (as a String). 
+
+![](https://raw.github.com/wiki/FUSEEProjectTeam/Fusee/Keyframes_und_channels.jpg)
+
+Now everything is set up and ready to go.
 ## Hints
 * This animation system provides the basics!
 * Theres no bone animation.
