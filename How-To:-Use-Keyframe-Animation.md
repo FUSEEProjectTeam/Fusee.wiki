@@ -40,5 +40,5 @@ The last thing that has to be done is to start the animation. Therefore we have 
 
 ## Hints
 * This animation system provides the basics!
-* Theres no bone animation.
+* There is no bone animation.
 * For complex animations the SceneManagment is a handy tool it provides a hierarchy system (e.g. bending of an arm).
