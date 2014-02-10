@@ -32,6 +32,12 @@ After this is done youjust need to create keyframes. A keyframe is generic, that
 ![](https://raw.github.com/wiki/FUSEEProjectTeam/Fusee/Keyframes_und_channels.jpg)
 
 Now everything is set up and ready to go.
+
+### 5.
+The last thing that has to be done is to start the animation. Therefore we have a method called Animate(). You have to choose wheater you give him the time that passed between the frames or not, like in the picture below. If you dont give the Animate a time Time.Instance.DeltaTime will be used. This method has to be called every frame.
+
+![](https://raw.github.com/wiki/FUSEEProjectTeam/Fusee/Animation_abspielen.jpg)
+
 ## Hints
 * This animation system provides the basics!
 * Theres no bone animation.
