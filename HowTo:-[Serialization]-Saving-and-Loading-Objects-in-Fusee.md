@@ -19,16 +19,23 @@ In order to use the precompile tool 3 informations are required. The path of you
 3. The precompile tool has generated a Serializer.dll. You are ready to use serialization in your projects by just referencing the Serializer.dll. Now you can simply save any object of type person from memory to disk and load it back again whenever needed. 
 
 **Loading object from disk:**
-`MySerializer _ser = new MySerializer();`
-`using (var file = File.OpenRead(@"Assets/Teapot.protobuf.model")){_currentMesh = _ser.Deserialize(file, null, typeof(Mesh)) as Mesh;}`
+```C#
+MySerializer _ser = new MySerializer();
+using (var file = File.OpenRead(@"Assets/Teapot.protobuf.model")) {
+    _currentMesh = _ser.Deserialize(file, null, typeof(Mesh)) as Mesh;
+}
+```
 After execution a Mesh object is returned to the variable _currentMesh.
 
 **Saving object to disk:**
-`Mesh temp = MeshReader.LoadMesh(@"Assets/Teapot.obj.model"); //This is the object that will be saved`
-            `using (var file = File.Create(@"Assets/Teapot2.protobuf.model"))
-            {
-                _ser.Serialize(file,temp);
-            }`
+```C#
+ // This is the object that will be saved
+Mesh temp = MeshReader.LoadMesh(@"Assets/Teapot.obj.model");
+
+using (var file = File.Create(@"Assets/Teapot2.protobuf.model"))
+{
+    _ser.Serialize(file, temp);
+}```
 
 ### Additional Information
 The modified protobuf-net project is available [here](https://github.com/FUSEEProjectTeam/FuseeProtobuf) and does contain executable solution files for different versions of visual studio. An example for the serialization process is added to Fusee's Examples folder. The example demonstrates how fast a 3D model can be loaded with protobuf-net in comparison to an text based MeshReader. The serialization process does take inheritance of classes into consideration when baseclass and derivate do contain the [ProtoContract] annotation.
