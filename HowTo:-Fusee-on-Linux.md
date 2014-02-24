@@ -4,13 +4,29 @@ This article will give you an overview on how to develop with Fusee on Ubuntu 12
 
 ### Packages
 
-This is probably the most convenient way to start with Fusee. You'll need two packages: mono and monodevelop. Unfortunately, Xamarin only provides outdated packages. However, Timotheus Pokorra provides very recent packages on [his project site](https://build.opensuse.org/project/show/home:tpokorra:mono) on opensuse.org. If you don't know how to install those packages take a look at [this manual (mono)](http://software.opensuse.org/download/package?project=home:tpokorra:mono&package=mono-opt) and [this manual (monodevelop)](http://software.opensuse.org/download/package?project=home:tpokorra:mono&package=monodevelop-opt). Select your operating system and follow the instructions. Then, you're ready to go.
+This is probably the most convenient way to start with Fusee. You'll need two packages: mono and monodevelop. You can get these packages by Timotheus Pokorra on [his project site](https://build.opensuse.org/project/show/home:tpokorra:mono) on opensuse.org. Here is an example for Ubuntu 13.10:
+
+    sudo sh -c "echo 'deb http://download.opensuse.org/repositories/home:/tpokorra:/mono/xUbuntu_13.10/ /' >> /etc/apt/sources.list.d/monodevelop-opt.list"
+
+    wget http://download.opensuse.org/repositories/home:tpokorra:mono/xUbuntu_13.10/Release.key
+    sudo apt-key add - < Release.key  
+
+    sudo apt-get update
+    sudo apt-get install mono-opt
+    sudo apt-get install monodevelop-opt
+
+    echo "alias mono='/opt/mono/bin/mono'" >> ~/.bashrc
+    echo "alias monodevelop='monodevelop-opt'" >> ~/.bashrc
+
+    . ~/.bashrc
+
+Then, you can start MonoDevelop (type "monodevelop" into the terminal) or try one of our example applications (type "mono Fusee.Example.*" into the terminal). Have fun!
 
 ### Sources
 
 _Warning: Compiling from sources might fail. This hasn't been tested! Skip if you don't know what you're doing._
 
-badgerports and meebey might be outdated. Install mono and MonoDevelop as shown above. Then update mono to the most recent version on [mono-project.com](http://download.mono-project.com/sources/mono/) or [GitHub](https://github.com/mono/mono) and restart. For more information check the official [README](https://github.com/mono/mono/blob/master/README).
+Public repositories might be outdated. Install mono and MonoDevelop from the official repositories (_apt-get install mono-runtime && apt-get install monodevelop_). Then, update mono to the most recent version available on [mono-project.com](http://download.mono-project.com/sources/mono/) or [GitHub](https://github.com/mono/mono) and restart. For more information check the official [README](https://github.com/mono/mono/blob/master/README).
     
 _either: **mono-project.com**_ _(stable)_
 
@@ -41,4 +57,4 @@ Updating MonoDevelop is possible but too complex for this article. If you're sti
 
 ## Fusee
 
-We recommend to install [Git](http://wiki.ubuntuusers.de/Git) and clone our Fusee repository and the submodule ([HowTo](https://github.com/FUSEEProjectTeam/Fusee/wiki/HOW-TO:-Get-the-project)). In MonoDevelop go to the settings and choose MSBuild/XBuild as the build tool. Then open Engine.sln and you're ready to go. If you don't know where to start, take a look at our HowTo.
+We recommend to install [Git](http://wiki.ubuntuusers.de/Git) and clone our Fusee repository and the submodule ([HowTo](https://github.com/FUSEEProjectTeam/Fusee/wiki/HOW-TO:-Get-the-project)). In MonoDevelop, go to the settings and choose MSBuild/XBuild as the build tool. Then open Engine.sln from FUSEE's main directory and you're ready to go. If you don't know where to start, take a look at our other tutorials.
