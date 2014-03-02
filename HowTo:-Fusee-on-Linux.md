@@ -4,7 +4,7 @@ This article will give you an overview on how to develop with Fusee on Ubuntu 12
 
 ### Packages
 
-This is probably the most convenient way to start with Fusee. You'll need two packages: mono and monodevelop. You can get these packages by Timotheus Pokorra on [his project site](https://build.opensuse.org/project/show/home:tpokorra:mono) on opensuse.org. Here is an example for Ubuntu 13.10:
+This is probably the most convenient way to start with Fusee. You'll need two packages: mono and monodevelop. You can get these packages from [Timotheus Pokorra's project site](https://build.opensuse.org/project/show/home:tpokorra:mono) on opensuse.org. Here is an example for Ubuntu 13.10:
 
     sudo sh -c "echo 'deb http://download.opensuse.org/repositories/home:/tpokorra:/mono/xUbuntu_13.10/ /' >> /etc/apt/sources.list.d/monodevelop-opt.list"
 
