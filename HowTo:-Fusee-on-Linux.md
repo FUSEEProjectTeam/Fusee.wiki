@@ -57,4 +57,4 @@ Updating MonoDevelop is possible but too complex for this article. If you're sti
 
 ## Fusee
 
-We recommend to install [Git](http://wiki.ubuntuusers.de/Git) and clone our Fusee repository and the submodule ([HowTo](https://github.com/FUSEEProjectTeam/Fusee/wiki/HOW-TO:-Get-the-project)). In MonoDevelop, go to the settings and choose MSBuild/XBuild as the build tool. Then open Engine.sln from FUSEE's main directory and you're ready to go. If you don't know where to start, take a look at our other tutorials.
+We recommend to install [Git](http://wiki.ubuntuusers.de/Git) and clone our Fusee repository and the submodule ([HowTo](https://github.com/FUSEEProjectTeam/Fusee/wiki/HOW-TO:-Get-the-project)). Then open Engine.sln from FUSEE's main directory in MonoDevelop and you're ready to go. If you don't know where to start, take a look at our other tutorials.
