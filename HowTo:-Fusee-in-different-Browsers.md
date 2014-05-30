@@ -1,5 +1,4 @@
-_**Remember: It's always better to upload all the files to web-server.**_
-
+_Remember: It's always better to upload all the files to web-server._
 # Chrome
 To use chrome !locally! to display a fusee web built project you have to start chrome with the following parameter:
 
