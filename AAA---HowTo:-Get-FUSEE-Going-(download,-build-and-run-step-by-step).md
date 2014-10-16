@@ -8,7 +8,7 @@
 
 1. Go to https://github.com/FUSEEProjectTeam/Fusee
 
-1. "Clone in Desktop" (if you are going to contribute) or "Fork" (if you want you own FUSEE project based on the original) 
+1. "Clone in Desktop" (if you are going to contribute) or "Fork" (if you want your own FUSEE project based on the original) 
 
 1. Open GitHub for Windows, Sign In, and select the FUSEE project
 
