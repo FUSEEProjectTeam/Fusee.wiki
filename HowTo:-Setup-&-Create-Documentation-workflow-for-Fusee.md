@@ -15,10 +15,10 @@ In order to create documentation .chm's and webpages the following software need
 ### Open Engine.shfbproj inside Fusee's main directory with Sandcastle Help File Builder
 * Under “Project Properties” – “Build”:  select “HTML” and “Website” as file format.
 * Make sure all Projects are selected. To change settings of a Project, simply single click it and options will appear at the bottom.
-![select project to change settings](https://raw.githubusercontent.com/FUSEEProjectTeam/Fusee/develop_lh/Doku/howTos/pictures/documentationWorkflow_2.jpg)
+![select project to change settings](https://raw.githubusercontent.com/FUSEEProjectTeam/Fusee/develop_lh/Help/HowTo_Images/Documentation/documentationWorkflow_2.jpg)
 * _Selected Projects, effective Jan 2015: Common, Core, KeyframeAnimation, Lidgren, Math.Core, OpenTK, SerializationContainer, SFMLAudio, SimpleScene and Xirkit_
 * Go to “Project Properties” – “Help File” and select “VS2013” as “Presentation Style”.
-![Presentation style](https://raw.githubusercontent.com/FUSEEProjectTeam/Fusee/develop_lh/Doku/howTos/pictures/documentationWorkflow_3.jpg)
+![Presentation style](https://raw.githubusercontent.com/FUSEEProjectTeam/Fusee/develop_lh/Help/HowTo_Images/Documentation/documentationWorkflow_3.jpg)
 * Now build it (“Documentation” – “Build Project”).
 
 
