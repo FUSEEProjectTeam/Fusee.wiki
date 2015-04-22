@@ -5,7 +5,8 @@ Every external binary which is used in fusee is mentioned there. You can check t
 After updating a lib/bin please update the Version number in the **LICENSE** file to the version you have updated. Best process is to start at the top and move on to the bottom. Always test the fusee build after every update.
 
 ### The LICENCE file looks like this:
-`- Aforge - http://www.aforgenet.com/ - LGPL v3 / GPL v3 | Version: 2.2.5
+`
+- Aforge - http://www.aforgenet.com/ - LGPL v3 / GPL v3 | Version: 2.2.5
 - Bullet Physics - http://bulletphysics.org/ - zlib license | Version:
 - Cabin.ttf - http://www.google.com/fonts/specimen/Cabin - SIL Open Font License 1.1
 - FreeType - http://www.freetype.org/license.html - FTL / GPL 2.0 | Version: 2.5.5
@@ -21,4 +22,5 @@ After updating a lib/bin please update the Version number in the **LICENSE** fil
 - SFML - http://www.sfml-dev.org/ - zlib/libpng | Version:
 - SlimDX - http://slimdx.org/ - MIT/X11 | Version:
 - SharpFont - https://github.com/Robmaister/SharpFont - MIT | Version: commit 7f0e43
-- SoundJS - http://www.createjs.com/#!/SoundJS - MIT | Version: 0.6.0`
+- SoundJS - http://www.createjs.com/#!/SoundJS - MIT | Version: 0.6.0
+`
