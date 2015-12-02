@@ -1,2 +1,2 @@
-[FUSEE Project Structure]
-[How FUSEE Builds]
+FUSEE Project Structure []
+How FUSEE Builds []
