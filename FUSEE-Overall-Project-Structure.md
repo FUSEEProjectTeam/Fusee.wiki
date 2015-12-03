@@ -190,7 +190,7 @@ Folders
 -------
 Each folder resembles a sub-namespace. Strict 1 on 1 correspondence between folder names and namespaces. If
 possible, no sub-folders within projects (as this will generate namespaces). Consider flattening the project or
-creating sub-projects. Exceptions should be exceptional.
+creating sub-projects. Keep exceptions to this rule minimal.
 
 Declaration Libraries must be *Common*
 --------------------------------------
