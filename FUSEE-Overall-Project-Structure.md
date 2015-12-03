@@ -4,7 +4,7 @@ Note that these rules were created some time after the FUSEE project started. St
 contents may already obey to these rules.
 
   - [Coverage] (#Coverage)
-  - [FUSEE Project Details] #(FUSEE-Project-Details)
+  - [FUSEE Project Details] (#FUSEE-Project-Details)
 
 Coverage
 ========
