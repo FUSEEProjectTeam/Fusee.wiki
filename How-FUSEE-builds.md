@@ -1,3 +1,13 @@
+This page describes how the FUSEE build system works. If you want to understand the build system, either because you want to change it or add to it, or because you want to apply similar techniques in your own project's build, you will find some information here.
+
+###On this page
+ - [Background] (#background)
+ - [General Solution and Project Structure] (general-solution-and-project-structure)
+ - [Desktop Builds] (#desktop-builds)
+ - [Web Builds] (#web-builds)
+
+Background
+==========
 The FUSEE build system is built on top of msbuild, which is the build engine running inside Visual Studio. msbuild can also be run stand-alone, e.g. in automated build environments. Due to FUSEE's multiplatform nature, its integration with cross-compiled Java-Script and the need to control and transform digital assets with tools other than the standard compilers shipped with Visual Studio, some hand-coding in the msbuild project files (.csproj) is necessary to setup a consistent, usable, maintainable and extendable build system. All FUSEE custom build functionality is implemented in [FuseeRoot]\src\FuseeBuildActions.targets.xml. This file is included in all projects in the FUSEE source tree (with some exceptions below Tools and Uniplug...). This file should also be included in all custom projects _using_ FUSEE. 
 
 General Solution and Project Structure
