@@ -1,3 +1,9 @@
+#WARNING
+This page is outdated. Currently only a single light is supported. Multipass lighting is on the way. The render context support for muliple lights is deprecated.
+
+***
+
+
 RenderContext contains some methods to define up to 8 lights, which are used by some shaders.
 The Lights are represented by index 0 - 7 and have the following setable properties.
 
