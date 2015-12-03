@@ -1,4 +1,3 @@
-# Update Fusee ExternalBinaries
 To update the external libraries navigate to your Fusee folder and open the \Fusee\LICENSE file.
 Every external binary which is used in fusee is mentioned there. You can check the last updated version of the specific binary by the entry in the licence file.
 
