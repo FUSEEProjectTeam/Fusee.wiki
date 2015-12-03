@@ -1,4 +1,6 @@
-This page describes how the FUSEE build system works. If you want to understand the build system, either because you want to change it or add to it, or because you want to apply similar techniques in your own project's build, you will find some information here.
+This page describes how the FUSEE build system works. If you want to understand the build system, either because you 
+want to change it or add to it, or because you want to apply similar techniques in your own project's build, you will 
+find some information here.
 
 ###On this page
  - [Background] (#background)
@@ -8,11 +10,25 @@ This page describes how the FUSEE build system works. If you want to understand 
 
 Background
 ==========
-The FUSEE build system is built on top of msbuild, which is the build engine running inside Visual Studio. msbuild can also be run stand-alone, e.g. in automated build environments. Due to FUSEE's multiplatform nature, its integration with cross-compiled Java-Script and the need to control and transform digital assets with tools other than the standard compilers shipped with Visual Studio, some hand-coding in the msbuild project files (.csproj) is necessary to setup a consistent, usable, maintainable and extendable build system. All FUSEE custom build functionality is implemented in [FuseeRoot]\src\FuseeBuildActions.targets.xml. This file is included in all projects in the FUSEE source tree (with some exceptions below Tools and Uniplug...). This file should also be included in all custom projects _using_ FUSEE. 
+The FUSEE build system is built on top of msbuild, which is the build engine running inside Visual Studio. msbuild
+can also be run stand-alone, e.g. in automated build environments. Due to FUSEE's multiplatform nature, its integration
+with cross-compiled Java-Script and the need to control and transform digital assets with tools other than the standard
+compilers shipped with Visual Studio, some hand-coding in the msbuild project files (.csproj) is necessary to setup 
+a consistent, usable, maintainable and extendable build system. All FUSEE custom build functionality is implemented
+in [FuseeRoot]\src\FuseeBuildActions.targets.xml. This file is included in all projects in the FUSEE source tree 
+(with some exceptions below Tools and Uniplug...). This file should also be included in all custom projects 
+_using_ FUSEE. 
 
 General Solution and Project Structure
 ======================================
-The entire FUSEE source code is located below [FuseeRoot]\src. Solutions for various aspects containing different sub-sets of FUSEE projects are located directly below src. From there subfolders contain projects (mainly .csproj files for C# projects; Some .vcproj files for C++ projects exist). All output is built into folders below [FuseeRoot]\bin{Debug|Release}. Temporary files are built into folders named after their project files below [FuseeRoot]\tmp. So, in contrast to standard C# projects created with Visual Studio, FUSEE projects do NOT genarate any output to folders directly within the source tree. All temporary and binary output is written into special folders outside of src. To evoke a clean build users should be able to simply delete all contents below [FuseeRoot]\bin and [FuseeRoot]\tmp.  
+The entire FUSEE source code is located below [FuseeRoot]\src. Solutions for various aspects containing different 
+sub-sets of FUSEE projects are located directly below src. From there subfolders contain projects (mainly .csproj 
+files for C# projects; Some .vcproj files for C++ projects exist). All output is built into folders below 
+[FuseeRoot]\bin{Debug|Release}. Temporary files are built into folders named after their project files below 
+[FuseeRoot]\tmp. So, in contrast to standard C# projects created with Visual Studio, FUSEE projects do NOT genarate
+any output to folders directly within the source tree. All temporary and binary output is written into special 
+folders outside of src. To evoke a clean build users should be able to simply delete all contents below 
+[FuseeRoot]\bin and [FuseeRoot]\tmp.  
 
 Solutions
 ---------
@@ -23,7 +39,8 @@ Fusee.Engine.sln. Solutions should reside directly in the "[FuseeRoot]/src" dire
 
 Projects
 --------
-The following alterations to standard projects exist in all FUSEE .csproj files. These alterations should be made to any new FUSEE project.
+The following alterations to standard projects exist in all FUSEE .csproj files. These alterations should be made 
+to any new FUSEE project.
 Open any .csproj-file in the FUSEE source tree and identify these settings.
 
 ```XML
@@ -49,7 +66,7 @@ Further down in the .csproj file, for each Configuration- and Platform-dependent
 		<DefineConstants>TRACE;DEBUG;PLATFORM_DESKTOP</DefineConstants>
 ```
 
-  - The `OutputPath` path is defined based on `FuseeBuildRoot` set earlier in the . The output path directs to [FuseeRoot]\bin
+  - The `OutputPath` path is defined based on `FuseeBuildRoot` set earlier in the project file. The output path directs to [FuseeRoot]\bin
   - The properties `BaseIntermediateOutputPath` and `IntermediateOutputPath` direct all temporary output to [FuseeRoot]\tmp
   - If the Library is an _Imp-Lib_ a platform-dependent constant is defined. This can be omitted in platform-independent
     portable libraries. The example here shows an _Imp-Lib_ for the `PLATFORM_DESKTOP` platform. Other platform-dependent 
@@ -77,27 +94,44 @@ favored over project references. The benefits of solution references are
  - No debug/release mismatches with common output directories.
  - Automatic project dependencies/build order management.
 
-All FUSEE DLL projects build their assembly output to a common place below the "[FuseeRoot]/bin" directory. Make sure that FUSEE DLL projects referencing other FUSEE projects have the `Copy Local` flag set to **false** (in the Properties window for that reference). Otherwise multithreaded rebuilding the solution will be messed up: Projects clean up their dependencies while other projects build at the same time and need a referenced assembly that was just deleted by the cleaning thread.
+All FUSEE DLL projects build their assembly output to a common place below the "[FuseeRoot]/bin" directory. Make 
+sure that FUSEE DLL projects referencing other FUSEE projects have the `Copy Local` flag set to **false** (in the 
+Properties window for that reference). Otherwise multithreaded rebuilding the solution might be messed up: Projects
+clean up their dependencies while other projects build at the same time and need a referenced assembly that was
+just deleted by the cleaning thread.
 
-**This does not hold for FUSEE EXE projects!** Make sure that projects creating .exe files do indeed have the `Copy Local` flag set to **true**. This way, all necessary content is copied to the output folder of the executable.   
+**This does not hold for FUSEE EXE projects!** Make sure that projects creating .exe files do indeed have the
+`Copy Local` flag set to **true**. This way, all necessary content is copied to the output folder of the executable.   
 
-Make sure to ***not*** have _Log-Libs_ directly reference _Imp-Libs_. Obviously, _Log-Libs_ use functionality implemented in _Imp-Libs_ but these dependcies are injected at run-time (look for the `InjectMe` attribute in FUSEE code). Make sure that FUSEE solutions explicitely define injected dependencies since Visual Studion cannot keep track of dependencies resulting from run-time injection. See the Platform-Dependent Application Projects of the "Simple" example to see how to inject dependencies.
+Make sure to ***not*** have _Log-Libs_ directly reference _Imp-Libs_. Obviously, _Log-Libs_ use functionality 
+implemented in _Imp-Libs_ but these dependcies are injected at run-time (look for the `InjectMe` attribute in FUSEE 
+code). Make sure that FUSEE solutions explicitely define injected dependencies since Visual Studion cannot keep 
+track of dependencies resulting from run-time injection. See the Platform-Dependent Application Projects of the 
+"Simple" example to see how to inject dependencies.
 
 Processor Platform
 ------------------
 Whenever possible, use `AnyCPU` as the only available processor platform. This might be impossible in cases where 
 a processor-platform-specific native (unmanaged) dll is referenced. This should happen ONLY to either _Imp-Libs_ 
-or platform-depndent Application projects. In these cases there should be NO `AnyCPU` processor defined within the .csproj at all. Instead, an `x86` platform condition should exist, and possible other conditions if 
+or platform-depndent Application projects. In these cases there should be NO `AnyCPU` processor defined within the 
+.csproj at all. Instead, an `x86` platform condition should exist, and possible other conditions if 
 imlementations of the nativ library exist for other platforms.  
  
 
 Desktop Builds
 ==============
-The FUSEE project types most similar to standard Visual Studio C# projects are Desktop projects. There are _Imp-Lib_ as well as Application projects targeted towards the Desktop platform. Sometimes _Imp-Libs_ reference third-party libraries providing functionality needed by the implementation. These (managed) third party libs in turn sometimes require unmanaged functionality from native dlls. While msbuild copies all managed references to the output, this is not the case for unmanaged dlls. The FUSEE build system provides functionality to also copy native references with whenever managed dlls referencing them are written to some output path during the build. 
+The FUSEE project types most similar to standard Visual Studio C# projects are Desktop projects. There are 
+_Imp-Lib_ as well as Application projects targeted towards the Desktop platform. Sometimes _Imp-Libs_ reference
+third-party libraries providing functionality needed by the implementation. These (managed) third party libs
+in turn sometimes require unmanaged functionality from native dlls. While msbuild copies all managed 
+references to the output, this is not the case for unmanaged dlls. The FUSEE build system provides functionality
+to also copy native references whenever managed dlls referencing them are written to some output path during
+the build. 
 
 Declaring Native References
 ---------------------------
-A C# project requiring native references can include references by adding the following code directly to their respective C# project file (.csproj):
+A C# project requiring native references can include references by adding the following code directly to their 
+respective C# project file (.csproj):
 
 ```XML
 	<ItemGroup>
@@ -146,11 +180,42 @@ From a user perspective, you need to perform the following tasks
 
 Declaring JavaScript files
 --------------------------
-Put all JavaScript files below a Scripts subfolder under your .csproj and mark them as `FUSEE_External_JavaScript`.
+Put all JavaScript files below a Scripts subfolder under your .csproj and mark them as `FUSEE_External_JavaScript`. You can 
+do this directly in Visual Studio's Solution Explorer as long as the .js files physically reside in the Scripts folder:
 
-Setup an Application Project (exe) for the Web Platform
+![JavaScript in a Project Scripts folder](Images/How-FUSEE-builds/ScriptsFolder.png)
+
+For every JavaScript (.js) file listed here, set its "Build Action" to `FUSEE_External_JavaScript` in the File's Properties window.
+
+![Setting the Build Action for JavaScript files](Images/How-FUSEE-builds/ScriptBuildAction.png)
+
+This will result in the .js files listed under the `FUSEE_External_JavaScript` item category. So this process is similar to declaring 
+external native libraries explained above. Here's how the resulting .csproj contents looks like:
+
+```XML
+  <ItemGroup>
+    <FUSEE_External_JavaScript Include="Scripts\Fusee.Engine.Imp.Graphics.Web.Ext.js" />
+    <FUSEE_External_JavaScript Include="Scripts\opentype.js" />
+    <FUSEE_External_JavaScript Include="Scripts\SystemExternals.js" />
+  </ItemGroup>
+```
+
+If a project contains JavaScripts files marked as above, the Targets
+ 
+  - `FuseeCopyExternalJavaScript`
+  - `FuseeResolveJavaScriptDependencies`
+
+implemented in [FuseeRoot]\src\FuseeBuildActions.targets.xml perform the (recursive) propagation of .js files up
+to the final destination (typcally a Web application project).
+
+
+Setup an Application Project (html) for the Web Platform
 -------------------------------------------------------
-In addtion to the OutputPath, set a FuseeWebOutputPath property. 
+Any application project that should generate html/js output to be displayed in a web browser must be setup for JSIL cross
+compilation. To do this, the application project must generate an executable (instead of a dll). The only purpose of 
+this generated executable is to be passed as input to the JSIL cross-compiler. So this (dummy-) executable with all its
+dependencies can be considered temporary build output. In addition the place where the cross-compiled result (js/html) 
+should be placed, must be specified. This must be done in the .csproj file generation the temporary exe:  
 
 ```XML
     <FuseeWebOutputPath>$(FuseeBuildRoot)\bin\$(Configuration)\Examples\Simple\Web\</FuseeWebOutputPath>
@@ -159,5 +224,18 @@ In addtion to the OutputPath, set a FuseeWebOutputPath property.
     <IntermediateOutputPath>$(BaseIntermediateOutputPath)\</IntermediateOutputPath>
 ```
 
+ - In addtion to the `OutputPath`, set a `FuseeWebOutputPath` property, directing Web output to some place below [FuseeRoot]\bin.
+ - The original `OutputPath` is set to someplace below [FuseeRoot]\tmp, so the original C#-Compiler output is created
+   at some temporary location.
+
+The Targets performing points 3..6 from the list (all implemented in [FuseeRoot]\src\FuseeBuildActions.targets.xml) are
+
+  - `FuseeJSILCompile`
+  - `FuseeCopyJSILJavaScript`
+  - `FuseeCopyWebAssetsStylesNHtml`
+  - `FuseeWebTools`
+
+All of these targets operate under the  `Condition=" '$(FuseeWebOutputPath)' != '' "`, so to trigger building a cross
+compiled application, you need to set the `<FuseeWebOutputPath>` as shown above.
 
   
