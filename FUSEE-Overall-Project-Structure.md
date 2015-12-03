@@ -1,9 +1,9 @@
-This document describes the rules after that projects within FUSEE should be structured as well as
+This page describes the rules after that projects within FUSEE should be structured as well as
 the reasons behind these rules. 
 Note that these rules were created some time after the FUSEE project started. Still not all FUSEE 
 contents may already obey to these rules.
 
-###In this file
+###On this page
   - [Coverage] (#coverage)
   - [FUSEE Project Details] (#fusee-project-details)
   - [FUSEE Project Conventions] (#fusee-project-conventions)
