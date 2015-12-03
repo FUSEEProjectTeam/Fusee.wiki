@@ -142,7 +142,11 @@ respective C# project file (.csproj):
 
 See how items can be listed under the `FUSEE_Native_Library` item name without actually residing in a "Natives" subfolder below the
 .csproj they are liste. Here, the native dll physically resides somewhere below [FuseeRoot]\ext but appears inside a folder named
-"Natives" when displayed in Visual Studio's Solution Explorer. Items listed as `FUSEE_Native_Library` are treated in the following way:
+"Natives" when displayed in Visual Studio's Solution Explorer. 
+
+![Native dlls in a Project Natives folder](Images/How-FUSEE-builds/NativesFolder.png)
+
+Items listed as `FUSEE_Native_Library` are treated in the following way:
 
   1. All native libraries of a project are copied to a subfolder named <project-name>.Natives.
   2. For all references of a library-project (dll), any contents of a (maybe non-existing) sub-folder called 
