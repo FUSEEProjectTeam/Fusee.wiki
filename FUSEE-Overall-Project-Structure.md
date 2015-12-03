@@ -3,8 +3,8 @@ the reasons behind these rules.
 Note that these rules were created some time after the FUSEE project started. Still not all FUSEE 
 contents may already obey to these rules.
 
-  o [Coverage] (#Coverage)
-  
+  - [Coverage] (#Coverage)
+  - [FUSEE Project Details] #(FUSEE-Project-Details)
 
 Coverage
 ========
