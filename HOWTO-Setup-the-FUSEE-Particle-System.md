@@ -1,5 +1,5 @@
 # How To: Setup particle system
-The Fusee particle system enables to create particle simulations like fire, smoke or explosions. For each particle system there will be created a mesh which consists a lot triangles which represents particles. You can manipulate several properties to create your own particle effects.
+The FUSEE particle system enables to create particle simulations like fire, smoke or explosions. For each particle system there will be created a mesh which consists a lot triangles which represents particles. You can manipulate several properties to create your own particle effects.
 
 ## Description of properties
 There are 16 components of the particle system. You can define them, when create a new object. 
