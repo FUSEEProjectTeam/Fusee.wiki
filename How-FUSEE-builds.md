@@ -99,10 +99,12 @@ Declaring Native References
 ---------------------------
 A C# project requiring native references can include references by adding the following code directly to their respective C# project file (.csproj):
 
+```XML
 	<ItemGroup>
 		<FUSEE_Native_Library Include="$(FuseeBuildRoot)\ext\SFML\Windows\csfml-audio-2.dll">
 			<Link>Natives\csfml-audio-2.dll</Link>
 		</FUSEE_Native_Library>
+```
 
 See how items can be listed under the `FUSEE_Native_Library` item name without actually residing in a "Natives" subfolder below the
 .csproj they are liste. Here, the native dll physically resides somewhere below [FuseeRoot]\ext but appears inside a folder named
