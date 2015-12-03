@@ -1,3 +1,6 @@
+#WARNING
+This page is outdated. Currently Linux is not supported as a build-/development-platform. However, we want to enable FUSEE standalone applications to work under Linux. 
+
 This article will give you an overview on how to develop with Fusee on Ubuntu 12.04 or newer versions. Other distributions might or might not work and haven't been tested yet. Please feel free to contact us if you receive any error messages.
 
 ## Mono and MonoDevelop
