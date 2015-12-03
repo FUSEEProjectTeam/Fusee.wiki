@@ -261,7 +261,7 @@ to projects further up in the directory tree. In addition, the following rules m
 
 
 
-Example File Structure 
+Example File Structure
 ======================
 At the time of writing the following structure seems a good goal to be applied to the current 
 -rather historically grown- project structure. Each entry shows the directeroy level followed
