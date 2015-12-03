@@ -2,7 +2,7 @@ This page describes how the FUSEE build system works. If you want to understand 
 
 ###On this page
  - [Background] (#background)
- - [General Solution and Project Structure] (general-solution-and-project-structure)
+ - [General Solution and Project Structure] (#general-solution-and-project-structure)
  - [Desktop Builds] (#desktop-builds)
  - [Web Builds] (#web-builds)
 
