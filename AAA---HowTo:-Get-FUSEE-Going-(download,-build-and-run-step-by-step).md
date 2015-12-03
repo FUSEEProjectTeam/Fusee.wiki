@@ -1,10 +1,10 @@
 # Get FUSEE going
 
-1. Install any Visual Studio 2013 license (except for Express - will NOT work)
+1. Install any Visual Studio 2015 license
 
 1. Sign up for GitHub (https://github.com/ - it's free)
 
-1. Install GitHub for Windows (https://windows.github.com/ - free as well)
+1. Install GitHub Desktop (https://desktop.github.com/ - free as well)
 
 1. Go to https://github.com/FUSEEProjectTeam/Fusee
 
