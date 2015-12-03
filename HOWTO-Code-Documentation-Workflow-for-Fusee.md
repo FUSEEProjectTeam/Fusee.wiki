@@ -2,7 +2,7 @@
 To keep Fusee documentation up to date several tools are used in addition to Microsoft Visual Studio.
 In order to create documentation .chm's and webpages the following software needs to be installed:
 * Ghostdoc(free version): [http://submain.com/products/ghostdoc.aspx](http://submain.com/products/ghostdoc.aspx)
-* Sandcastle Help File Builder: [http://shfb.codeplex.com/](http://shfb.codeplex.com/)
+* Sandcastle Help File Builder: [https://github.com/EWSoftware/SHFB](https://github.com/EWSoftware/SHFB)
 
 ## Setup and create documentation workflow for Fusee
 ### Enable XML Documentation Files in target project
