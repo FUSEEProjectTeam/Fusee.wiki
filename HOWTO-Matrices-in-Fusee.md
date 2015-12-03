@@ -1,3 +1,6 @@
+#WARNING
+This page is outdated. Currently FUSEE uses column-major matrix layout (the rightmost column of a 4x4 matrix contains the translation part, NOT the bottom row). To transform a vector with a matrix, multiply the vector from the right: `vtransformed = M * v`
+
 # Matrices in Fusee
 
 Note: This article explains how matrix operations are handled by Fusee. 
