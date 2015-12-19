@@ -113,7 +113,7 @@ Processor Platform
 ------------------
 Whenever possible, use `AnyCPU` as the only available processor platform. This might be impossible in cases where 
 a processor-platform-specific native (unmanaged) dll is referenced. This should happen ONLY to either _Imp-Libs_ 
-or platform-depndent Application projects. In these cases there should be NO `AnyCPU` processor defined within the 
+or platform-dependent Application projects. In these cases there should be NO `AnyCPU` processor defined within the 
 .csproj at all. Instead, an `x86` platform condition should exist, and possible other conditions if 
 imlementations of the nativ library exist for other platforms.  
  
@@ -218,8 +218,10 @@ Setup an Application Project (html) for the Web Platform
 Any application project that should generate html/js output to be displayed in a web browser must be setup for JSIL cross
 compilation. To do this, the application project must generate an executable (instead of a dll). The only purpose of 
 this generated executable is to be passed as input to the JSIL cross-compiler. So this (dummy-) executable with all its
-dependencies can be considered temporary build output. In addition the place where the cross-compiled result (js/html) 
-should be placed, must be specified. This must be done in the .csproj file generation the temporary exe:  
+dependencies can be considered temporary build output. 
+
+###Build to tmp and set the ```WebOutputPath```
+Thus the 'normal' VisualStudio ```OutputPath``` property is redirected to somewhere below tmp. The place where the cross-compiled result (js/html) should be placed, must be specified. This must be done in the .csproj file generation the temporary exe:  
 
 ```XML
     <FuseeWebOutputPath>$(FuseeBuildRoot)\bin\$(Configuration)\Examples\Simple\Web\</FuseeWebOutputPath>
@@ -242,4 +244,25 @@ The Targets performing points 3..6 from the list (all implemented in [FuseeRoot]
 All of these targets operate under the  `Condition=" '$(FuseeWebOutputPath)' != '' "`, so to trigger building a cross
 compiled application, you need to set the `<FuseeWebOutputPath>` as shown above.
 
+###Add necessary pre-built dependencies
+The normal JSILc operation is to cross-compile the application (.exe) file and recursively all referenced dlls yielding all necessary output as JavaScript files. The generated JavaScript file is named after the respective assembly's long name, e.g.
+
+	mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089.js
+
+(<- it's a file name!!). Unfortunately there are cases where such files are either not generated at all or where generated output should be overridden by other files:
+
+  - A portable library may use functionality from the .NET Framework, typically implemented in some System.*.dll.
+    Portable libraries don't explicitely reference .NET Framework dlls such as mscorlib or System. Thus JSILc will 
+	not generate JavaScript files for these dlls.
+  - Typically generated JavaScript for .NET Framework dlls are massive in size. A manually stripped-down version can 
+    dramatically speed up load and setup-time of the resulting JavaScript/HTML application. 
+
+For both cases it is best practice to add the files to the Web Platform application project (.csproj). These scripts should
+be listed under the `FUSEE_External_JavaScript` as mentioned above. If the files do not reside in a folder under the project folder, you may as well add the files as Item links as described under [Declaring Native References](#Declaring-Native-References "Declaring Native References"). As a convention you may put these files (or links) into a folder called "Framework Scripts"
+to emphasize the destinction to "ordinary" external JavaScrips (containing self-implemented functionality rather than .NET Framework functionality.
+
+![Framework Scripts in Visual Studio](Images/How-FUSEE-builds/FrameworkScriptsFolder.png)
+
+You can find a number of such scripts that will possibly override JSIL-generated scripts in [FuseeRoot]\ext\JSIL\FrameworkScripts. 
   
+
