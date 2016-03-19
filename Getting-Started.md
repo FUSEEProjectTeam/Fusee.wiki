@@ -41,24 +41,25 @@
    FUSEE and the Simple Desktop application will build and run.
    
 	![Fusee Simple Desktop Screenshot](Images/Getting-Started/SimpleDesktop.png)
- - You may also want to build and try the Simple Example for Web and for Android:
-   - *Web*
-     - Select the Startup Project to be "Fusee.Engine.Examples.Simple.Web"
-     - Build the solution (Menu: Build -> Build Solution) or directly start the Example (Start button)
-	 FUSEE and the simple example will be built as a web-application and started in a web browser.
-	 
-	 ![Fusee Simple Web Screenshot](Images/Getting-Started/SimpleWeb.png)
+ - You may also want to build and try the Simple Example for Web and for Android
+ 
+##Web
+ - Select the Startup Project to be "Fusee.Engine.Examples.Simple.Web"
+ - Build the solution (Menu: Build -> Build Solution) or directly start the Example (Start button)
+ FUSEE and the simple example will be built as a web-application and started in a web browser.
+ 
+ ![Fusee Simple Web Screenshot](Images/Getting-Started/SimpleWeb.png)
 
-   - *Android*
-     - Connect an appropriate Android Device (Android 4.4 or higher, OpenGL ES 2.0 or higher)
-	   or configure a local Android emulator with the appropriate capabilities.
-     - Select the Startup Project to be "Fusee.Engine.Examples.Simple.Android"
-     - Build the solution (Menu: Build -> Build Solution) or directly start the Example 
- 	 ![Fusee Simple Android Screenshot](Images/Getting-Started/AndroidStartSettings.png)
-	 - Select the Android device (or emulator) do start using the options given under the Start button.
-	 FUSEE and the simple example will be built for Android and started on the specified device.
-	 
- 	 ![Fusee Simple Android Screenshot](Images/Getting-Started/SimpleAndroid.jpg)
+##Android
+ - Connect an appropriate Android Device (Android 4.4 or higher, OpenGL ES 2.0 or higher)
+   or configure a local Android emulator with the appropriate capabilities.
+ - Select the Startup Project to be "Fusee.Engine.Examples.Simple.Android"
+ - Build the solution (Menu: Build -> Build Solution) or directly start the Example 
+ ![Fusee Simple Android Screenshot](Images/Getting-Started/AndroidStartSettings.png)
+ - Select the Android device (or emulator) do start using the options given under the Start button.
+ FUSEE and the simple example will be built for Android and started on the specified device.
+ 
+ ![Fusee Simple Android Screenshot](Images/Getting-Started/SimpleAndroid.jpg)
 	
 
    
