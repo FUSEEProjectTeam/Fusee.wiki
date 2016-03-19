@@ -1,5 +1,6 @@
 
-#Prerequisites:
+#Prerequisites
+
  - Register with [GitHub] (https://github.com/)
  - Download and install [Github Desktop] (https://desktop.github.com/)
  - Pick a recent version of Visual Studio (Version 2015 or higher).
@@ -11,7 +12,8 @@
    If you are student you may be eligible for a [free educational version] (https://www.jetbrains.com/student/)
  
  
-#Get FUSEE
+#Get FUSEE (clone it)
+
  - Open Chrome or Firefox (Edge will not work). Login with your GitHub account and browse to https://github.com/FUSEEProjectTeam/Fusee.
  - Open the GitHub Desktop application.
  - From your browser's URL-Address line, drag the small greenish icon with the lock symbol next to the URL to 
@@ -19,5 +21,12 @@
    ![Drag-From area in Chrome](Images/Getting-Started/CloneFromChrome.png) 
    ![Drag-From area in Firefox](Images/Getting-Started/CloneFromFirefox.png) 
  - The GitHub Desktop window will show a message like "Drop to clone FUSEE". Drop it!
+ - Specify a local directory on your hard disk where FUSEE will be installed.
+ - Alternative for ADVANCED Users: If you are planning to contribute to the FUSEE engine (and not try using it)
+   consider to fork the repository instead of cloning it as described above.
    
    
+ #Build FUSEE
+ 
+  - Identify your local FUSEE installation directory. Will be called _[FuseeRoot]_ from now on.
+  - Open [FuseeRoot]\src\Fusee.Engine.Simple.sln in Visual Studio (e.g. by double-clicking it).
