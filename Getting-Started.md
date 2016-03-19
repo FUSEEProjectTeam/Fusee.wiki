@@ -1,4 +1,6 @@
 
+
+
 #Prerequisites
 
  - Register with [GitHub] (https://github.com/)
@@ -26,7 +28,35 @@
    consider to fork the repository instead of cloning it as described above.
    
    
- #Build FUSEE
+#Build FUSEE
+
+ - Identify your local FUSEE installation directory. Will be called _[FuseeRoot]_ from now on.
+ - Open [FuseeRoot]\src\Fusee.Engine.Simple.sln in Visual Studio (e.g. by double-clicking it).
+ - Set the following Configuration to be "Active":
+    - Active Solution Configuration: "Debug"
+	- Active Solution Platform: "x86"
+	- Startup Project: "Fusee.Engine.Examples.Simple.Desktop"
+	![Visual Studio Active Settings](Images/Getting-Started/VSActiveSettings.png)
+ - Build the solution (Menu: Build -> Build Solution) or directly start the Example (Start button)
+   Fusee and the Simple Desktop application will build and run.
+	![Fusee Simple Desktop Screenshot](Images/Getting-Started/SimpleDesktop.png)
+ - You may also want to build and try the Simple Example for Web and for Android:
+   - *Web*
+     - Select the Startup Project to be "Fusee.Engine.Examples.Simple.Web"
+     - Build the solution (Menu: Build -> Build Solution) or directly start the Example (Start button)
+ 	 ![Fusee Simple Web Screenshot](Images/Getting-Started/SimpleWeb.png)
+
+   - *Android*
+     - Connect an appropriate Android Device (Android 4.4 or higher, OpenGL ES 2.0 or higher)
+	   or configure a local Android emulator with the appropriate capabilities.
+     - Select the Startup Project to be "Fusee.Engine.Examples.Simple.Android"
+     - Build the solution (Menu: Build -> Build Solution) or directly start the Example 
+ 	 ![Fusee Simple Android Screenshot](Images/Getting-Started/AndroidStartSettings.png)
+	 - Select the Android device (or emulator) do start using the options given under the Start button.
+ 	 ![Fusee Simple Android Screenshot](Images/Getting-Started/SimpleAndroid.jpg)
+	
+
+   
+	
+	
  
-  - Identify your local FUSEE installation directory. Will be called _[FuseeRoot]_ from now on.
-  - Open [FuseeRoot]\src\Fusee.Engine.Simple.sln in Visual Studio (e.g. by double-clicking it).
