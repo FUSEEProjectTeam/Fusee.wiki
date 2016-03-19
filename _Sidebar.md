@@ -1,4 +1,4 @@
-[Get FUSEE going] (HOWTO-Get-FUSEE-Going-(download,-build-and-run-step-by-step))
+[Getting Started] (Getting-Started)
 
 [Overall Project Structure](FUSEE-Overall-Project-Structure)
 
