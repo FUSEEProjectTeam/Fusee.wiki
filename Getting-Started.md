@@ -24,8 +24,15 @@
    ![Drag-From area in Firefox](Images/Getting-Started/CloneFromFirefox.png) 
  - The GitHub Desktop window will show a message like "Drop to clone FUSEE". Drop it!
  - Specify a local directory on your hard disk where FUSEE will be installed.
+ - Create a system variable named `FuseeBuildRoot` and set it to the directory chosen above
+ 
+   ![Create a system variable FuseeBuildRoot](Images/Getting-Started/SetSystemVariable.png)
+ 
+ 
  - Alternative for ADVANCED Users: If you are planning to contribute to the FUSEE engine (and not try using it)
    consider to fork the repository instead of cloning it as described above.
+
+
    
    
 #Build FUSEE
@@ -41,12 +48,12 @@
    FUSEE and the Simple Desktop application will build and run.
    
 	![Fusee Simple Desktop Screenshot](Images/Getting-Started/SimpleDesktop.png)
- - You may also want to build and try the Simple Example for Web and for Android
+ - You may also want to try building the Simple Example for Web and for Android
  
 ##Web
  - Select the Startup Project to be "Fusee.Engine.Examples.Simple.Web"
- - Build the solution (Menu: Build -> Build Solution) or directly start the Example (Start button)
- FUSEE and the simple example will be built as a web-application and started in a web browser.
+ - Build the solution (Menu: Build -> Build Solution) or directly start the Example (Start button).
+ FUSEE and the simple example will be built as a web application and started in your default browser (Chrome works best).
  
  ![Fusee Simple Web Screenshot](Images/Getting-Started/SimpleWeb.png)
 
@@ -56,10 +63,12 @@
  - Select the Startup Project to be "Fusee.Engine.Examples.Simple.Android"
  - Build the solution (Menu: Build -> Build Solution) or directly start the Example 
  ![Fusee Simple Android Screenshot](Images/Getting-Started/AndroidStartSettings.png)
- - Select the Android device (or emulator) do start using the options given under the Start button.
+ - Select the Android device (or emulator) to start using the options given under the Start button.
  FUSEE and the simple example will be built for Android and started on the specified device.
  
  ![Fusee Simple Android Screenshot](Images/Getting-Started/SimpleAndroid.jpg)
+ 
+ #Prepare for Custom Projects
 	
 
    
