@@ -3,15 +3,15 @@
 
 #Prerequisites
 
- - Register with [GitHub] (https://github.com/)
- - Download and install [Github Desktop] (https://desktop.github.com/)
+ - Register with [GitHub] (https://github.com/).
+ - Download and install [Github Desktop] (https://desktop.github.com/).
  - Pick a recent version of Visual Studio (Version 2015 or higher).
    Make sure to include the contained Xamarin installation option during installation.
    If you are student you may be eligible for a free educational version of
    Visual Studio and [Xamarin through DreamSpark] (https://www.dreamspark.com/Product/Product.aspx?productid=100).
  - For advanced in-editor error checking and IntelliSense support, install
    JetBrain's [ReSharper] (https://www.jetbrains.com/resharper/download/). Resharper is commercial software.
-   If you are student you may be eligible for a [free educational version] (https://www.jetbrains.com/student/)
+   If you are student you may be eligible for a [free educational version] (https://www.jetbrains.com/student/).
  
  
 #Get FUSEE (clone it)
@@ -24,9 +24,9 @@
    ![Drag-From area in Firefox](Images/Getting-Started/CloneFromFirefox.png) 
  - The GitHub Desktop window will show a message like "Drop to clone FUSEE". Drop it!
  - Specify a local directory on your hard disk where FUSEE will be installed.
- - Create a system variable named `FuseeBuildRoot` and set it to the directory chosen above
+ - Create a system variable named `FuseeRoot` and set it to the directory chosen above *with a trailing Backslash*.
  
-   ![Create a system variable FuseeBuildRoot](Images/Getting-Started/SetSystemVariable.png)
+   ![Create a system variable FuseeRoot](Images/Getting-Started/SetSystemVariable.png)
  
  
  - Alternative for ADVANCED Users: If you are planning to contribute to the FUSEE engine (and not try using it)
@@ -44,7 +44,7 @@
 	- Active Solution Platform: "x86"
 	- Startup Project: "Fusee.Engine.Examples.Simple.Desktop"
 	![Visual Studio Active Settings](Images/Getting-Started/VSActiveSettings.png)
- - Build the solution (Menu: Build -> Build Solution) or directly start the Example (Start button)
+ - Build the solution (Menu: Build -> Build Solution) or directly start the Example (Start button).
    FUSEE and the Simple Desktop application will build and run.
    
 	![Fusee Simple Desktop Screenshot](Images/Getting-Started/SimpleDesktop.png)
@@ -68,7 +68,7 @@
  
  ![Fusee Simple Android Screenshot](Images/Getting-Started/SimpleAndroid.jpg)
  
- #Prepare for Custom Projects
+
 	
 
    
