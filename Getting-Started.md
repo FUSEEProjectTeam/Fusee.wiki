@@ -14,8 +14,17 @@
    If you are student you may be eligible for a [free educational version] (https://www.jetbrains.com/student/).
  
  
-#Get FUSEE (clone it)
+#Get FUSEE 
+There are several ways to akquire the FUSEE sources.
 
+##Download FUSEE
+The easiest way to take a short look at FUSEE. Not that you will not be notified about changes in the FUSEE sources. Nor will you be able to receive incremental changes. If a new version of FUSEE needs to be installed, you will need to download, unzip and build the entire FUSEE library from scratch.
+ - Browse https://github.com/FUSEEProjectTeam/Fusee
+ - Hit the `Donload ZIP` button
+ - Uncompress the downloaded ZIP file with some decent unzipper (e.g. 7zip). The built-in Windows decompressor will not work as it marks the deflated dll files contained within the ZIP file as unsafe. As a result the Web build will not work.
+ 
+##Clone FUSEE
+The recommended way if you want to create your own projects on top of FUSEE. This way you will be able to synchronize your local copy to the latest changes on GitHub.
  - Open Chrome or Firefox (Edge will not work). Login with your GitHub account and browse to https://github.com/FUSEEProjectTeam/Fusee.
  - Open the GitHub Desktop application.
  - From your browser's URL-Address line, drag the small greenish icon with the lock symbol next to the URL to 
@@ -24,16 +33,14 @@
    ![Drag-From area in Firefox](Images/Getting-Started/CloneFromFirefox.png) 
  - The GitHub Desktop window will show a message like "Drop to clone FUSEE". Drop it!
  - Specify a local directory on your hard disk where FUSEE will be installed.
- - Create a system variable named `FuseeRoot` and set it to the directory chosen above *with a trailing Backslash*.
+ 
+ ##Fork FUSEE
+ - Alternative for ADVANCED Users: If you are planning to edit the FUSEE source code or contribute to the FUSEE engine (and not only try using it) consider to fork the repository.
+
+Whichever way you chose to get the FUSEE sources. After getting them you should create a system variable named `FuseeRoot` and set it to the directory chosen above **with a trailing Backslash**.
  
    ![Create a system variable FuseeRoot](Images/Getting-Started/SetSystemVariable.png)
- 
- 
- - Alternative for ADVANCED Users: If you are planning to contribute to the FUSEE engine (and not try using it)
-   consider to fork the repository instead of cloning it as described above.
 
-
-   
    
 #Build FUSEE
 
