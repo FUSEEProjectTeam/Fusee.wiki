@@ -24,7 +24,7 @@ The easiest way to take a short look at FUSEE. You will not be notified about ch
  - Uncompress the downloaded ZIP file with some decent unzipper (e.g. 7zip). The built-in Windows decompressor will not work as it marks the deflated dll files contained within the ZIP file as unsafe. As a result the Web build will not work.
  
 ##Clone FUSEE
-The recommended way if you want to create your own projects on top of FUSEE. This way you will be able to synchronize your local copy to the latest changes on GitHub. Changes will be delivered incrementally to your local machine by using the `Sync` button in GitHub Desktop.
+The recommended way if you want to create your own projects on top of FUSEE. This way you will be able to synchronize your local copy to the latest changes on GitHub. Changes will be delivered incrementally to your local machine by using the `Sync` button in GitHub D
  - Open Chrome or Firefox (Edge will not work). Login with your GitHub account and browse to https://github.com/FUSEEProjectTeam/Fusee.
  - Open the GitHub Desktop application.
  - From your browser's URL-Address line, drag the small greenish icon with the lock symbol next to the URL to 
@@ -35,7 +35,9 @@ The recommended way if you want to create your own projects on top of FUSEE. Thi
  - Specify a local directory on your hard disk where FUSEE will be installed.
  
 ##Fork FUSEE
- - Alternative for ADVANCED Users: If you are planning to edit the FUSEE source code or contribute to the FUSEE engine (and not only try using it) consider to fork the repository.
+Alternative for ADVANCED Users: If you are planning to edit the FUSEE source code or contribute to the FUSEE engine (and not only try using it) consider to [fork] (https://help.github.com/articles/fork-a-repo/) the repository.
+
+___________________
 
 Whichever way you chose to get the FUSEE sources, after getting them you **must** create a system variable named `FuseeRoot` and set it to the directory chosen above **with a trailing Backslash**.
  
