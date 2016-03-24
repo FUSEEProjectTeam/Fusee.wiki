@@ -15,7 +15,7 @@
  
  
 #Get FUSEE 
-There are several ways to akquire the FUSEE sources.
+There are three different ways to akquire the FUSEE sources: Download, Clone or Fork FUSEE.
 
 ##Download FUSEE
 The easiest way to take a short look at FUSEE. Not that you will not be notified about changes in the FUSEE sources. Nor will you be able to receive incremental changes. If a new version of FUSEE needs to be installed, you will need to download, unzip and build the entire FUSEE library from scratch.
@@ -34,10 +34,10 @@ The recommended way if you want to create your own projects on top of FUSEE. Thi
  - The GitHub Desktop window will show a message like "Drop to clone FUSEE". Drop it!
  - Specify a local directory on your hard disk where FUSEE will be installed.
  
- ##Fork FUSEE
+##Fork FUSEE
  - Alternative for ADVANCED Users: If you are planning to edit the FUSEE source code or contribute to the FUSEE engine (and not only try using it) consider to fork the repository.
 
-Whichever way you chose to get the FUSEE sources. After getting them you should create a system variable named `FuseeRoot` and set it to the directory chosen above **with a trailing Backslash**.
+Whichever way you chose to get the FUSEE sources, after getting them you **must** create a system variable named `FuseeRoot` and set it to the directory chosen above **with a trailing Backslash**.
  
    ![Create a system variable FuseeRoot](Images/Getting-Started/SetSystemVariable.png)
 
