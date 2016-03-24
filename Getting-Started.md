@@ -24,7 +24,7 @@ The easiest way to take a short look at FUSEE. You will not be notified about ch
  - Uncompress the downloaded ZIP file with some decent unzipper (e.g. 7zip). The built-in Windows decompressor will not work as it marks the deflated dll files contained within the ZIP file as unsafe. As a result the Web build will not work.
  
 ##Clone FUSEE
-The recommended way if you want to create your own projects on top of FUSEE. This way you will be able to synchronize your local copy to the latest changes on GitHub. Changes will be delivered incrementally to your local machine by using the `Sync` button in GitHub D
+The recommended way if you want to create your own projects on top of FUSEE. This way you will be able to synchronize your local copy to the latest changes on GitHub. Changes will be delivered incrementally to your local machine by using the `Sync` button in GitHub Desktop.
  - Open Chrome or Firefox (Edge will not work). Login with your GitHub account and browse to https://github.com/FUSEEProjectTeam/Fusee.
  - Open the GitHub Desktop application.
  - From your browser's URL-Address line, drag the small greenish icon with the lock symbol next to the URL to 
