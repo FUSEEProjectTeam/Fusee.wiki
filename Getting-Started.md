@@ -18,13 +18,13 @@
 There are three different ways to akquire the FUSEE sources: Download, Clone or Fork FUSEE.
 
 ##Download FUSEE
-The easiest way to take a short look at FUSEE. Not that you will not be notified about changes in the FUSEE sources. Nor will you be able to receive incremental changes. If a new version of FUSEE needs to be installed, you will need to download, unzip and build the entire FUSEE library from scratch.
+The easiest way to take a short look at FUSEE. You will not be notified about changes in the FUSEE sources, nor will you be able to receive incremental changes. If a new version of FUSEE turns up, you will need to download, unzip and build the entire FUSEE library from scratch.
  - Browse https://github.com/FUSEEProjectTeam/Fusee
  - Hit the `Donload ZIP` button
  - Uncompress the downloaded ZIP file with some decent unzipper (e.g. 7zip). The built-in Windows decompressor will not work as it marks the deflated dll files contained within the ZIP file as unsafe. As a result the Web build will not work.
  
 ##Clone FUSEE
-The recommended way if you want to create your own projects on top of FUSEE. This way you will be able to synchronize your local copy to the latest changes on GitHub.
+The recommended way if you want to create your own projects on top of FUSEE. This way you will be able to synchronize your local copy to the latest changes on GitHub. Changes will be delivered incrementally to your local machine by using the `Sync` button in GitHub Desktop.
  - Open Chrome or Firefox (Edge will not work). Login with your GitHub account and browse to https://github.com/FUSEEProjectTeam/Fusee.
  - Open the GitHub Desktop application.
  - From your browser's URL-Address line, drag the small greenish icon with the lock symbol next to the URL to 
