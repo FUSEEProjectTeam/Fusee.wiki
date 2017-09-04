@@ -7,16 +7,18 @@ This Page describes how to get the FUSEE sources and how to prepare your local m
 
 # Prerequisites
 
- - Register with [GitHub] (https://github.com/).
- - Download and install [Github Desktop] (https://desktop.github.com/).
- - Pick a recent version of Visual Studio (Version 2015 or higher).
-   Make sure to include the contained Xamarin installation option during installation.
-   If you are student you may be eligible for a free educational version of
-   Visual Studio and [Xamarin through DreamSpark] (https://www.dreamspark.com/Product/Product.aspx?productid=100).
+ - Pick a recent version of Visual Studio (Version 2017 - 15.3.x.x or higher). If you are a student you may 
+   be eligible for a free educational version of Visual Studio Enterprise on 
+   [your School's Microsoft Imagine Webstore](https://imagine.microsoft.com/en-us/catalog/webstore). Make sure the
+   following Workloads are checked (if not set by default):
+   - **REQUIRED** _.NET Desktop Development_
+   - **OPTIONAL** if you're planning to run your FUSEE applications on Android: _Mobile Development with .NET_
+   - **OPTIONAL** if you're planning to work on FUSEE's Export-PlugIn for Blender: _Python Development_
+ - Register with [GitHub](https://github.com/).
+ - Download and install [Github Desktop](https://desktop.github.com/).
  - For advanced in-editor error checking and IntelliSense support, install
-   JetBrain's [ReSharper] (https://www.jetbrains.com/resharper/download/). Resharper is commercial software.
-   If you are student you may be eligible for a [free educational version] (https://www.jetbrains.com/student/).
- 
+   JetBrain's [ReSharper](https://www.jetbrains.com/resharper/download/). Resharper is commercial software.
+   If you are a student you may be eligible for a [free educational version](https://www.jetbrains.com/student/).
  
 # Get FUSEE 
 There are three different ways to akquire the FUSEE sources: Download, Clone or Fork FUSEE.
