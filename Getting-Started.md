@@ -9,11 +9,12 @@ This Page describes how to get the FUSEE sources and how to prepare your local m
 
  - Pick a recent version of Visual Studio (Version 2017 - 15.3.x.x or higher). If you are a student you may 
    be eligible for a free educational version of Visual Studio Enterprise on 
-   [your School's Microsoft Imagine Webstore](https://imagine.microsoft.com/en-us/catalog/webstore). Make sure the
-   following Workloads are checked (if not set by default):
+   [your School's Microsoft Imagine Webstore](https://imagine.microsoft.com/en-us/catalog/webstore). 
+   During installation, make sure the following 
+   [Workloads](https://www.visualstudio.com/vs/visual-studio-workloads/) are checked (if not set by default):
    - **REQUIRED** _.NET Desktop Development_
-   - **OPTIONAL** if you're planning to run your FUSEE applications on Android: _Mobile Development with .NET_
-   - **OPTIONAL** if you're planning to work on FUSEE's Export-PlugIn for Blender: _Python Development_
+   - **OPTIONAL** _Mobile Development with .NET_, if you're planning to run your FUSEE applications on Android.
+   - **OPTIONAL** _Python Development_, if you're planning to work on FUSEE's Export-Addon for Blender.
  - Register with [GitHub](https://github.com/).
  - Download and install [Github Desktop](https://desktop.github.com/).
  - For advanced in-editor error checking and IntelliSense support, install
