@@ -2,8 +2,8 @@ FUSEE's Input is prepared to handle arbitrary input devices and provide their va
  and centralized way to user code. Users can easily integrate existing handlers for supported input 
 devices and also can provide input device handlers ("drivers") for new hardware.
 
-###On this page
-  - [Concepts] (#Concepts)
+### On this page
+  - [Concepts](#Concepts)
 
 
 Concepts
