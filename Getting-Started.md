@@ -54,7 +54,7 @@ Whichever way you chose to get the FUSEE sources, after getting them you **must*
 # Build FUSEE
 
  - Identify your local FUSEE installation directory. Will be called _[FuseeRoot]_ from now on.
- - Open [FuseeRoot]\src\Fusee.Engine.Simple.sln in Visual Studio (e.g. by double-clicking it).
+ - Open [FuseeRoot]\src\Fusee.Engine.sln in Visual Studio (e.g. by double-clicking it).
  - Set the following Configuration to be "Active":
     - Active Solution Configuration: "Debug"
 	- Active Solution Platform: "x86"
