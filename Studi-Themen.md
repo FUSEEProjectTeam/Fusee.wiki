@@ -10,7 +10,7 @@ Aktuell wird an FUSEE im Rahmen des Forschungsprojekts RaVeNNA 4pi (https://www.
 
 Die folgenden Themen sind allgemein gefasst, sind aber von ihrem Fokus her interessant für die Folgenutzung im Projekt RaVeNNA 4PI. Angesprochen sind alle Studiengänge, Bachelor und Master.
 
-### Konzeption und Gestaltung einer Nutzeroberflächer für eine 3D-Applikation zur Befundung im Medizinischen Bereich.
+### 1. Konzeption und Gestaltung einer Nutzeroberflächer für eine 3D-Applikation zur Befundung im Medizinischen Bereich.
 
 Aufgaben:
 
@@ -24,7 +24,7 @@ Optional:
 
 Der Focus der Arbeit liegt auf der Konzeption und Validierung, die Erstellung der Prototypen kann durch die Betreuer übernommen werden.
 
-### FUSEE als Universal Viewer
+### 2. FUSEE als Universal Viewer
 
 Hier soll eine FUSEE Anwendung entwickelt werden die unabhängig der Form des zu Betrachtenden 3D-Models eine gute Nutzererfahrung zu bieten. Z.B. soll eine Art "Inspektionsmodus" der Oberfläche folgen, der trotz harter Kanten oder Einbuchtungen eine weiche Navigation erlaubt.
 
@@ -34,7 +34,7 @@ Aufgaben:
  - Untersuchung von Algorithmen für die verschiedenen Bewegungsformen.
  - Umsetzung in FUSEE.
 
-### 3D in WebAssembly
+### 3. 3D in WebAssembly
 
 WebAssembly ist eine neue Technologie, die es erlaubt kompilierten Code in einem Web-Browser auszuführen. Blazor.net ist ein Beispiel wie Weboberflächen in C# entwickelt und native über WebAssembly im Browser verwendet werden können.
 Im Rahmen Ihrer Arbeit sollen Sie Möglichkeiten untersuchen von C# aus 3D-Visualisierungen in WebAssembly zu erzeugen. Je nach Ergebnis der Untersuchung kann auch eine einfache Beispielimplementierung zur Abgabe gehören.
