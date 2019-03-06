@@ -34,10 +34,10 @@ Aufgaben:
  - Untersuchung von Algorithmen für die verschiedenen Bewegungsformen.
  - Umsetzung in FUSEE.
 
-### 3. 3D in WebAssembly
+### <s>3. 3D in WebAssembly</s>
 
-WebAssembly ist eine neue Technologie, die es erlaubt kompilierten Code in einem Web-Browser auszuführen. Blazor.net ist ein Beispiel wie Weboberflächen in C# entwickelt und native über WebAssembly im Browser verwendet werden können.
-Im Rahmen Ihrer Arbeit sollen Sie Möglichkeiten untersuchen von C# aus 3D-Visualisierungen in WebAssembly zu erzeugen. Je nach Ergebnis der Untersuchung kann auch eine einfache Beispielimplementierung zur Abgabe gehören.
+<s>WebAssembly ist eine neue Technologie, die es erlaubt kompilierten Code in einem Web-Browser auszuführen. Blazor.net ist ein Beispiel wie Weboberflächen in C# entwickelt und native über WebAssembly im Browser verwendet werden können.
+Im Rahmen Ihrer Arbeit sollen Sie Möglichkeiten untersuchen von C# aus 3D-Visualisierungen in WebAssembly zu erzeugen. Je nach Ergebnis der Untersuchung kann auch eine einfache Beispielimplementierung zur Abgabe gehören.</s>
 
 ### Ihr Thema
 
