@@ -1,6 +1,6 @@
-Basicaly git-flow is just a formalized workflow for git. The git-flow toolset is just a layer on top to make staying in the bounds of the workflow easier. more infos on git-flow at the end of this page.
+Basicaly git-flow is just a formalized workflow for git. The git-flow toolset is just a layer on top to make staying in the bounds of the workflow easier. More infos on git-flow at the end of this page.
 
-You can set up git-flow toolset for your clone of Fusee by simply executing `git flow init` in the repository. We are using the default settings for git-flow so the Q&A dialog following the command should look like this:
+You can set up the git-flow toolset for your clone of Fusee by simply executing `git flow init` in the repository. We are using the default settings so the Q&A dialog following the command should look like this:
 
 ```
 Which branch should be used for bringing forth production releases?
