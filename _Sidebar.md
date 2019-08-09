@@ -1,5 +1,7 @@
 [Getting Started](Getting-Started)
 
+[Project Management](Project-Management)
+
 [Overall Project Structure](FUSEE-Overall-Project-Structure)
 
 [How FUSEE Builds](How-FUSEE-Builds)
