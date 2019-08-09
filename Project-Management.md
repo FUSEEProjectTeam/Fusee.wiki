@@ -1,7 +1,7 @@
 # Project management
 
 ## Git
-- We use [GitFlow](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow)
+- We use [GitFlow](Git-flow)
 
 ## GitHub Projects
 - We use GitHub Projects Boards. One board per release and one board for future/epic items.
