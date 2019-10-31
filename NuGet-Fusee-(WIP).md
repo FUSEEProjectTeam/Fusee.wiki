@@ -1,3 +1,6 @@
+# Prerequisite
+* Install .NET Core 3.0
+
 # Installing fusee.exe
 * `dotnet tool install -g Fusee.Tools.CmdLine --add-source https://fuseeprojectteam.github.io/FuseeNuGetPacketRegistry/index.json` (--add-source will be gone when we decide to go to nuget.org)
 
