@@ -10,4 +10,4 @@
 
 # Running a .fus file or a Fusee .dll
 * Install fusee.exe
-* `fusee player <fus/dll>`
+* `fusee player -i <fus/dll>`
