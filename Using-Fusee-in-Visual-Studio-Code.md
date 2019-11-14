@@ -12,7 +12,7 @@ Run these commands every time you log onto a machine.
 
 ## Your own PC
 
-Install .NET Core 3.0
+Install .NET Core 3.0 (https://dotnet.microsoft.com/download/dotnet-core/3.0)
 
 ```
 dotnet tool install -g Fusee.Tools.CmdLine
