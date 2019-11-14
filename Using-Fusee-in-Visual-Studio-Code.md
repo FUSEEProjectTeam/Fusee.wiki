@@ -2,15 +2,24 @@
 
 Install .NET Core 3.0
 
-```dotnet tool install -g Fusee.Tools.CmdLine```
+## HFU PC
 
-```set PATH=%PATH%;%USERPROFILE%\.dotnet\tools```
+```
+dotnet tool install -g Fusee.Tools.CmdLine
+set PATH=%PATH%;%USERPROFILE%\.dotnet\tools
+dotnet new -i Fusee.Template.dotnet
+fusee install
+```
 
-```dotnet new -i Fusee.Template.dotnet```
+Run these commands every time you log onto a machine.
 
-```fusee install```
+## Your own PC
 
-If you are on a HFU Pc run these commands every time you log onto a machine.
+```
+dotnet tool install -g Fusee.Tools.CmdLine
+dotnet new -i Fusee.Template.dotnet
+fusee install
+```
 
 # Prerequisite
 ## .NET Core 3.0
@@ -45,11 +54,32 @@ Unfortunately dotnet doesn't provide an update command, so you have to uninstall
 
 `dotnet new -u Fusee.Template.dotnet`
 
+## Creating a project using this template
+
+`dotnet new fusee` 
+
 ## Updating
 ### Template package
 
 Unfortunately dotnet doesn't provide an update command, so you have to uninstall and reinstall the template.
 
-### Packages in a already deployed template
+### Packages in a project
 
 Run `dotnet add package Fusee.Desktop` in the same directory as the csproj file. You can optionally force it to use a certain version with the `--version` switch.
+
+## Fusee Blender addon
+### Install
+
+Install Fusee command line tool.
+
+`fusee install -b`
+
+### Uninstall
+
+Install Fusee command line tool.
+
+`fusee install -bu`
+
+## Packaging your Fusee application to a .fuz-file
+
+In Visual Studio Code press `Ctrl`+`Shift`+`B` select 'Pack Fusee app as fuz file'. You can find the fuz file in your build directory (usualy 'bin/Debug').
