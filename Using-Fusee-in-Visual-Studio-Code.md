@@ -83,3 +83,6 @@ Install Fusee command line tool.
 ## Packaging your Fusee application to a .fuz-file
 
 In Visual Studio Code press `Ctrl`+`Shift`+`B` select 'Pack Fusee app as fuz file'. You can find the fuz file in your build directory (usualy 'bin/Debug').
+
+Upload the .fuz file to your webspace and link it with a fusee URI scheme handler e.g.: `fusee://mywebspace.com/myfuseeapp.fuz`.
+
