@@ -1,7 +1,4 @@
 # TLDR
-
-Install .NET Core 3.0
-
 ## HFU PC
 
 ```
@@ -14,6 +11,8 @@ fusee install
 Run these commands every time you log onto a machine.
 
 ## Your own PC
+
+Install .NET Core 3.0
 
 ```
 dotnet tool install -g Fusee.Tools.CmdLine
