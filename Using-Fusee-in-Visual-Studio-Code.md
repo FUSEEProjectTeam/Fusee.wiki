@@ -4,7 +4,7 @@ Install .NET Core 3.0
 
 ```dotnet tool install -g Fusee.Tools.CmdLine```
 
-```setx PATH %PATH%;%USERPROFILE%\.dotnet\tools```
+```set PATH=%PATH%;%USERPROFILE%\.dotnet\tools```
 
 ```dotnet new -i Fusee.Template.dotnet```
 
@@ -22,7 +22,7 @@ Install the latest Version of .NET Core 3.0 (https://dotnet.microsoft.com/downlo
 
 `dotnet tool install -g Fusee.Tools.CmdLine`
 
-On HFU Pcs you in addition have to `setx PATH %PATH%;%USERPROFILE%\.dotnet\tools`
+On HFU Pcs you in addition have to `set PATH=%PATH%;%USERPROFILE%\.dotnet\tools`
 
 ## Uninstalling
 
