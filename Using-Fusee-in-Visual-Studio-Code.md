@@ -4,9 +4,11 @@ Install .NET Core 3.0
 
 ```dotnet tool install -g Fusee.Tools.CmdLine```
 
+```setx PATH %PATH%;%USERPROFILE%\.dotnet\tools```
+
 ```dotnet new -i Fusee.Template.dotnet```
 
-```setx PATH %PATH%;%USERPROFILE%\.dotnet\tools```
+```fusee install```
 
 If you are on a HFU Pc run these commands every time you log onto a machine.
 
