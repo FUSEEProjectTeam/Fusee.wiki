@@ -1,0 +1,157 @@
+## **[Prerequisites]**   
+Knowledge on how to create (and program) a simple Fusee Application.  
+Basic knowledge about the computer graphics pipeline and shader programming.
+
+
+## What is Multipass Rendering?
+
+Usually we have one `Render`call per frame to draw the scene to the screen. With Multipass Rendering we perform two to _n_ `Render` calls, depending on what we want to achieve. A simple example would be a blur effect, applied to our whole render output.  
+To do this we need two passes. The first one does not render to the screen but to a texture. The second one gets this render texture as input, applies the blur and renders to the screen.
+
+## Step by Step
+
+### 1. Initialization
+
+First we need to create a new, standard Fusee app (see [this wiki page](https://github.com/FUSEEProjectTeam/Fusee/wiki/NuGet-Fusee-(WIP))). Secondly we need to add four additional fields to the example class and initialize them in the ``Init`` method:
+```C#
+public class MultipassExample : RenderCanvas
+{
+
+[...]
+
+private WritableTexture _renderTex;
+private ShaderEffect _blurPassEffect;
+private SceneContainer _quadScene;
+private SceneRendererForward _sceneRendererBlur;
+
+public override void Init()
+{
+    //Initialize objects we need for the multipass blur effect
+    _renderTex = WritableTexture.CreateAlbedoTex(Width, Height);
+
+    _blurPassEffect = new ShaderEffect(new[]
+    {
+        new EffectPassDeclaration
+        {
+            VS = AssetStorage.Get<string>("screenFilledQuad.vert"),
+            PS = AssetStorage.Get<string>("simpleBlur.frag"),
+            StateSet = new RenderStateSet
+            {
+                AlphaBlendEnable = false,
+                ZEnable = true,
+            }
+        }
+    },
+    new[]
+    {
+        new EffectParameterDeclaration { Name = "InputTex", Value = _renderTex},
+
+    });
+
+    _quadScene = new SceneContainer()
+    {
+        Children = new List<SceneNodeContainer>()
+        {
+            new SceneNodeContainer()
+            {
+                Components = new List<SceneComponentContainer>()
+                {
+                    new ProjectionComponent(ProjectionMethod.PERSPECTIVE, 0.1f, 1, M.DegreesToRadians(45f)),
+
+                    new ShaderEffectComponent()
+                    {
+                        Effect = _blurPassEffect
+                    },
+                    new Plane()
+                }
+            }
+        }
+    };
+
+_sceneRendererBlur = new SceneRendererForward(_quadScene);
+
+[...]
+```
+``_renderTex`` is the texture object we render into in our first pass. WritableTextures are intended to be used on the GPU only. They do not offer access to the pixel data. The WritableTexture class offers a handful of helper methods, intended to easily create special types of textures, e. g. a depth texture or, in our case, a standard albedo texture with the color format RGBA.  
+The ``_blurPassEffect`` is the ShaderEffect for rendering the second pass, that does the blur on the output texture of the first pass. It receives the ``_renderTex`` and passes it to the blur shader as a uniform parameter. You can find the two shaders _screenFilledQuad.vert_ and _simpleBlur.frag_ in section 4 at the end of the file.  
+To render the the blurred texture to the screen, we map it to a screen filled quad. Therefor we create the ``_quadScene``, consisting of a simple projection component, the ``_blurPassEffect`` and a Plane mesh. We do not need a TransformComponent here because the vertices are mapped to the screen via the vertex shader.  
+As the last step of the initialization we wrap a SceneRenderer around our ``_quadScene``.
+
+### 2. Rendering
+
+If all of our additional components are initialized we are ready to render the two passes.  
+For the first pass, all we need to do in ``RenderAFrame`` is to hand the ``_renderTex`` over to the ``Render`` method, to let the engine know we want to render into the texture and not to the screen:
+```C#
+_sceneRenderer.Render(RC, _renderTex);   //Pass 1: render the rocket to "_renderTex", using the standard material. 
+```
+The second pass is rendered like we already know it, but here we use the ``_sceneRendererBlur``:
+```C#
+_sceneRendererBlur.Render(RC);           //Pass 2: render a screen filled quad, using the "_blurPassEffect" material we defined above.
+```
+Note: advanced users may create their own SceneRenderer class that derives from ``SceneVisitor`` and implement the two passes there. The effect would be a single ``Render`` call in the app itselfe but multiple scene traversals in the custom SceneRenderer.
+
+If you run this now, you should see the blurred Fusee Rocket, as shown in the following picture.
+[PIC] 
+
+### 3. Debugging
+
+For debugging multipass apps we can use the OpenSource tool [RenderDoc](https://renderdoc.org/). To do this we start our app in RenderDoc via ``File -> Launch Application``. If its running we can capture a frame by hitting the ``Capture Frame(s) Immediately`` button and open it with a double click on the picture that will be showing up in RenderDoc.
+[PIC]  
+On the upper left side in the ``Event Browser`` we can now see our two passes. The two things we will be most interested in while debugging are the graphical output (the textures or the output to the screen) and the shader code.
+To debug the graphical output we can open the ``Texture Viewer`` by clicking ``Window -> Texture Viewer``. If we choose our blur pass (Color Pass #2) we are able to switch between the input and output textures by clicking the corresponding tabs on the right side.
+
+[PIC]
+
+To check the shader code we need to open up the ``glUseProgram`` field in the API Inspector at the bottom left of the RenderDoc window. With a click at _Program xy_ and _Shader xy_ we get a new button ``View Content`` and a green arrow at the top right. Clicking on it opens the shader code.
+
+[PIC]
+
+### 4. The vertex and fragment shaders used in the blur pass
+
+The vertex shader maps the vertices of the quad to the screen:
+
+```glsl
+#version 300 es
+
+in vec3 fuVertex;
+out vec2 vUV;
+
+void main() 
+{
+    vUV = fuVertex.xy * 2.0 * 0.5 + 0.5;
+    gl_Position = vec4(fuVertex.xy * 2.0, 0.0 ,1.0);
+}
+```
+
+The fragment shader gets a texture as input and applies a simple blur.
+Note that we set the kernel size by adding a preprocessor _define_. This is due to GLSL not supporting dynamic loop variables e.g. such, that are passed as uniforms.
+
+```glsl
+#version 300 es
+precision highp float; 
+#define KERNEL_SIZE_HALF 8
+
+in vec2 vUV;
+uniform sampler2D InputTex;
+layout (location = 0) out vec4 oBlurred;
+
+void main() 
+{
+	vec2 texelSize = 1.0 / vec2(textureSize(InputTex, 0));
+	vec3 result = vec3(0.0, 0.0, 0.0);
+
+	for (int x = -KERNEL_SIZE_HALF; x < KERNEL_SIZE_HALF; ++x) 
+	{
+		for (int y = -KERNEL_SIZE_HALF; y < KERNEL_SIZE_HALF; ++y) 
+		{
+			vec2 offset = vec2(float(x), float(y)) * texelSize;
+			result += texture(InputTex, vUV + offset).rgb;
+		}
+	}
+            
+	float kernelSize = float(KERNEL_SIZE_HALF) * 2.0;
+	result = result / (kernelSize * kernelSize);
+            
+	oBlurred = vec4(result, 1.0);
+}
+```
