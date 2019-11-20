@@ -7,3 +7,5 @@
 [How FUSEE Builds](How-FUSEE-Builds)
 
 [Input and Input Devices](Input-and-Input-Devices)
+
+[Rendering](Rendering)
