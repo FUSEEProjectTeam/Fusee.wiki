@@ -37,10 +37,10 @@ Additionally the ``SceneRendererDeferred`` offers some public parameters to cust
 
 | Parameter      | Functionality |
 | -------------- |:------------- |
-| TexRes         | the texture resolution in pixel, that is used for the G-Buffer textures. |
-| ShadowMapRes   | the texture resolution in pixel, that is used to create the shadow maps for light sources that cast shadows. Note that shadow casting is only available with deferred rendering. |
-| FxaaOn         | boolean, that controls whether the render output is anti aliased using FXAA. This is done in an additional pass that is turned of if this is set to false. |
-| SsaoOn         | boolean, that controls whether SSAO is calculated. This is done in an additional pass that is turned of if this is set to false. In this case the ambient component of the lighting is a static value. |
+| TexRes         | The texture resolution in pixel, that is used for the G-Buffer textures. |
+| ShadowMapRes   | The texture resolution in pixel, that is used to create the shadow maps for light sources that cast shadows. Note that shadow casting is only available with deferred rendering. |
+| FxaaOn         | Boolean, that controls whether the render output is anti aliased using FXAA. This is done in an additional pass that is turned of if this is set to false. |
+| SsaoOn         | Boolean, that controls whether SSAO is calculated. This is done in an additional pass that is turned of if this is set to false. In this case the ambient component of the lighting is a static value. |
 
 Additionally you can customize the background color, as in forward rendered apps, via ``RC.ClearColor``. This color can be animated in ``RenderAFrame``.
 
