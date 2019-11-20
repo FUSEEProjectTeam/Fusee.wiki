@@ -29,6 +29,10 @@ Material information
 Depth information
 * Depth     (d)
 
+![The Fusee GBuffer](https://raw.githubusercontent.com/wiki/FUSEEProjectTeam/Fusee/Images/Deferred-Rendering/GBuffer.png)
+
+The image above shows the G-Buffer textures as follows (top to bottom and left to right): position, normal, albedo, specular.
+
 Additionally the ``SceneRendererDeferred`` offers some public parameters to customize the rendering output and the the pipeline itself:
 
 | Parameter      | Functionality |
@@ -42,8 +46,10 @@ Additionally you can customize the background color, as in forward rendered apps
 
 ## The G-Buffer in Fusee: RenderTarget
 
-The object we use to abstract the G-Buffer in the engine is called ``RenderTarget``. If we create a new instance of this type we have to give the constructor a texture resolution. This ensures, that all our G-Buffer textures will have the same size, which is mandatory here.
-The heart of the ``RenderTarget`` is the ``RenderTextures`` array. We can fill this by using the appropriate methods. For a albedo texture this is ``SetAlbedoTex``, for a depth texture ``SetDepthTex`` and so on. Those calls will create a ``WritableTexture`` with the correct format for their type.  
+The object we use to abstract the G-Buffer in the engine is called ``RenderTarget``. If we create a new instance of this type we have to give the constructor a texture resolution. This ensures, that all our G-Buffer textures will have the same size, which is mandatory here.  
+
+The heart of the ``RenderTarget`` is the ``RenderTextures`` array. We can fill this by using the appropriate methods. For a albedo texture this is ``SetAlbedoTex``, for a depth texture ``SetDepthTex`` and so on. Those calls will create a ``WritableTexture`` with the correct format for their type.   
+ 
 A ``RenderTarget`` is used in the Geometry Pass in the ``SceneRendererDeferred``, but we may also use it with forward rendering directly in a Fusee Application by calling ``Render(renderContext, renderTarget)`` or in a self-made SceneRenderer by calling ``RenderContext.SetRenderTarget(renderTarget)``. If a render target is set, a Framebuffer Object is created on the GPU and its textures are bound. In the last two mentioned cases we have to make sure to use a appropriate fragment shader, that does not have a single output color but as much as our ``RenderTarget`` has textures. For a complete G-Buffer it may look like this:
 
 ```glsl
