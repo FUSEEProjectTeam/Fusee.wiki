@@ -56,4 +56,4 @@ layout (location = 0) out vec4 DepthTexture;
 
 ```
 
-Note that we do not have to handle the shaders ourself, if we use the ``SceneRendererDeferred``!
+Note that we do not have to handle the shaders ourself if we use the ``SceneRendererDeferred``!
