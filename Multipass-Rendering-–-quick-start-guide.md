@@ -105,7 +105,7 @@ To debug the graphical output we can open the ``Texture Viewer`` by clicking ``W
 
 [PIC]
 
-To check the shader code we need to open up the ``glUseProgram`` field in the API Inspector at the bottom left of the RenderDoc window. With a click at _Program xy_ and _Shader xy_ we get a new button ``View Content`` and a green arrow at the top right. Clicking on it opens the shader code.
+To check the shader code we need to open up the ``glUseProgram`` field in the _API Inspector_ at the bottom left of the RenderDoc window. With a click at _Program xy_ there and _Shader xy_ in the _Related Resources_ tab in the middle of the window, we get a new button ``View Content`` and a green arrow at the top right. Clicking on it opens the shader code.
 
 [PIC]
 
