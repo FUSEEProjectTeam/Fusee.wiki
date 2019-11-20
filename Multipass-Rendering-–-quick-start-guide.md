@@ -92,22 +92,22 @@ Note: advanced users may create their own SceneRenderer class, that derives from
 
 If you run this now, you should see the blurred Fusee Rocket, as shown in the following picture.
 
-[PIC] 
+![The blurred render output](https://raw.githubusercontent.com/wiki/FUSEEProjectTeam/Fusee/Images/Multipass-Rendering/blur.jpg)
 
 ### 3. Debugging
 
 For debugging multipass apps we can use the OpenSource tool [RenderDoc](https://renderdoc.org/). To do this we start our app in RenderDoc via ``File -> Launch Application``. If its running we can capture a frame by hitting the ``Capture Frame(s) Immediately`` button and open it with a double click on the picture that will be showing up in RenderDoc.
   
-[PIC]  
+![Open captured frame in RenderDoc](https://raw.githubusercontent.com/wiki/FUSEEProjectTeam/Fusee/Images/Multipass-Rendering/renderDoc_OpenFrame.JPG)
 
 On the upper left side in the ``Event Browser`` we can now see our two passes. The two things we will be most interested in while debugging are the graphical output (the textures or the output to the screen) and the shader code.
 To debug the graphical output we can open the ``Texture Viewer`` by clicking ``Window -> Texture Viewer``. If we choose our blur pass (Color Pass #2) we are able to switch between the input and output textures by clicking the corresponding tabs on the right side.
 
-[PIC]
+![Open the Texture Viewer in RenderDoc](https://raw.githubusercontent.com/wiki/FUSEEProjectTeam/Fusee/Images/Multipass-Rendering/renderDoc_TextureViewer.jpg)
 
 To check the shader code we need to open up the ``glUseProgram`` field in the _API Inspector_ at the bottom left of the RenderDoc window. With a click at _Program xy_ there and _Shader xy_ in the _Related Resources_ tab in the middle of the window, we get a new button ``View Content`` and a green arrow at the top right. Clicking on it opens the shader code.
 
-[PIC]
+![View Shader code in RenderDoc](https://raw.githubusercontent.com/wiki/FUSEEProjectTeam/Fusee/Images/Multipass-Rendering/renderDoc_ShaderCode.jpg)
 
 ### 4. The vertex and fragment shaders used in the blur pass
 
