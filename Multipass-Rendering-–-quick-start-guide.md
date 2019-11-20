@@ -88,7 +88,7 @@ The second pass is rendered like we already know it, but here we use the ``_scen
 ```C#
 _sceneRendererBlur.Render(RC);           //Pass 2: render a screen filled quad, using the "_blurPassEffect" material we defined above.
 ```
-Note: advanced users may create their own SceneRenderer class that derives from ``SceneVisitor`` and implement the two passes there. The effect would be a single ``Render`` call in the app itselfe but multiple scene traversals in the custom SceneRenderer.
+Note: advanced users may create their own SceneRenderer class, that derives from ``SceneVisitor``, and implement the two passes there. The effect would be a single ``Render`` call in the app itselfe but multiple scene traversals in the custom SceneRenderer.
 
 If you run this now, you should see the blurred Fusee Rocket, as shown in the following picture.
 
