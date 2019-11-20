@@ -8,11 +8,13 @@ Basic knowledge about the computer graphics pipeline and shader programming.
 Usually we have one `Render`call per frame to draw the scene to the screen. With Multipass Rendering we perform two to _n_ `Render` calls, depending on what we want to achieve. A simple example would be a blur effect, applied to our whole render output.  
 To do this we need two passes. The first one does not render to the screen but to a texture. The second one gets this render texture as input, applies the blur and renders to the screen.
 
+In more advanced scenarios like deferred rendering, it will become neccesary to render into a Framebuffer Object, which is represented as a ``RenderTarget`` in Fusee and is able to store multiple textures. The instructions given here focus on the basics, the usage of ``RenderTargets`` will be covered in a future tutorial.
+
 ## Step by Step
 
 ### 1. Initialization
 
-First we need to create a new, standard Fusee app (see [this wiki page](https://github.com/FUSEEProjectTeam/Fusee/wiki/NuGet-Fusee-(WIP))). Secondly we need to add four additional fields to the example class and initialize them in the ``Init`` method:
+First we need to create a new, standard Fusee app (see [this wiki page](https://github.com/FUSEEProjectTeam/Fusee/wiki/NuGet-Fusee-(WIP))). Secondly we need to add five additional fields to the example class and initialize them in the ``Init`` method:
 ```C#
 public class MultipassExample : RenderCanvas
 {
@@ -23,11 +25,12 @@ private WritableTexture _renderTex;
 private ShaderEffect _blurPassEffect;
 private SceneContainer _quadScene;
 private SceneRendererForward _sceneRendererBlur;
+private readonly int _texRes = (int)TexRes.HIGH_RES;
 
 public override void Init()
 {
     //Initialize objects we need for the multipass blur effect
-    _renderTex = WritableTexture.CreateAlbedoTex(Width, Height);
+    _renderTex = WritableTexture.CreateAlbedoTex(_texRes, _texRes);
 
     _blurPassEffect = new ShaderEffect(new[]
     {
@@ -79,16 +82,21 @@ As the last step of the initialization we wrap a SceneRenderer around our ``_qua
 
 ### 2. Rendering
 
-If all of our additional components are initialized we are ready to render the two passes.  
-For the first pass, all we need to do in ``RenderAFrame`` is to hand the ``_renderTex`` over to the ``Render`` method, to let the engine know we want to render into the texture and not to the screen:
+If all of our additional components are initialized we are ready to render the two passes.
+To create the correct texture on the GPU we need to set the Viewport width and height to the texture resolution we defined above (``_texRes``). The boolean parameter in the Viewport method is called ``renderToScreen``. If we render to a texture we set this to false, to tell the engine it shouldn't adjust the projection matrix. To be able to set the widht and height back to the window size we cache the values first.  
+To render the first pass, all we need to do now is to hand the ``_renderTex`` over to the ``Render`` call in ``RenderAFrame``, to let the engine know we want to render into the texture and not to the screen:
 ```C#
+var width = Width;
+var height = Height;
+RC.Viewport(0, 0, _texRes, _texRes, false);
 _sceneRenderer.Render(RC, _renderTex);   //Pass 1: render the rocket to "_renderTex", using the standard material. 
 ```
-The second pass is rendered like we already know it, but here we use the ``_sceneRendererBlur``:
+The second pass is rendered like we already know it, but here we use the ``_sceneRendererBlur``. Additionally we reset the viewport width and height to the cached values:
 ```C#
+RC.Viewport(0, 0, width, height);
 _sceneRendererBlur.Render(RC);           //Pass 2: render a screen filled quad, using the "_blurPassEffect" material we defined above.
 ```
-Note: advanced users may create their own SceneRenderer class, that derives from ``SceneVisitor``, and implement the two passes there. The effect would be a single ``Render`` call in the app itselfe but multiple scene traversals in the custom SceneRenderer.
+Note: advanced users may create their own SceneRenderer class, that derives from ``SceneVisitor``, and implement the two passes there. The effect would be a single ``Render`` call in the app itself, but multiple scene traversals in the custom SceneRenderer.  
 
 If you run this now, you should see the blurred Fusee Rocket, as shown in the following picture.
 
