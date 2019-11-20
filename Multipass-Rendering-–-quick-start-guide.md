@@ -91,12 +91,15 @@ _sceneRendererBlur.Render(RC);           //Pass 2: render a screen filled quad, 
 Note: advanced users may create their own SceneRenderer class that derives from ``SceneVisitor`` and implement the two passes there. The effect would be a single ``Render`` call in the app itselfe but multiple scene traversals in the custom SceneRenderer.
 
 If you run this now, you should see the blurred Fusee Rocket, as shown in the following picture.
+
 [PIC] 
 
 ### 3. Debugging
 
 For debugging multipass apps we can use the OpenSource tool [RenderDoc](https://renderdoc.org/). To do this we start our app in RenderDoc via ``File -> Launch Application``. If its running we can capture a frame by hitting the ``Capture Frame(s) Immediately`` button and open it with a double click on the picture that will be showing up in RenderDoc.
+  
 [PIC]  
+
 On the upper left side in the ``Event Browser`` we can now see our two passes. The two things we will be most interested in while debugging are the graphical output (the textures or the output to the screen) and the shader code.
 To debug the graphical output we can open the ``Texture Viewer`` by clicking ``Window -> Texture Viewer``. If we choose our blur pass (Color Pass #2) we are able to switch between the input and output textures by clicking the corresponding tabs on the right side.
 
