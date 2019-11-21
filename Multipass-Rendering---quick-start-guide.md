@@ -105,11 +105,14 @@ If you run this now, you should see the blurred Fusee Rocket, as shown in the fo
 
 ### 3. Debugging
 
-For debugging multipass apps we can use the OpenSource tool [RenderDoc](https://renderdoc.org/). To do this we start our app in RenderDoc via ``File -> Launch Application``. 
+For debugging multipass apps we can use the OpenSource tool [RenderDoc](https://renderdoc.org/). To do this we start our app in RenderDoc via ``File -> Launch Application``.  
+The Executable Path needs to be the path to the fusee.exe.  
+The Working Directory needs to be the path to our examples root directory.
+As a commandline argument we have to hand over ``player`` and the path to the example dll, like it is shown in the picture below.
 
-![Open captured frame in RenderDoc](https://raw.githubusercontent.com/wiki/FUSEEProjectTeam/Fusee/Images/Multipass-Rendering/renderDoc_LaunchApp.jpg.jpg)
+![Launch Application in RenderDoc](https://raw.githubusercontent.com/wiki/FUSEEProjectTeam/Fusee/Images/Multipass-Rendering/renderDoc_LaunchApp.jpg)
 
-If its running we can capture a frame by hitting the ``Capture Frame(s) Immediately`` button and open it with a double click on the picture that will be showing up in RenderDoc.
+If the application is running we can capture a frame by hitting the ``Capture Frame(s) Immediately`` button and open it with a double click on the picture that will be showing up in RenderDoc.
   
 ![Open captured frame in RenderDoc](https://raw.githubusercontent.com/wiki/FUSEEProjectTeam/Fusee/Images/Multipass-Rendering/renderDoc_OpenFrame.JPG)
 
