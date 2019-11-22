@@ -1,3 +1,5 @@
+  > ⚠️ **Pre-Release Content**  
+
 ## **[Prerequisites]**   
 Knowledge on how to create (and program) a simple Fusee Application.  
 Basic knowledge about the computer graphics pipeline and shader programming.
