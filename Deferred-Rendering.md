@@ -12,11 +12,11 @@ Deferred Rendering or Deferred Shading is a technique which tries to overcome th
 To render the lighted scene to the screen we do not use the original scene geometry, but a screen filled quad. The fragment shader to render this quad uses the geometry and material information from the textures and a light source to calculate the color of every fragment.
 This kind of render pipeline can also easily be extended by various effects like SSAO (Screen Space Ambient Occlusion) or FXAA (Fast Approximate Anti Aliasing). 
 
-The following sections are focused on how to setup and use deferred Rendering in Fusee. For a more detailed background and a description on how deferred rendering works with plane OpenGL we refer to this [tutorial](https://learnopengl.com/Advanced-Lighting/Deferred-Shading) on learnopengl.com.
+The following sections are focused on how to setup and use deferred Rendering in FUSEE. For a more detailed background and a description on how deferred rendering works with plane OpenGL we refer to this [tutorial](https://learnopengl.com/Advanced-Lighting/Deferred-Shading) on learnopengl.com.
 
 ## Application setup and built-in pipeline customizations
 
-Every Fusee Application is able to render deferred by just using a ``SceneRendererDeferred`` instead of a ``SceneRendererForward`` and that's just it. The G-Buffer used in this scene renderer is composed as follows (geometric information is stored in screen space):
+Every FUSEE Application is able to render deferred by just using a ``SceneRendererDeferred`` instead of a ``SceneRendererForward`` and that's just it. The G-Buffer used in this scene renderer is composed as follows (geometric information is stored in screen space):
 
 Geometric information
 * Position  (x, y, z, w)    
@@ -31,7 +31,7 @@ Material information
 Depth information
 * Depth     (d)
 
-![The Fusee GBuffer](https://raw.githubusercontent.com/wiki/FUSEEProjectTeam/Fusee/Images/Deferred-Rendering/GBuffer.png)
+![The FUSEE GBuffer](https://raw.githubusercontent.com/wiki/FUSEEProjectTeam/Fusee/Images/Deferred-Rendering/GBuffer.png)
 
 The image above shows the G-Buffer textures as follows (top to bottom and left to right): position, normal, albedo, specular.
 
@@ -48,13 +48,13 @@ Additionally the ``SceneRendererDeferred`` offers some public parameters to cust
 
 Additionally you can customize the background color, as in forward rendered apps, via ``RC.ClearColor``. This color can be animated in ``RenderAFrame``.
 
-## The G-Buffer in Fusee: RenderTarget
+## The G-Buffer in FUSEE: RenderTarget
 
 The object we use to abstract the G-Buffer in the engine is called ``RenderTarget``. If we create a new instance of this type we have to give the constructor a texture resolution. This ensures, that all our G-Buffer textures will have the same size, which is mandatory here.  
 
 The heart of the ``RenderTarget`` is the ``RenderTextures`` array. We can fill this by using the appropriate methods. For a albedo texture this is ``SetAlbedoTex``, for a depth texture ``SetDepthTex`` and so on. Those calls will create a ``WritableTexture`` with the correct format for their type.   
  
-A ``RenderTarget`` is used in the Geometry Pass in the ``SceneRendererDeferred``, but we may also use it with forward rendering directly in a Fusee Application by calling ``Render(renderContext, renderTarget)`` or in a self-made SceneRenderer by calling ``RenderContext.SetRenderTarget(renderTarget)``. If a render target is set, a Framebuffer Object is created on the GPU and its textures are bound. In the last two mentioned cases we have to make sure to use a appropriate fragment shader, that does not have a single output color but as much as our ``RenderTarget`` has textures. For a complete G-Buffer it may look like this:
+A ``RenderTarget`` is used in the Geometry Pass in the ``SceneRendererDeferred``, but we may also use it with forward rendering directly in a FUSEE Application by calling ``Render(renderContext, renderTarget)`` or in a self-made SceneRenderer by calling ``RenderContext.SetRenderTarget(renderTarget)``. If a render target is set, a Framebuffer Object is created on the GPU and its textures are bound. In the last two mentioned cases we have to make sure to use a appropriate fragment shader, that does not have a single output color but as much as our ``RenderTarget`` has textures. For a complete G-Buffer it may look like this:
 
 ```glsl
 
