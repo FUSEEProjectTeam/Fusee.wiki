@@ -1,15 +1,20 @@
 ### Getting Started
 To keep Fusee documentation up to date several tools are used in addition to Microsoft Visual Studio.
 In order to create documentation .chm's and webpages the following software needs to be installed:
-* Ghostdoc(free version): [http://submain.com/products/ghostdoc.aspx](http://submain.com/products/ghostdoc.aspx)
-* Sandcastle Help File Builder: [https://github.com/EWSoftware/SHFB](https://github.com/EWSoftware/SHFB)
+* Sandcastle Help File Builder: [https://github.com/EWSoftware/SHFB](https://github.com/EWSoftware/SHFB)  
+and, optional:
+* Ghostdoc (free version): [http://submain.com/products/ghostdoc.aspx](http://submain.com/products/ghostdoc.aspx)
 
 ## Setup and create documentation workflow for Fusee
 ### Enable XML Documentation Files in target project
-![Enable XML comments in Visual Studio](https://raw.github.com/wiki/FUSEEProjectTeam/Fusee/EnableXMlComments.jpg)
+![Enable XML comments in Visual Studio](https://raw.githubusercontent.com/wiki/FUSEEProjectTeam/Fusee/Images/Code-Documentation-Workflow/Enable-XML-Docs.png)
+
+### Document your work with Visual Studio
+1. Place the cursor in the line above a method.
+2. Write three backslashes ``\\\``
 
 ### Document your work with Ghostdoc
-![Create Comments with Ghostdoc](https://raw.github.com/wiki/FUSEEProjectTeam/Fusee/Createcomments.jpg)
+![Create Comments with Ghostdoc](https://raw.githubusercontent.com/wiki/FUSEEProjectTeam/Fusee/Images/Code-Documentation-Workflow/ghostDoc-add-comment.png)
 
 
 ### Open Engine.shfbproj inside Fusee's main directory with Sandcastle Help File Builder
