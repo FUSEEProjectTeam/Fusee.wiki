@@ -1,6 +1,6 @@
   > ❌ **Outdated**
 
-Before you read the SceneEntity HowTo you should understand the FirstSteps HowTo of Fusee.
+Before you read the SceneEntity HowTo you should understand the FirstSteps HowTo of FUSEE.
 
 * You will learn how to use the SceneManagement with the example of a rotation. To do that you need a Meshobject in the assets folder and a texture.
 
