@@ -47,34 +47,25 @@ Note: The particle Size interpolate from the minimum to the maximum.
 The usage of getter/setter-method to change a property is also available(not for count). But its not possible to change properties dynamically yet. You have to wait until new particles are created during the simulation to see the changes. I do not recommend to use it yet.
 
 ## Example: Star explosion
-`//declaration`
+```C#
+//declaration
 
-`private ParticleEmitter _starEmitter;` 
-     
-`private ShaderProgram _starTexture; `
- 
-`private IShaderParam _starParam;`
+private ParticleEmitter _starEmitter;     
+private ShaderProgram _starTexture; 
+private IShaderParam _starParam;
+private ITexture _iStar;
 
-`private ITexture _iStar;`
+//Init()
+_starEmitter = new ParticleEmitter(0, 300, 300, 0.1f, 0.1f, 1.0f, 0.5f, 0.0f, 0.5f, 4.1f, 4.0f, 4.1f, 0.0f, 0.016f, 0.0f);
+_starTexture      = RC.CreateShader(_starEmitter.VsSimpleTexture, _starEmitter.PsSimpleTexture);
+_starParam         = _starTexture.GetShaderParam("texture1");
+var imgStarData    = RC.LoadImage("Assets/star.png");
+_iStar             = RC.CreateTexture(imgStarData);
 
-`//Init()`
-`_starEmitter = new ParticleEmitter(0, 300, 300, 0.1f, 0.1f, 1.0f, 0.5f, 0.0f, 0.5f, 4.1f, 4.0f, 4.1f, 0.0f, 0.016f, 0.0f);`
+//Remderaframe()
+RC.SetShader(_starTexture);
+RC.SetShaderParamTexture(_starParam, _iStar);
+_starEmitter.Tick(Time.Instance.DeltaTime);//Method which do all the work
 
-` _starTexture      = RC.CreateShader(_starEmitter.VsSimpleTexture, _starEmitter.PsSimpleTexture);`
-
-`_starParam         = _starTexture.GetShaderParam("texture1");`
-
-`var imgStarData    = RC.LoadImage("Assets/star.png");`
-
-`_iStar             = RC.CreateTexture(imgStarData);`
-
-
-`//Remderaframe()`
-
-`RC.SetShader(_starTexture);`
-
-`RC.SetShaderParamTexture(_starParam, _iStar);`
-
-`_starEmitter.Tick(Time.Instance.DeltaTime);//Method which do all the work`
-
-`RC.Render(_starEmitter.ParticleMesh);`
+RC.Render(_starEmitter.ParticleMesh);
+```
