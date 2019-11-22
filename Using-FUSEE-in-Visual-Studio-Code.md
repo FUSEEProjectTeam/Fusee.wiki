@@ -66,7 +66,7 @@ Unfortunately dotnet doesn't provide an update command, so you have to uninstall
 
 Run `dotnet add package Fusee.Desktop` in the same directory as the csproj file. You can optionally force it to use a certain version with the `--version` switch.
 
-## Fusee Blender addon
+## FUSEE's Blender addon
 ### Install
 
 Install Fusee command line tool.
@@ -79,7 +79,7 @@ Install Fusee command line tool.
 
 `fusee install -bu`
 
-## Packaging your Fusee application to a .fuz-file
+## Packaging your FUSEE application to a .fuz-file
 
 In Visual Studio Code press `Ctrl`+`Shift`+`B` select 'Pack Fusee app as fuz file'. You can find the fuz file in your build directory (usualy 'bin/Debug').
 
