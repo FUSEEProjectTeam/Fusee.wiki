@@ -17,7 +17,7 @@
 3. Building the Engine
    - [[How FUSEE Builds]]
 
-4. Using Fusee
+4. Using FUSEE
 
    4.1 The Rendering Pipeline
    - [[Multipass Rendering - quick start guide]]
