@@ -6,13 +6,13 @@
    - [[Update External Projects]]
 
 2. Getting FUSEE and getting started
-   - [[NuGet Fusee]]
-   - [[Using Fusee in Visual Studio Code]]
+   - [[NuGet FUSEE]]
+   - [[Using FUSEE in Visual Studio Code]]
    - [[Getting Started]]
    - [[First Steps]]
    - [[First Steps Scene Management]]  
    - [[Input and Input Devices]]
-   - [[Fusee in different Browsers (locally)]]
+   - [[FUSEE in different Browsers (locally)]]
 
 3. Building the Engine
    - [[How FUSEE Builds]]
