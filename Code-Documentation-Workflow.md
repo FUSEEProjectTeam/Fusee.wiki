@@ -11,7 +11,7 @@ and, optional:
 
 ### Document your work with Visual Studio
 1. Place the cursor in the line above a method.
-2. Write three backslashes ``\\\``
+2. Write three slashes ``///``
 
 ### Document your work with Ghostdoc
 ![Create Comments with Ghostdoc](https://raw.githubusercontent.com/wiki/FUSEEProjectTeam/Fusee/Images/Code-Documentation-Workflow/ghostDoc-add-comment.png)
