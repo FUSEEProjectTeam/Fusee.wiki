@@ -8,5 +8,5 @@
 [Input and Input Devices](Input-and-Input-Devices)
 
 Rendering
-* [Multipass Rendering - quick start guide](https://github.com/FUSEEProjectTeam/Fusee/wiki/Multipass-Rendering-%E2%80%93-quick-start-guide)
-* [Deferred Rendering](https://github.com/FUSEEProjectTeam/Fusee/wiki/Deferred-Rendering)
+* [[Multipass Rendering - quick start guide]]
+* [[Deferred Rendering]]
