@@ -33,7 +33,7 @@ folders outside of src. To evoke a clean build users should be able to simply de
 Solutions
 ---------
 There may be more than one solution referencing a subset of FUSEE projects. Solutions frequently used for 
-different purposes may be placed in the FUSEE development root folder. Solution names should start with Fusee
+different purposes may be placed in the FUSEE development root folder. Solution names should start with FUSEE
 and then a dot-separated specification of the purpose. This could be the name of a root project, e.g. 
 Fusee.Engine.sln. Solutions should reside directly in the "[FuseeRoot]/src" directory.
 
