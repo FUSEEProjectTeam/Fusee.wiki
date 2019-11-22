@@ -14,3 +14,6 @@
 # Running a .fus file or a Fusee .dll
 * Install fusee.exe
 * `fusee player -i <fus/dll>`
+
+# Update the NuGet Fusee Packages
+`dotnet tool update -g Fusee.Tools.CmdLine
