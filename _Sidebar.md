@@ -18,21 +18,22 @@
    - [[How FUSEE Builds]]
 
 4. Using Fusee
- 4.1 The Rendering Pipeline
+
+   4.1 The Rendering Pipeline
    - [[Multipass Rendering - quick start guide]]
    - [[Deferred Rendering]]
 
- 4.2 Textures
+   4.2 Textures
    - [[Using videos as texture]]
-
- 4.3 Math
+  
+   4.3 Math
    - [[Matrices]]
 
- 4.4 Animation
+   4.4 Animation
    - [[Keyframe Animation]]
 
- 4.5 The Particle System
+   4.5 The Particle System
    - [[Setup the Particle System]]
 
-7. FUSEE at HFU
+5. FUSEE at HFU
    - [[Studi Themen]] 
