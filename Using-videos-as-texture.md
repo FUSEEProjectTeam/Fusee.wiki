@@ -1,3 +1,5 @@
+  > ❌ **Outdated**
+
 If you think of using videos as a texture, FUSEE provides two ways to do so.
 If you are new to using textures in FUSEE please read the relating wiki-entry first.
 
