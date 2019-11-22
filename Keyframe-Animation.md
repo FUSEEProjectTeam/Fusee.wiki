@@ -1,3 +1,5 @@
+  > ❌ **Outdated**
+
 # Introduction
 The Fusee Keyframe Animation, is a basic animation system that uses keyframes and interpolates the values betwenn 2 of them. We provide a linear interpolation, but it's possible to add other "Lerp functions"(interpolation functions). In this guide you'll see how to use this Animatiion System. We will use "KeyframeAnimationTest" to demonstrate the functionality.
 
@@ -15,7 +17,7 @@ The secon thing to do is: Create the channels that are are capable of containing
 
 The 0 in the constructor is the Animation mode. There are 2 of them: **loop = 1 and repeat = 0**.
 
-![](https://raw.github.com/wiki/FUSEEProjectTeam/Fusee/Channel Anlegen.jpg)
+![](https://raw.github.com/wiki/FUSEEProjectTeam/Fusee/Channel_Anlegen.jpg)
 
 If youre Creating a channel it is important to say what kind of keyframe the channel can contain. Here it's float3 for _channel2 and float4 for _channel1.
 
