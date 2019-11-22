@@ -7,9 +7,9 @@ Basic knowledge about the computer graphics pipeline and shader programming.
 Usually we have one `Render`call per frame to draw the scene to the screen. With Multipass Rendering we perform two to _n_ `Render` calls, depending on what we want to achieve. A simple example is a blur effect, applied to our whole render output.  
 To do this we need two passes. The first one does not render to the screen but to a texture. The second one gets this render texture as input, applies the blur and renders to the screen.
 
-In more advanced scenarios like deferred rendering, it will become neccesary to render into a Framebuffer Object, which is represented as a ``RenderTarget`` in Fusee and is able to store multiple textures. The instructions given here focus on the basics, the usage of ``RenderTargets`` will be covered in a future tutorial.
+In more advanced scenarios like deferred rendering, it will become neccesary to render into a Framebuffer Object, which is represented as a ``RenderTarget`` in Fusee and is able to store multiple textures. The instructions given here focus on the basics, the usage of ``RenderTargets`` are covered in [[Deferred-Rendering]].
 
-The following sections describe how to extend a standard Fusee app (for the creation see [this wiki page](https://github.com/FUSEEProjectTeam/Fusee/wiki/NuGet-Fusee-(WIP))), in order to render a blurred scene, like it is described above.
+The following sections describe how to extend a standard Fusee app (for the creation see [[NuGet-Fusee]], in order to render a blurred scene, like it is described above.
 
 ## Step by Step
 
