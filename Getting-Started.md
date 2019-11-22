@@ -63,7 +63,7 @@ Whichever way you chose to get the FUSEE sources, after getting them you **must*
  - Build the solution (Menu: Build -> Build Solution) or directly start the Example (Start button).
    FUSEE and the Simple Desktop application will build and run.
    
-	![Fusee Simple Desktop Screenshot](Images/Getting-Started/SimpleDesktop.png)
+	![Fusee Simple Desktop Screenshot](https://raw.githubusercontent.com/wiki/FUSEEProjectTeam/Fusee/Images/Getting-Started/SimpleDesktop.jpg)
  - You may also want to try building the Simple Example for Web and for Android
  
 ## Web
@@ -71,7 +71,7 @@ Whichever way you chose to get the FUSEE sources, after getting them you **must*
  - Build the solution (Menu: Build -> Build Solution) or directly start the Example (Start button).
  FUSEE and the simple example will be built as a web application and started in your default browser (Chrome works best).
  
- ![Fusee Simple Web Screenshot](Images/Getting-Started/SimpleWeb.png)
+ ![Fusee Simple Web Screenshot](https://raw.githubusercontent.com/wiki/FUSEEProjectTeam/Fusee/Images/Getting-Started/SimpleWeb.jpg)
 
 ## Android
  - Connect an appropriate Android Device (Android 4.4 or higher, OpenGL ES 2.0 or higher)
@@ -82,7 +82,7 @@ Whichever way you chose to get the FUSEE sources, after getting them you **must*
  - Select the Android device (or emulator) to start using the options given under the Start button.
  FUSEE and the simple example will be built for Android and started on the specified device.
  
- ![Fusee Simple Android Screenshot](Images/Getting-Started/SimpleAndroid.jpg)
+ ![Fusee Simple Android Screenshot](https://raw.githubusercontent.com/wiki/FUSEEProjectTeam/Fusee/Images/Getting-Started/SimpleAndroid.png)
  
 
 	
