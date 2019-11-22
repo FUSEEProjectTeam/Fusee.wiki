@@ -12,19 +12,27 @@
    - [[First Steps]]
    - [[First Steps Scene Management]]  
    - [[Input and Input Devices]]
+   - [[Fusee in different Browsers (locally)]]
 
 3. Building the Engine
-   - [[How-FUSEE-Builds]]
+   - [[How FUSEE Builds]]
 
-4. The Rendering Pipeline
+4. Using Fusee
+ 4.1 The Rendering Pipeline
    - [[Multipass Rendering - quick start guide]]
    - [[Deferred Rendering]]
 
-3. Textures
+ 4.2 Textures
    - [[Using videos as texture]]
 
-5. Math
+ 4.3 Math
    - [[Matrices]]
 
-6. FUSEE at HFU
+ 4.4 Animation
+   - [[Keyframe Animation]]
+
+ 4.5 The Particle System
+   - [[Setup the Particle System]]
+
+7. FUSEE at HFU
    - [[Studi Themen]] 
