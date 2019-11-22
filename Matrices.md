@@ -1,5 +1,5 @@
-#WARNING
-This page is outdated. FUSEE uses column-major matrix layout (the rightmost column of a 4x4 matrix contains the translation part, NOT the bottom row). To transform a vector with a matrix, multiply the vector from the right: `vtransformed = M * v`
+  > ❌ **Outdated**  
+--> FUSEE uses column-major matrix layout (the rightmost column of a 4x4 matrix contains the translation part, NOT the bottom row). To transform a vector with a matrix, multiply the vector from the right: `vtransformed = M * v`
 
 ***
 
