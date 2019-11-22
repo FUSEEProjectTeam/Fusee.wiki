@@ -1,3 +1,5 @@
+  > ❌ **Outdated**
+
 Before you can start with Fusee, you need the following software:
 
 * Microsoft Visual Studio
