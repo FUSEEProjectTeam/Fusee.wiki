@@ -12,7 +12,7 @@ The float4x4 class has the following characteristics:
 *  Row-Major Matrix layout
 *  Premultiplication of float3, float4 objects, e.g. `float3 result = float3*float4x4;`
 
-![float4x4 Layout](https://raw.github.com/wiki/FUSEEProjectTeam/Fusee/float4x4layout.png)
+![float4x4 Layout](https://raw.githubusercontent.com/wiki/FUSEEProjectTeam/Fusee/Images/Matrices/float4x4layout.png)
 
 ### Why is that important to know?
 The OpenTK implementation, which is relying on OpenGL, does "convert" float4x4 row-major matrices to column-major matrices. This can be confusing when writing shaders where vectors need to be transformed, because OpenGL is using column major matrices and postmultiplication of vectors. While this seems to be very uncomfortable the only thing that needs to be considered is: 
