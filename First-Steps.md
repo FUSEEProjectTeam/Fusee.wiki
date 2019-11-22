@@ -1,6 +1,6 @@
   > ❌ **Outdated**
 
-Before you can start with Fusee, you need the following software:
+Before you can start with FUSEE, you need the following software:
 
 * Microsoft Visual Studio
 * 3D modeling software (Blender, Cinema 4D)
@@ -12,19 +12,19 @@ Before you can start with Fusee, you need the following software:
 
 **1. Download**
 
-***Download Fusee with Git***
+***Download FUSEE with Git***
 
-Use your Git Software and download Fusee with the following link:
+Use your Git Software and download FUSEE with the following link:
 
      https://github.com/FUSEEProjectTeam/Fusee.git
 
 Example with GitHub for Windows
 
-Download [GitHub for Windows](http://windows.github.com/) and install the software. Then click GitHub/Fusee and click [Clone in Windows](github-windows://openRepo/https://github.com/FUSEEProjectTeam/Fusee). Now the Fusee Project appears in GitHub for Windows. 
+Download [GitHub for Windows](http://windows.github.com/) and install the software. Then click GitHub/Fusee and click [Clone in Windows](github-windows://openRepo/https://github.com/FUSEEProjectTeam/Fusee). Now the FUSEE Project appears in GitHub for Windows. 
 
 If you don't have a GitHub account and don't want to register, you can use SoureTree.
 
-***Download Fusee with SourceTree***
+***Download FUSEE with SourceTree***
 
 Download SourceTree [here](http://sourcetreeapp.com/). 
 
@@ -36,15 +36,15 @@ Then clone the project by clicking on clone and copying the address.
 
 ***
 
-**2. Open Fusee**
+**2. Open FUSEE**
 
-Open your Fusee directory. By starting Engine.sln, you will start the engine. If no other directory is specified, you will find the engine in the C: \ Users \ NAME \ Fusee \ Fusee. If you want to work with the Fusee version "binaries", which is an excerpt from development, you will find the engine in C: \ Users \ NAME \ Fusee \ Fusee Binary Example.
+Open your FUSEE directory. By starting Engine.sln, you will start the engine. If no other directory is specified, you will find the engine in the C: \ Users \ NAME \ Fusee \ Fusee. If you want to work with the FUSEE version "binaries", which is an excerpt from development, you will find the engine in C: \ Users \ NAME \ Fusee \ Fusee Binary Example.
 
 ***
 
 **3. Start a new Project**
 
-If you have started Fusee, you have to go into the Fusee directory. Then you open the "Help" folder. There is an executable named "fuProjectGen.exe". Running it will ask you to name your project and you'll be provided with an empty FUSEE project. You find it in the example folder of the engine.
+If you have started FUSEE, you have to go into the FUSEE directory. Then you open the "Help" folder. There is an executable named "fuProjectGen.exe". Running it will ask you to name your project and you'll be provided with an empty FUSEE project. You find it in the example folder of the engine.
 
 ![fuProjectGen](http://webuser.hs-furtwangen.de/~meierinh/Fusee_Bilder/fuProjectGen.png)
 
@@ -59,7 +59,7 @@ This is the Init method. Here is the definition of what should not change during
        {
            // is called on startup
        }
-The RenderAFrame method is called once per frame (each time Fusee asks your application to generate an image. Typically this method will read states from input devices (see the Input class) and contain image drawing code using the RenderContext class.
+The RenderAFrame method is called once per frame (each time FUSEEasks your application to generate an image. Typically this method will read states from input devices (see the Input class) and contain image drawing code using the RenderContext class.
 
         public override void RenderAFrame()
        {
@@ -86,7 +86,7 @@ The main function will start the programm.
 
 ***
 
-**4. Objects in Fusee**
+**4. Objects in FUSEE**
 
 Create a model in a 3D modeling program of your choice. Export it as a Wavefront (.obj) and rename it. The extension should be modified like this: _NAME.obj.model_.
 
@@ -162,7 +162,7 @@ Write a global vertex shader and a global pixel shader, which will be used in th
 
 ***
 
-**6. Meshs in Fusee (Code)**
+**6. Meshs in FUSEE (Code)**
 
 Now you have to set the globale variables to be able to get to the methods from all the models and angle variables.
 
