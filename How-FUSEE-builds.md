@@ -2,11 +2,11 @@ This page describes how the FUSEE build system works. If you want to understand 
 want to change it or add to it, or because you want to apply similar techniques in your own project's build, you will 
 find some information here.
 
-###On this page
- - [Background] (#background)
- - [General Solution and Project Structure] (#general-solution-and-project-structure)
- - [Desktop Builds] (#desktop-builds)
- - [Web Builds] (#web-builds)
+### On this page
+ - [Background](#background)
+ - [General Solution and Project Structure](#general-solution-and-project-structure)
+ - [Desktop Builds](#desktop-builds)
+ - [Web Builds](#web-builds)
 
 Background
 ==========
@@ -220,7 +220,7 @@ compilation. To do this, the application project must generate an executable (in
 this generated executable is to be passed as input to the JSIL cross-compiler. So this (dummy-) executable with all its
 dependencies can be considered temporary build output. 
 
-###Build to tmp and set the ```WebOutputPath```
+### Build to tmp and set the ```WebOutputPath```
 Thus the 'normal' VisualStudio ```OutputPath``` property is redirected to somewhere below tmp. The place where the cross-compiled result (js/html) should be placed, must be specified. This must be done in the .csproj file generation the temporary exe:  
 
 ```XML
@@ -244,7 +244,7 @@ The Targets performing points 3..6 from the list (all implemented in [FuseeRoot]
 All of these targets operate under the  `Condition=" '$(FuseeWebOutputPath)' != '' "`, so to trigger building a cross
 compiled application, you need to set the `<FuseeWebOutputPath>` as shown above.
 
-###Add necessary pre-built dependencies
+### Add necessary pre-built dependencies
 The normal JSILc operation is to cross-compile the application (.exe) file and recursively all referenced dlls yielding all necessary output as JavaScript files. The generated JavaScript file is named after the respective assembly's long name, e.g.
 
 	mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089.js
