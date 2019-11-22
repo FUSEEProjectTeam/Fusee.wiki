@@ -16,4 +16,4 @@
 * `fusee player -i <fus/dll>`
 
 # Update the NuGet Fusee Packages
-`dotnet tool update -g Fusee.Tools.CmdLine
+* `dotnet tool update -g Fusee.Tools.CmdLine`
