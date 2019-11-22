@@ -3,12 +3,12 @@ the reasons behind these rules.
 Note that these rules were created some time after the FUSEE project started. Still not all FUSEE 
 contents may already obey to these rules.
 
-###On this page
-  - [Coverage] (#coverage)
-  - [FUSEE Project Details] (#fusee-project-details)
-  - [FUSEE Project Conventions] (#fusee-project-conventions)
-  - [Naming Conventions] (#naming-conventions)
-  - [Example File Structure] (#example-file-structure)
+### On this page
+  - [Coverage](#coverage)
+  - [FUSEE Project Details](#fusee-project-details)
+  - [FUSEE Project Conventions](#fusee-project-conventions)
+  - [Naming Conventions](#naming-conventions)
+  - [Example File Structure](#example-file-structure)
 
 Coverage
 ========
