@@ -1,3 +1,5 @@
+  > ⚠️ **Pre-Release Content**
+
 # TLDR
 ## HFU PC
 
@@ -38,7 +40,7 @@ On HFU Pcs you in addition have to `set PATH=%PATH%;%USERPROFILE%\.dotnet\tools`
 
 ## Updating
 
-Unfortunately dotnet doesn't provide an update command, so you have to uninstall and reinstall the tool.
+`dotnet tool update -g Fusee.Tools.CmdLine`
 
 ## Usage
 
@@ -53,14 +55,22 @@ Unfortunately dotnet doesn't provide an update command, so you have to uninstall
 
 `dotnet new -u Fusee.Template.dotnet`
 
-## Creating a project using this template
+## Creating a project using this template and starting it in Visual Studio Code
 
-`dotnet new fusee` 
+```
+mkdir <YourProjectName>
+cd <YourProjectName>
+dotnet new fusee
+code .
+``` 
 
 ## Updating
 ### Template package
 
-Unfortunately dotnet doesn't provide an update command, so you have to uninstall and reinstall the template.
+```
+dotnet new --update-check
+dotnet new --update-apply
+```
 
 ### Packages in a project
 
