@@ -6,7 +6,6 @@
    - [[Update External Projects]]
 
 2. Getting FUSEE and getting started
-   - [[NuGet FUSEE]]
    - [[Using FUSEE in Visual Studio Code]]
    - [[Getting Started]]
    - [[First Steps]]
