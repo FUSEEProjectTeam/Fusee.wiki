@@ -23,7 +23,7 @@
    - [[Deferred Rendering]]
 
    4.2 Textures
-   - [[Standard-and-Writable-Textures]]
+   - [[Standard and Writable Textures]]
    - [[Using videos as texture]]
   
    4.3 Math
