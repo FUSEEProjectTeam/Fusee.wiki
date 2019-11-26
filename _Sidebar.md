@@ -22,7 +22,7 @@
    - [[Multipass Rendering - quick start guide]]
    - [[Deferred Rendering]]
 
-   4.2 Textures
+   4.2 [[Textures]]
    - [[Using videos as texture]]
   
    4.3 Math
