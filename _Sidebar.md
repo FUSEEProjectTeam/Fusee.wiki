@@ -29,6 +29,9 @@
    4.3 Math
    - [[Matrices]]
 
+   4.4 Lighting
+   - [[Light and Shadow]]
+
    4.4 Animation
    - [[Keyframe Animation]]
 
