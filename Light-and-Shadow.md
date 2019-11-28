@@ -103,7 +103,7 @@ In the deferred pipeline the number of lights is only limited by our hardware.
 # Shadow
 
 > ⚠️ Shadow casting is only available in the **deferred** pipeline!  
-See the [Deferred Rendering Page](Deferred-Rendering.md) on how to use it.
+See the [Deferred Rendering Page](Deferred-Rendering) on how to use it.
 
 FUSEE is able to render shadows for every light in the scene. For this the engine uses _Shadow Mapping_. In short this done as follows:
 
