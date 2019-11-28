@@ -143,7 +143,7 @@ If we encounter bad quality shadows coming from parallel lights (like those seen
 
 As described above, parallel lights light the whole scene. In the basic shadow mapping algorithm we would have one shadow map with (in a worst case scenario) 512 x 512 pixel that needs to cover a big scene, maybe spanning several kilometers in world space - or at least the part of it, that is inside the viewing frustum, which can also have a big volume. This leads to shadows with a very bad quality as seen in the picture below.
 
-![Un-cascaded shadow](https://raw.githubusercontent.com/wiki/FUSEEProjectTeam/Fusee/Images/Light-and-Shadow/noCascade.JPG)
+![Un-cascaded shadow](https://raw.githubusercontent.com/wiki/FUSEEProjectTeam/Fusee/Images/Light-and-Shadow/noCascade.jpg)
 
 We can also see, that the farther away a point is from our point of view, the less noticeable the bad quality gets. This leads to the idea of Cascaded Shadow Mapping.  
 
