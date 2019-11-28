@@ -32,10 +32,10 @@
    4.4 Lighting
    - [[Light and Shadow]]
 
-   4.4 Animation
+   4.5 Animation
    - [[Keyframe Animation]]
 
-   4.5 The Particle System
+   4.6 The Particle System
    - [[Setup the Particle System]]
 
 5. FUSEE at HFU
