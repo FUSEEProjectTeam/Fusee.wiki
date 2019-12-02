@@ -40,7 +40,7 @@ public override void Init()
         new EffectPassDeclaration
         {
             VS = AssetStorage.Get<string>("screenFilledQuad.vert"),
-            PS = AssetStorage.Get<string>("simpleBlur.frag"),
+            PS = AssetStorage.Get<string>("blur.frag"),
             StateSet = new RenderStateSet
             {
                 AlphaBlendEnable = false,
@@ -79,7 +79,7 @@ _sceneRendererBlur = new SceneRendererForward(_quadScene);
 [...]
 ```
 ``_renderTex`` is the texture object we render into in our first pass. WritableTextures are intended to be used on the GPU only. They do not offer access to the pixel data. The WritableTexture class offers a handful of helper methods, intended to easily create special types of textures, e. g. a depth texture or, in our case, a standard albedo texture with the color format RGBA.  
-The ``_blurPassEffect`` is the ShaderEffect for rendering the second pass, that does the blur on the output texture of the first pass. It receives the ``_renderTex`` and passes it to the blur shader as a uniform parameter. You can find the two shaders _screenFilledQuad.vert_ and _simpleBlur.frag_ in section 4 at the end of the page.  
+The ``_blurPassEffect`` is the ShaderEffect for rendering the second pass, that does the blur on the output texture of the first pass. It receives the ``_renderTex`` and passes it to the blur shader as a uniform parameter. You can find the two shaders _screenFilledQuad.vert_ and _blur.frag_ in section 4 at the end of the page.  
 To render the the blurred texture to the screen, we map it to a screen filled quad. Therefor we create the ``_quadScene``, consisting of a simple projection component, the ``_blurPassEffect`` and a Plane mesh. We do not need a TransformComponent here because the vertices are mapped to the screen via the vertex shader.  
 As the last step of the initialization we wrap a SceneRenderer around our ``_quadScene``.
 
