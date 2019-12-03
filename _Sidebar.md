@@ -38,5 +38,8 @@
    4.6 The Particle System
    - [[Setup the Particle System]]
 
+   4.7 Miscellaneous
+   - [[Logging]]
+
 5. FUSEE at HFU
    - [[Studi Themen]] 
