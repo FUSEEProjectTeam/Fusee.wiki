@@ -9,7 +9,7 @@ Logging is implemented within `Fusee.Base.Core.Diagnostics.cs`.
 - [2. Format](#2-format)
    - [2.1 Example](#21-example)
 - [3. Log targets](#3-log-targets)
-- [4. Targets and severity levels during different build configurations](#4-targets-and-severity-levels-during-different-build-configurations)
+- [4. Targets and severity levels with different build configurations](#4-targets-and-severity-levels-with-different-build-configurations)
    - [4.1 Examples](#41-examples)
 
 ## 1. Log levels
@@ -95,7 +95,7 @@ There are three log targets:
 
 Console and debug output are enabled by default. The file target is disabled and can be activated with `Diagnostics.LogToTextFile(bool log, string logFileName = "")`. 
 
-## 4. Targets and severity levels during different build configurations
+## 4. Targets and severity levels with different build configurations
 
 Within a _debug build_ every log message is displayed for every available target.
 A _release build_ also displays every log message per default but the `Diagnostics.Debug()` method is removed completely.
