@@ -107,7 +107,7 @@ Furthermore, one can adapt every minimal log level for every target with the fol
 - `Diagnostics.SetMinTextFileLoggingSeverityLevel(lvl)`
 
 
-> ❗️ **Remark:** this does not bring back the output of the `Diagnostics.Debug()` method within a release build! This functionality is implemented differently with the help of pre-compiler flags.
+> 💡  **Note:** this does not bring back the output of the `Diagnostics.Debug()` method within a release build! This functionality is implemented differently with the help of pre-compiler flags.
 
 
 ### 3.1 Examples
@@ -146,7 +146,7 @@ Diagnostics.SetMinConsoleLoggingSeverityLevel(SeverityLevel.INFO);
 Diagnostics.SetMinDebugOutputLoggingSeverityLevel(SeverityLevel.DEBUG); // this is also the default value
 ```
 
-> ❗️ **Remark:**   file logging is currently not supported for android and produces a `NotImplementedException()`
+> 💡 : **Note:**   file logging is currently not supported for android and produces a `NotImplementedException()`
 
 
 ---
