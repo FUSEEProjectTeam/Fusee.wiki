@@ -8,8 +8,9 @@ Logging is implemented within `Fusee.Base.Core.Diagnostics.cs`.
    - [1.1 Examples](#11-examples)
 - [2. Format](#2-format)
    - [2.1 Example](#21-example)
-- [3. Targets and severity level during different build configurations](#3-targets-and-severity-level-during-different-build-configurations)
-   - [3.1 Examples](#31-examples)
+- [3. Log targets](#3-log-targets)
+- [4. Targets and severity level during different build configurations](#4-targets-and-severity-level-during-different-build-configurations)
+   - [4.1 Examples](#41-examples)
 
 ## 1. Log level
 
@@ -32,14 +33,14 @@ with these parameters:
 
 ### 1.1.1 Debug
 
-```[C#]
+```C#
 var t = float4x4.Identity;
 Diagnostics.Debug("Identity matrix created");
 ```
 
 ### 1.1.2 Warning (with args)
 
-```[C#]
+```C#
 var invMat = float4x4.Invert(mat);
 var invMat2 = float4x4.Invert(mat2);
 if(invMat.Equals(mat) && invMat2.Equals(mat2))
@@ -48,7 +49,7 @@ if(invMat.Equals(mat) && invMat2.Equals(mat2))
 
 ### 1.1.3 Error (with exception and args)
 
-```[C#]
+```C#
 try 
 {
    var compiledShader = CreateShader(ef.VertexShaderSrc, ef.PixelShaderSrc);
@@ -85,7 +86,7 @@ Diagnostics.SetFormat((caller, lineNmbr, sourceFile, logLvl, msg, ex, args) => {
     return l;
 });
 ```
-### 2.2 Log targets
+### 3. Log targets
 
 There are three log targets:
 - Console output
@@ -94,9 +95,7 @@ There are three log targets:
 
 Console and debug output are enabled by default. The file target is disabled and can be activated with `Diagnostics.LogToTextFile(bool log, string logFileName = "")`. 
 
-
-
-## 3. Targets and severity level during different build configurations
+## 4. Targets and severity level during different build configurations
 
 Within a _debug build_ every log message is displayed for every available target.
 A _release build_ also displays every log message per default but the `Diagnostics.Debug()` method is removed completely.
@@ -110,31 +109,31 @@ Furthermore, one can adapt every minimal log level for every target with the fol
 > 💡 **Note:** this does not bring back the output of the `Diagnostics.Debug()` method within a release build! This functionality is implemented differently with the help of pre-compiler flags.
 
 
-### 3.1 Examples
+### 4.1 Examples
 
-#### 3.1.1 Display no debug messages on the console
+#### 4.1.1 Display no debug messages on the console
 
-```[C#]
+```C#
 Diagnostics.SetMinConsoleLoggingSeverityLevel(SeverityLevel.INFO);
 ```
 
-#### 3.1.2 Display only error messages on the console and display no debug messages on the debug output
+#### 4.1.2 Display only error messages on the console and display no debug messages on the debug output
 
-```[C#]
+```C#
 Diagnostics.SetMinConsoleLoggingSeverityLevel(SeverityLevel.ERROR);
 Diagnostics.SetMinDebugOutputLoggingSeverityLevel(SeverityLevel.INFO);
 ```
 
-#### 3.1.3 Display nothing on the console and display only warning and error messages on the debug output
+#### 4.1.3 Display nothing on the console and display only warning and error messages on the debug output
 
-```[C#]
+```C#
 Diagnostics.SetMinConsoleLoggingSeverityLevel(SeverityLevel.NONE);
 Diagnostics.SetMinDebugOutputLoggingSeverityLevel(SeverityLevel.WARN);
 ```
 
-#### 3.1.4 Enable file logging for warnings and errors, display no debug messages on the console
+#### 4.1.4 Enable file logging for warnings and errors, display no debug messages on the console
 
-```[C#]
+```C#
 // enable file logging to Fusee.Log.txt
 Diagnostics.LogToTextFile(true, "Fusee.Log.txt"); 
 // log warnings and errors to file 
