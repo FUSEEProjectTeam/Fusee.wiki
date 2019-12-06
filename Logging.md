@@ -75,7 +75,7 @@ everything else (warning, error, etc.):
 One can overwrite the format of every log message by setting the `Formater` delegate via `SetFormat(Formater formater)`.
 
 ### 2.1 Example
-```[C#]
+```C#
 Diagnostics.SetFormat((caller, lineNmbr, sourceFile, logLvl, msg, ex, args) => {
 
     var l = $"{sourceFile} said: within my method {caller} at the line number {lineNmbr}, the following message, with the severity level {logLvl} appeared: {msg}.";
