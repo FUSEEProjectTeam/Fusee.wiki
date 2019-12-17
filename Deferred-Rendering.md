@@ -59,10 +59,10 @@ A ``RenderTarget`` is used in the Geometry Pass in the ``SceneRendererDeferred``
 ```glsl
 
 layout (location = 0) out vec4 PositionTexture;
-layout (location = 0) out vec4 NormalTexture;
-layout (location = 0) out vec4 AlbedoTexture;
-layout (location = 0) out vec4 SpecularTexture;
-layout (location = 0) out vec4 DepthTexture;
+layout (location = 1) out vec4 NormalTexture;
+layout (location = 2) out vec4 AlbedoTexture;
+layout (location = 3) out vec4 SpecularTexture;
+layout (location = 4) out vec4 DepthTexture;
 
 ```
 
