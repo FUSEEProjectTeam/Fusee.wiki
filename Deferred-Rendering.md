@@ -1,7 +1,7 @@
   > ⚠️ **Pre-Release Content**
 
 ## [Prerequisites]
-Read and understood the [Multipass Rendering - quick start guide](https://github.com/FUSEEProjectTeam/Fusee/wiki/Multipass-Rendering-%E2%80%93-quick-start-guide) page.  
+Read and understood the [Multipass Rendering - quick start guide](https://github.com/FUSEEProjectTeam/Fusee/wiki/Multipass-Rendering---quick-start-guide) page.  
 Advanced knowledge in shader programming, especially lighting calculation, is recommended.
 
 ## Introduction
@@ -43,8 +43,8 @@ Additionally the ``SceneRendererDeferred`` offers some public parameters to cust
 | ShadowMapRes   | The texture resolution in pixel, that is used to create the shadow maps for light sources that cast shadows. Note that shadow casting is only available with deferred rendering. |
 | FxaaOn         | Boolean, that controls whether the render output is anti aliased using FXAA. This is done in an additional pass that is turned of if this is set to false. |
 | SsaoOn         | Boolean, that controls whether SSAO is calculated. This is done in an additional pass that is turned of if this is set to false. In this case the ambient component of the lighting is a static value. |
-| NoOfCascades | This int is only relevant for the shadow calculation of parallel lights. Details will be covered in the Light and Shadow Wiki page. |
-| PssmLambda | This float is only relevant for the shadow calculation of parallel lights. Details will be covered in the Light and Shadow Wiki page. |
+| NoOfCascades | This int is only relevant for the shadow calculation of parallel lights. Details will be covered in the [Light and Shadow](https://github.com/FUSEEProjectTeam/Fusee/wiki/Light-and-Shadow) Wiki page. |
+| PssmLambda | This float is only relevant for the shadow calculation of parallel lights. Details will be covered in the [Light and Shadow](https://github.com/FUSEEProjectTeam/Fusee/wiki/Light-and-Shadow) Wiki page. |
 
 Additionally you can customize the background color, as in forward rendered apps, via ``RC.ClearColor``. This color can be animated in ``RenderAFrame``.
 
