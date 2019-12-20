@@ -16,11 +16,13 @@
 - Building the Engine
   - [[How FUSEE Builds]]
 
-- Using FUSEE
+- Using FUSEE  
 
   - The Rendering Pipeline
     - [[Multipass Rendering - quick start guide]]
     - [[Deferred Rendering]]
+  
+  - [[Camera]]
 
   - Textures
     - [[Texture types and their usage]]
