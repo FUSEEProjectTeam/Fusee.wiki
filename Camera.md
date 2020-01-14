@@ -32,7 +32,7 @@ The CameraComponent consists of the following properties:
 | ``float4``      | BackgroundColor | The background color of the render output. |
 | ``bool``      | ClearColor | Is ``true`` per default. If set to ``false``, the color bit won't be cleared before this camera is rendered. Set this to ``false`` if the background color should be transparent. |
 | ``bool``      | ClearDepth | Is ``true`` per default. If set to ``false``, the depth bit won't be cleared before this camera is rendered. |
-| ``CustomCameraUpdate``  | CustomCameraUpdate | Is ``null`` by default. This delegate enables us to add a custom projection method. If we choose to use this delegate we need to provide a method that calculates a projection matrix and outputs a Viewport in percent in the range [0, 100]. **Note** that this is 100 percent optional but if this delegate is not ``null`` its ``out`` values (Projection matrix and Viewport) will overwrite  |
+| ``CustomCameraUpdate``  | CustomCameraUpdate | Is ``null`` by default. This delegate enables us to add a custom projection method. If we choose to use this delegate we need to provide a method that calculates a projection matrix and outputs a Viewport in percent in the range [0, 100]. Note that this is **optional** but if this delegate is not ``null`` its ``out`` values (Projection matrix and Viewport) will overwrite  the ones calculated from the other camera parameters.|
 
 #### Viewport
 
@@ -47,7 +47,7 @@ The values are given in percent in the range [0, 100].
 ### Creating the Camera SceneNodeContainer
 
 The constructor of the ``CameraComponent`` expects a projection method, the distances to the clipping planes and the field of view in radians.  
-When creating the ``TransformComponent`` we can add a Scale value. Note that this doesn't have an effect on the View matrix calculation, but can be useful if the camera node has a ``Mesh`` attached.
+When creating the ``TransformComponent`` we can add a Scale value. This doesn't have an effect on the View matrix calculation, but can be useful if the camera node has a ``Mesh`` attached.
 
 ```C#
 //1. Create a TransformComponent and a CameraComponent.
@@ -138,7 +138,8 @@ public override async Task<bool> Init()
 
 ### First Person Camera
 
-To achieve a fps camera we can use ``TransformComponent.FpsView()``. This method expects the following parameters:
+To achieve a fps camera we can use ``TransformComponent.FpsView()``. This method will modify the ``Translation`` and ``Rotation`` of the camera according to the parameters we pass.  
+It expects the following parameters:
 
 | Type        | Name           | Description  |
 | ------------- |-------------| -----|
