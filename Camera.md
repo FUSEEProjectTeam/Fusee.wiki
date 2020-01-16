@@ -192,6 +192,13 @@ If we don't set the parameters at all FUSEE will use predefined default values. 
 ## Implementation details
  > 👷 **Engine Developer**
 
- [TBD]
+In order for the camera to work in the expected way, each ``SceneRenderer`` – whether it is a Forward, Deferred or a custom one – needs a pre-rendering pass (one traversal of the scene). This pre-pass is responsible for collecting the ``CameraComponents`` and calculating the view matrix for each one.
+
+This is implemented in the ``PrePassVisitor``. For each ``CameraComponent`` that is found while traversing the scene, we calculate the View matrix from the cumulated Model matrix by eliminating its scale (get the scale factor and divide the 3x3 rotation/scale part of the matrix by it) and inverting it (``view = _state.Model.Invert()``).  
+The ``CameraComponent`` and its View matrix is then saved as a ``CameraResult`` to a public list and can therefore be accessed from the ``SceneRenderer``.
+
+Back in the scene renderer we render one time for each camera we've found in the pre-pass, taking the ``CameraComponents'`` ``Viewport`` the resulting Projection matrix and the ``CameraResults'`` View matrix into account.
+
+
 
 
