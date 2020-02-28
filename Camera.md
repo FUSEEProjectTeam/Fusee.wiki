@@ -121,8 +121,11 @@ public override void RenderAFrame()
 
     [...]  
 }
-
 ```
+
+> 💡 **Note:** We can also achive achieve an orbit camera by not rotating the camera itself, but by placing it under a ``SceneNodeContainer``, which serves as a pivot point.  
+In this case we rotate the pivot around its origin. This method may prove more stable against cummulative rounding errors.
+
 ### Follower Camera
 
 A follower Camera can be achieved simply by adding the Camera ``SceneNodeContainer`` as a child to the object we want it to follow instead of putting it directly under the ``SceneContainer`` itself. 
