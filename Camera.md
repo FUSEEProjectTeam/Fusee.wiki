@@ -106,17 +106,18 @@ public override async Task<bool> Init()
 
 ### Orbit Camera
   
-In the code below we use the method ``TransformComponent.RotateAround`` to create an orbit camera. This method expects a point (``float3``) that is used as the rotation center and the euler angles (``float3``).
+In the code below we use the method ``TransformComponent.RotateAround`` to create an orbit camera. This method expects a point (``float3``), that is used as the rotation center, and a rotation in angle-axis representation (``float3`` up-axis, ``float`` angle).
 
 > 💡 **Note:** In the example the rotation center is ``(0, 0, 0)``, in practice it is useful to take the world space position of the object we want to rotate around. We can get this position for example by using ``SceneNodeContainer.GetGlobalTranslation()``.
 
 ```C#
 public override void RenderAFrame()
 {
-    [...] 
+    [...]
 
-    //4 Use RotateAround(float3 center, float3 euler angles) to rotate the camera.
-    _mainCamTransform.RotateAround(new float3(0,0,0), new float3(M.PiOver4 * 0.01f, M.PiOver4 * 0.01f, 0));
+    //4 Use RotateAround(float3 center, float3 up-axis, float angle) to rotate the camera.
+    var rotAxis = float3.UnitY * float4x4.CreateRotationYZ(new float2(M.PiOver4, M.PiOver4));
+    _mainCamTransform.RotateAround(new float3(0,0,0), rotAxis, someAngle * DeltaTime);
 
     [...]  
 }
