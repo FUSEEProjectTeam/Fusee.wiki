@@ -41,7 +41,7 @@ Blender's capabilities of representing 3D geometry is much richer than FUSEE's. 
 2. Apply Modifiers such as Multiresolution, Subdivision Surface, Mirror or Edge Split 
 3. Triangulate the resulting mesh
 
-> 💡 **Note:** Recalculating the normals towards the outside and applying the modifiers to the meshduring export can be suppressed by unchecking the [☑ Recalculate Outside] or the [☑ Apply Modifiers] settings in the Export FUS File View dialog (in the settings region at the right border of the dialog).
+> 💡 **Note:** Recalculating the normals towards the outside and applying the modifiers to the mesh during export can be suppressed by unchecking the [☑ Recalculate Outside] or the [☑ Apply Modifiers] settings in the Export FUS File View dialog (in the settings region at the right border of the dialog).
 
 #### Exported Vertices
 
@@ -114,7 +114,7 @@ The Exporter can only run inside a running Blender instance. Fortunately Visual 
 To directly debug into the development code in `<FUSEE_ROOT>/src//Tools/BlenderScripts/addons/io_export_fus` using Visual Studio code:
 
 1. Start Blender, go to Edit → Preferences → Add-ons Tab and deactivate (better: de-install) any FUSEE Export Add-on instance at the standard Blender Add-on locations.
-2. In the preferences dialog, got to the File Paths tab and set the Scripts directory to: `<FUSEE_ROOT>/src/Tools/BlenderScripts/`.
+2. In the preferences dialog, go to the File Paths tab and set the Scripts directory to: `<FUSEE_ROOT>/src/Tools/BlenderScripts/`.
 3. Restart Blender, then activate the export Add-on directly in the FUSEE source tree by going to Edit → Preferences → Add-ons Tab → Testing category and checking [☑ Import-Export: .fus format].
 4. Open VS Code with the above mentioned `PythonTest.code-workspace`.
 5. Set a breakpoint, e.g. in the `ExportFUS` class' `export()` method (in `__init__.py`).
