@@ -42,7 +42,9 @@
 
   - Serialization and protobuf-net
     - [[Serialization]]
- 
+
+   - [[WebAssembly]]
+
   - Miscellaneous
     - [[Logging]]
 
