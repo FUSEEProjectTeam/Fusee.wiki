@@ -40,8 +40,7 @@
   - The Particle System
     - [[Setup the Particle System]]
 
-  - Serialization and protobuf-net
-    - [[Serialization]]
+  - [[Serialization and protobuf-net]]
 
    - [[WebAssembly]]
 
