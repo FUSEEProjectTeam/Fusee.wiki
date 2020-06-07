@@ -26,9 +26,9 @@ fusee install
 Run these commands every time you log onto a machine.
 
 # Prerequisite
-## .NET Core 3.0
+## .NET Core 3.1
 
-- Install .NET Core 3.0 (https://dotnet.microsoft.com/download/dotnet-core/3.0)
+- Install .NET Core 3.1 (https://dotnet.microsoft.com/download/dotnet-core/3.1)
 - Install Visual Studio Code (https://code.visualstudio.com/)
 - Install the C# extension for Visul Studio Code (https://marketplace.visualstudio.com/items?itemName=ms-vscode.csharp)
 
