@@ -1,6 +1,19 @@
   > ⚠️ **Pre-Release Content**
 
 # TLDR
+
+## Your own PC
+
+- Install .NET Core 3.1 (https://dotnet.microsoft.com/download/dotnet-core/3.1)
+- Install Visual Studio Code (https://code.visualstudio.com/)
+- Install the C# extension for Visul Studio Code (https://marketplace.visualstudio.com/items?itemName=ms-vscode.csharp)
+
+```
+dotnet tool install -g Fusee.Tools.CmdLine
+dotnet new -i Fusee.Template.dotnet
+fusee install
+```
+
 ## HFU PC
 
 ```
@@ -11,18 +24,6 @@ fusee install
 ```
 
 Run these commands every time you log onto a machine.
-
-## Your own PC
-
-- Install .NET Core 3.0 (https://dotnet.microsoft.com/download/dotnet-core/3.0)
-- Install Visual Studio Code (https://code.visualstudio.com/)
-- Install the C# extension for Visul Studio Code (https://marketplace.visualstudio.com/items?itemName=ms-vscode.csharp)
-
-```
-dotnet tool install -g Fusee.Tools.CmdLine
-dotnet new -i Fusee.Template.dotnet
-fusee install
-```
 
 # Prerequisite
 ## .NET Core 3.0
