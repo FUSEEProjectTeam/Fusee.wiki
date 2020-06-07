@@ -7,6 +7,9 @@
     * `\dis\VSTemplate\VSIX\Properties\AssemblyInfo.cs` (AssemblyVersion, AssemblyFileVersion)
     * `\dis\VSTemplate\VSTemplate\Properties\AssemblyInfo.cs` (AssemblyVersion, AssemblyFileVersion)
     * `\dis\VSTemplate\VSTemplate\[Android,Core,Desktop]\[Android,Core,Desktop].csproj` (PackageReference Fusee.[Android,Core,Desktop])
+
+**Everything below has to start over whenever a bug is discovered and fixed in the release process**
+
 * Build NuGet packages
   * Execute `BuildNuget.cmd`
   * Check the log for errors
