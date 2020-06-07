@@ -43,4 +43,4 @@
   * Create git tag at the merge commit in master (v[x.y.z])
   * Create GitHub release and attach all NuGet packages, Fusee.Template.VS.zip and Fusee.Template.VS.vsix
   * Upload all NuGet packages to nuget.org
-* Pet a cat
+* Pet a cat 😸 
