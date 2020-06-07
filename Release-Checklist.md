@@ -39,8 +39,8 @@
   * Check if Project works
   * Remove the local package source!
 * Release (after pull request if accepted and merged)
- * Merge release commit into develop
- * Create git tag at the merge commit in master (v[x.y.z])
- * Create GitHub release and attach all NuGet packages, Fusee.Template.VS.zip and Fusee.Template.VS.vsix
- * Upload all NuGet packages to nuget.org
+  * Merge release commit into develop
+  * Create git tag at the merge commit in master (v[x.y.z])
+  * Create GitHub release and attach all NuGet packages, Fusee.Template.VS.zip and Fusee.Template.VS.vsix
+  * Upload all NuGet packages to nuget.org
 * Pet a cat
