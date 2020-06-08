@@ -1,5 +1,3 @@
-  > ⚠️ **Pre-Release Content**
-
 # TLDR
 
 ## Your own PC
@@ -13,6 +11,7 @@ dotnet tool install -g Fusee.Tools.CmdLine
 dotnet new -i Fusee.Template.dotnet
 fusee install
 ```
+⚠️ If `fusee install` throws an error about the Blender installation, you can either direct it by using the `-i` argument, or you can install the Blender addon manually by using the `io_export_fus.zip` in the [latest release](https://github.com/FUSEEProjectTeam/Fusee/releases).
 
 ## HFU PC
 
