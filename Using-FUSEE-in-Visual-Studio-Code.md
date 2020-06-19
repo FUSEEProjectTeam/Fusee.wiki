@@ -88,6 +88,8 @@ Install Fusee command line tool.
 
 `fusee install -b`
 
+Alternatively you can download the latest Blender addon directly from our [latest release](https://github.com/FUSEEProjectTeam/Fusee/releases), the file you want is io_export_fus.zip. Install it through the [Blender addon dialog](https://docs.blender.org/manual/en/latest/editors/preferences/addons.html).
+
 ### Uninstall
 
 Install Fusee command line tool.
