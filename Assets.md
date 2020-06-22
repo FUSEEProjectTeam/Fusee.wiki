@@ -22,7 +22,7 @@ Fusee provides the static method
 Task<T> AssetStorage.LoadAsync<T>(string id);
 ```
 
-which returns an awaitable `Task` which, on `await` delegates the current method into the background until the `Task` and therefore the asset loading is completed. Any potential commands after the call to `await`, of the now recurring method, is executed after this and the result is returned to the main thread. Note: one has to label the method in which the `await` call should be executed with the keyword `async`.
+which returns an awaitable `Task` which, on `await` delegates the current method into the background until the `Task` and therefore the asset loading is completed. Any potential commands after the call to `await`, of the now recurring method, are executed after this and the result is returned to the main thread. Note: one has to label the method in which the `await` call should be executed with the keyword `async`.
 
 A full example could look like this:
 
