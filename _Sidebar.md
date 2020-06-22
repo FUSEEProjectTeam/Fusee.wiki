@@ -28,6 +28,8 @@
     - [[Texture types and their usage]]
     - [[Using videos as texture]]
   
+  - [[Assets]]  
+
   - Math
     - [[Matrices]]
 
