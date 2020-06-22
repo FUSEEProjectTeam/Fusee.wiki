@@ -40,7 +40,7 @@ async void Init()
 If one has to load a lot of files at once Fusee provides the user furthermore with the following method:
 
 ```csharp
-Task<T[]> GetAssetsAsync<T>(IEnumerable<string> ids);
+Task<T[]> AssetStorage.GetAssetsAsync<T>(IEnumerable<string> ids);
 ```
 
 ## Check status of assets
@@ -54,7 +54,7 @@ bool AssetsStorage.AllAssetsFinishedLoading { get; }
 Furthermore, the method
 
 ```csharp
-bool IsAssetPresent(string id);
+bool AssetStorage.IsAssetPresent(string id);
 ```
 
 helps to check if an asset is enqueued for loading or already present.
@@ -64,7 +64,7 @@ Attention, this is independent of any failed or success state!
 For this use the method
 
 ```csharp
-bool IsAssetLoaded(string id)
+bool AssetStorage.IsAssetLoaded(string id)
 ```
 
 which returns `true` only upon a successful and complete load.
