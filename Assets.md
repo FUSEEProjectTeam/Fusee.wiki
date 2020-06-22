@@ -30,7 +30,7 @@ A full example could look like this:
 async void Init()
 {
     var sceneLoaderTask =
-    AssetStorage.LoadAsync<SceneContainer>("FuseeRocket.md");
+    AssetStorage.LoadAsync<SceneContainer>("FuseeRocket.fus");
 
     var scene = await sceneLoaderTask;
     scene.Children[0].GetComponent<Transform>().x += 10;
