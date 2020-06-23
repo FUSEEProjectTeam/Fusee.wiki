@@ -1,8 +1,8 @@
-  > ⚠️ **Pre-Release Content**  
+ > ⚠️ **Pre-Release Content**  
 
 # Assets
 
-All Fusee assets should be stored within a folder named `Assets` usually inside the `Core` project folder. On build all assets are being collected and copied to the correct output folder.
+All Fusee assets should be stored within a folder named `Assets` usually inside the `Core` project folder. On build, all assets are being collected and copied to the correct output folder.
 
 ## Load an asset
 
@@ -12,7 +12,7 @@ There are several flavors to load an asset from code. For the simplest case Fuse
 T AssetStorage.Load<T>(string id);
 ```
 
-which freezes the main thread and therefore the program until the asset is present; after this the asset is usable right away.
+which freezes the main thread and therefore the program until the asset is present; after this, the asset is usable right away.
 
 A little more enhanced is the possibility to load assets via the `async/await` pattern, where the asset loading is executed in a different thread and does therefore not block anything.
 
@@ -69,10 +69,10 @@ bool AssetStorage.IsAssetLoaded(string id)
 
 which returns `true` only upon a successful and complete load.
 
-## Implementing your own asset decoder
+## Implementing an asset decoder
 
-For convenience, Fusee already implements the file handling logic for a few selected file types (images, text, fonts, SceneContainer) within the examples. Usually, this is done once per build target (Desktop, Android, etc.) via the creation of an `AssetHandler` in which the information how to decode and handle a filetype is deposited. All `AssetHandler`s are then registered at a `FileAssetProvider` which itself is registered at the `AssetStorage`,  eventually.
-The `FileAssetStorage` is platform-specific, too, and provides the logic how to read a file from the build target's file storage.
+For convenience, Fusee already implements the file handling logic for a few selected file types (images, text, fonts, SceneContainer) within the examples. Usually, this is done once per build target (Desktop, Android, etc.) via the creation of an `AssetHandler` in which the information on how to decode and handle a filetype is deposited. All `AssetHandler`s are then registered at a `FileAssetProvider` which itself is registered at the `AssetStorage`,  eventually.
+The `FileAssetStorage` is platform-specific, too, and provides the logic on how to read a file from the build target's file storage.
 
 A full example could look like this
 
