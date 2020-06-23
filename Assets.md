@@ -71,8 +71,8 @@ which returns `true` only upon a successful and complete load.
 
 ## Implementing your own asset decoder
 
-For convenience, Fusee already implements the file handling logic for a few selected file types (images, text, fonts, SceneContainer) within the examples. Usually this is done once per build target (Desktop, Android, etc.) via the creation of an `AssetHandler` in which the definition how to decode and handle a filetype is deposited. All `AssetHandler`s are then registered at a `FileAssetProvider` which itself is registered at the `AssetStorage`,  eventually.
-The `FileAssetStorage` is platform specific, too and provides the logic how to read a file from the build target's file storage.
+For convenience, Fusee already implements the file handling logic for a few selected file types (images, text, fonts, SceneContainer) within the examples. Usually, this is done once per build target (Desktop, Android, etc.) via the creation of an `AssetHandler` in which the information how to decode and handle a filetype is deposited. All `AssetHandler`s are then registered at a `FileAssetProvider` which itself is registered at the `AssetStorage`,  eventually.
+The `FileAssetStorage` is platform-specific, too, and provides the logic how to read a file from the build target's file storage.
 
 A full example could look like this
 
@@ -121,4 +121,3 @@ Console.WriteLine(t);
 //
 
 ```
-
