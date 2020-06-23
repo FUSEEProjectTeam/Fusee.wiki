@@ -1,5 +1,3 @@
-  > ⚠️ **Pre-Release Content**  
-
 # Serialization
 
 Serialization is the automatic process of transforming data structures or objects into a format that Fusee can store and reconstruct. For this Fusee uses `Google's Protocol Buffers` ([protobuf](https://github.com/protocolbuffers/protobuf)). This is a data format for serialization which utilizes an interface description language that describes the structure of data.
