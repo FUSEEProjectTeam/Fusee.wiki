@@ -19,7 +19,7 @@ A sphere with radius 1 would have the same Bounding Box as the cube in the examp
 The Axis-Aligned Bounding Box is as the name suggests "axis-aligned", which means the Bounding Boxes are not able to rotate and if its object rotates the AABB has to be recalculated and may end up in a bad approximation of its former shape.
 Therefore the AABB is most useful when the objects principal axes are roughly aligned with the scenes coordinate system.
 
-![rotating an object in a scene visualized](Images/AABBF/rotatingObject.jpeg)
+![rotating an object in a scene visualized](Images/AABBf/rotatingObject.jpeg)
 
 When two Bounding Boxes are tested for a collision, the minimum values of one box are compared to the maximum of the other and vice versa (A.min.y & B.max.y,..., A.max.z & B.min.z,...). So if a minimum value is greater than a maximum value / a maximum value is lesser than a minimum value, a collision occurs.
 
@@ -27,7 +27,7 @@ When two Bounding Boxes are tested for a collision, the minimum values of one bo
 ### Components
 
 | Type          | Name                             |        Description                                                             |
-|:-------------:|:--------------------------------:|:-------------------------------------------------------------------------------|
+|:-------------:|:---------------------------------|:-------------------------------------------------------------------------------|
 | ``AABBf``     | AABBf()                          | Creates a new axis aligned bounding box                                        |
 |  ``bool``     | Equals()                         | Indicates whether this plane is equal to another object                        |
 |  ``bool``     | Intersects()                     | Checks if this AABB intersects with another                                    |
