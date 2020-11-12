@@ -6,7 +6,7 @@ The Axis-Aligned Bounding Box (float) is an efficient tool for collision detecti
 A Bounding Box forms itself out of the minimal and the maximal x, y, z coordinates of an object.
 The min and max values of a cube in the center of a scene may look like this:
 
-```
+```C#
 min = (-1, -1, -1); 
 max = (1, 1, 1);
 ```
@@ -64,7 +64,7 @@ AABBf bb1 = new AABBf
 ##### There is also a way to get the Bounding Box of an Asset or Object in the scene: 
 
 
-```
+```C#
 private Transform SphereTrans;
 private Mesh SphereMesh;
 
@@ -75,14 +75,14 @@ bb2 = SphereMesh.BoundingBox;
 
 ##### If (at least) one of your objects moves you can multiplicate it with the Matrix of the moving Object: 
 
-```
+```C#
 AABBf movingBb = bb2 * SphereTrans.Matrix();
 ```
 
 
 ##### Now if you want to check for a collision between these two Bounding Boxes, you can use the Intersect Method: 
 
-```
+```C#
 if(bb1.Intersects(bb2))
 {
     Console.WriteLine(Oh? You're intersecting me?);
