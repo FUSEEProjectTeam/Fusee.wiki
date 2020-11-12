@@ -27,7 +27,7 @@ When two Bounding Boxes are tested for a collision, the minimum values of one bo
 ### Components
 
 | Type          | Name                             |        Description                                                             |
-|:-------------:|:--------------------------------:| ------------------------------------------------------------------------------:|
+|:-------------:|:--------------------------------:|:-------------------------------------------------------------------------------|
 | ``AABBf``     | AABBf()                          | Creates a new axis aligned bounding box                                        |
 |  ``bool``     | Equals()                         | Indicates whether this plane is equal to another object                        |
 |  ``bool``     | Intersects()                     | Checks if this AABB intersects with another                                    |
@@ -49,7 +49,7 @@ When two Bounding Boxes are tested for a collision, the minimum values of one bo
 ##### You can use the constructor 'AABBf' to build your own Bounding Box: 
 
 
-```
+```C#
 _min = new float3(-1, -1, -1);
 _max = new float3(1, 1, 1):
 
