@@ -26,22 +26,8 @@ When two Bounding Boxes are tested for a collision, the minimum values of one bo
 
 ### Components
 
-| Type          | Name                             |        Description                                                             |
-|:-------------:|:---------------------------------|:-------------------------------------------------------------------------------|
-| ``AABBf``     | AABBf()                          | Creates a new axis aligned bounding box                                        |
-|  ``bool``     | Equals()                         | Indicates whether this plane is equal to another object                        |
-|  ``bool``     | Intersects()                     | Checks if this AABB intersects with another                                    |
-|  ``AABBf``    | ReferenceEquals()                | Determines whether the specified object instances are the same instance        |
-|  ``AABBf``    | Union()                          | Calculates the bounding box around two existing bounding boxes                 |
-|  ``int``      | GetHashCode()                    | Returns the hash code for this instance                                        |
-|  ``Type``     | GetType()                        | Gets the Type of the current instance                                          |
-|  ``bool``     | InsideOrIntersectingFrustrum()   | Checks if a viewing frustrum lies within or intersects this AABB               |
-|  ``bool``     | InsideOrIntersectingPlane()      | Checks if a viewing plane lies within or intersects this AABB                  |
-|  ``string``   | ToString()                       | Returns the fully qualified type name of this instance                         |
-|  ``float3``   | Size                             | Returns the width, height and depth of the box in x, y and z                   |
-|  ``float3``   | Center                           | Returns the center of the bounding box                                         |
-|  ``float3``   | min                              | The minimum value of the axis aligned bounding box in x, y and z direction     |
-|  ``float3``   | max                              | The maximum value of the axis aligned bounding box in x, y and z direction     |
+
+For an overview of the components [https://fusee3d.org/api/Fusee.Math.Core.AABBf.html.](click here to visit the API documentation).
 
 
 ### Building your own Bounding Box
@@ -85,6 +71,65 @@ AABBf movingBb = bb2 * SphereTrans.Matrix();
 ```C#
 if(bb1.Intersects(bb2))
 {
-    Console.WriteLine(Oh? You're intersecting me?);
+    Console.WriteLine("Oh? You're intersecting me?");
 }
 ```
+
+
+##### You can use the same method for checking if a Bounding Box collides with a specific point or coordinate in the scene:
+
+```C#
+float3 point = new float(1, 2, 3);
+if(bb1.Intersects(point))
+{
+    Console.WriteLine("We hit 'im, boys");
+}
+```
+
+###### Checking different bounding box collisions
+![Intersection detection](Images/AABBf/IntersectVisuals.jpeg)
+
+
+##### Maybe you want to draw one Bounding box around two existing objects:
+
+```C#
+    AABBf twoGether4ever = AABBf.Union(bb1, bb2);
+```
+
+##### Examples for a Bounding Box being drawn around two pre-existing ones
+![Union AABB](Images/AABBf/Union.png)
+
+
+##### Sometimes you may want to know if an object enters the visible area of your scene:
+
+```C#
+Frustum frustum = new Frustum();
+frustum.CalculateFrustumPlanes(RC.View);
+
+if(bb1.InsideOrIntersectingFrustum(frustum) == true)
+{
+    StartDoingSomething();
+}
+```
+
+![Frustum Intersection](Images/AABBf/Frustum.png)
+
+##### You can do the same for just one direction (or with any plane in general): 
+
+```C#
+PlaneF planeLeft = new PlaneF();
+if(bb1.InsideOrIntersectingPlane(planeLeft))
+{
+    if(planeLeft.SignedDistanceFromPoint(bb1.Center) <= 0)
+    {
+        Console.WriteLine("Hello");
+    }
+    else
+    {
+        Console.WriteLine("Byee");
+    }
+};
+```
+
+##### Plane Intersection
+![Plane Intersection](Images/AABBf/Plane.png)
