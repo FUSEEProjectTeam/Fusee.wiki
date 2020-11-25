@@ -4,6 +4,7 @@
   - [[Code Documentation Workflow]]
   - [[Git flow]]
   - [[Update External Projects]]
+  - [[Editing Website]]
 
 - Getting FUSEE and getting started
   - [[Using FUSEE in Visual Studio Code]]
