@@ -45,7 +45,7 @@
 
   - [[Serialization and protobuf-net]]
 
-   - [[WebAssembly]]
+  - [[WebAssembly]]
 
   - Miscellaneous
     - [[Logging]]
