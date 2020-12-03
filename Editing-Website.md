@@ -9,25 +9,9 @@ NuGet: `nuget install docfx.console` docfx.exe is under folder docfx.console/too
 ### Edit the page
 Cloning the website repository
 
-All editing takes place in the src -> DocFX folder.
+All editing takes place in the docfx_project folder.
 
-### Renew the API
-insert the new Fusee version in the src folder
-
-### Renew the wiki
-Download https://github.com/FUSEEProjectTeam/GitHubWikiSidbarToDocFX
-
-Add new entries to the wiki folder
-
-Build GitHubWikiSidbarToDocFX by going into the folder and executing the dotnet build command
-
-The EXE should now be found under bin -> Debug -> netcoreapp3.0
-
-Insert the wiki _Sidebar.md into this folder and run the exe
-
-toc.yml was created, check the toc.yml with https://yamlchecker.com/ if there are errors in it.
-
-If everything is correct, add the toc.yml to the wiki folder as well.
+If you want to Change something in the Wiki or the API(besides the Index.md) you need to go to the corresponding repositories.
 
 ### Change the CSS of the page
 templates -> default -> styles edit the main.css
@@ -45,8 +29,20 @@ In the root directory execute the build.cmd and let it run
 
 Go to the docs folder and enter the docfx serve command
 
-Page is now running locally under localhost: 8080
+Page is now running locally under localhost:8080
 
 ### Website push
-If everything works and looks good, just push the website in the repository.
+If everything works and looks good, just push the docfx_project folder.
 
+## Implementation details
+ > 👷 **Engine Developer**
+
+The API and the Wiki are submodules, which means they are links to the repositories.
+
+The advantage of this is that the API and the wiki are always up-to-date.
+
+The API is created directly with a toc.yml file in contrast to the Wiki,
+
+this gets its toc.yml with the help of the GitHubWikiSidbarToDocFX in the bin folder.
+
+The GitHubWikiSidbarToDocFX.exe takes the _Sidebar from the wiki and creates the toc.yml from it.
