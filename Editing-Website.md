@@ -41,8 +41,8 @@ The API and the Wiki are submodules, which means they are links to the repositor
 
 The advantage of this is that the API and the wiki are always up-to-date.
 
-The API is created directly with a toc.yml file in contrast to the Wiki,
+The API is created directly with a `toc.yml` file in contrast to the Wiki,
 
-this gets its toc.yml with the help of the GitHubWikiSidbarToDocFX in the bin folder.
+this gets its `toc.yml` with the help of the GitHubWikiSidbarToDocFX in the `bin` folder.
 
-The GitHubWikiSidbarToDocFX.exe takes the _Sidebar from the wiki and creates the toc.yml from it.
+The `GitHubWikiSidbarToDocFX.exe` takes the `_Sidebar` from the wiki and creates the `toc.yml` from it.
