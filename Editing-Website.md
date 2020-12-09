@@ -32,7 +32,7 @@ Page is now running locally under `localhost:8080`
 ### Website push
 If everything works and looks good, push the `docfx_project` folder. 
 
-Run the Workflow on [Workflow] (https://github.com/FUSEEProjectTeam/Website/actions?query=workflow%3A%22Website+build%22)
+Run the Workflow on [Workflow](https://github.com/FUSEEProjectTeam/Website/actions?query=workflow%3A%22Website+build%22)
 
 ## Implementation details
  > 👷 **Engine Developer**
