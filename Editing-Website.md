@@ -2,7 +2,7 @@
 DocFX is an API documentation generator for .NET, which currently supports C#, VB and F#. It generates API reference documentation from triple-slash comments in your source code. It also allows you to use Markdown files to create additional topics such as tutorials and how-tos, and to customize the generated reference documentation. DocFX builds a static HTML website from your source code and Markdown files, which can be easily hosted on any web server (for example, github.io). Also, DocFX provides you the flexibility to customize the layout and style of your website through templates.
 
 ### Install DocFX
-Add the `bin` folder to PATH so you can run it anywhere. 
+Add the `bin` folder to the PATH environment variable so you can run it anywhere. 
 
 ### Edit the page
 Cloning the website repository
@@ -22,7 +22,9 @@ open `templates -> default -> partials` folder
 here you can find all templates e.g. the footer or the navbar
 these .partial are written in HTML and can be edited.
 
-### Website build
+### Testing the Website
+Clone the folder so you don't change the API or the Wiki submodules
+
 In the root directory execute the `build.cmd` and let it run
 
 Go to the docs folder and enter the `docfx serve` command
@@ -30,9 +32,7 @@ Go to the docs folder and enter the `docfx serve` command
 Page is now running locally under `localhost:8080`
 
 ### Website push
-If everything works and looks good, push the `docfx_project` folder. 
-
-Run the Workflow on [Workflow](https://github.com/FUSEEProjectTeam/Website/actions?query=workflow%3A%22Website+build%22)
+If everything works and looks good, push your changes from the cloned repository. 
 
 ## Implementation details
  > 👷 **Engine Developer**
