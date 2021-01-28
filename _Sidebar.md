@@ -19,7 +19,6 @@
   - [[Camera]]
   - Textures
     - [[Texture types and their usage]]
-    - [[Using videos as texture]]
   - [[Assets]]  
   - Lighting
     - [[Light and Shadow]]
