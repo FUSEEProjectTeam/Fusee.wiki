@@ -1,4 +1,4 @@
-#Editing Multipass Rendering quick start guide
+# Editing Multipass Rendering quick start guide
 
 ## **[Prerequisites]**   
 Knowledge on how to create (and program) a simple FUSEE Application.  
