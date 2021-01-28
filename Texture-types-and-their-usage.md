@@ -1,4 +1,4 @@
-  > ⚠️ **Pre-Release Content**  
+# Texture types and their usage
 
 ## Overview
 
