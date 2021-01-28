@@ -1,4 +1,4 @@
-  > ⚠️ **Pre-Release Content**
+# Deferred Rendering
 
 ## [Prerequisites]
 Read and understood the [Multipass Rendering - quick start guide](https://github.com/FUSEEProjectTeam/Fusee/wiki/Multipass-Rendering---quick-start-guide) page.  
