@@ -1,4 +1,4 @@
-  > ⚠️ **Pre-Release Content**
+# Camera
 
 ## **[Prerequisites]**   
 Understood FUSEE's Scene Graph concept, especially how ``SceneNodeContainers`` and ``SceneComponentContainers`` work together.  
