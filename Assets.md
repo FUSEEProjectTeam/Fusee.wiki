@@ -1,7 +1,5 @@
 # Assets
 
-# Assets
-
 All Fusee assets should be stored within a folder named `Assets` usually inside the `Core` project folder. On build, all assets are being collected and copied to the correct output folder.
 
 ## Load an asset
