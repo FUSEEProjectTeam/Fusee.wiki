@@ -36,9 +36,9 @@ Page is now running locally under `localhost:8080`
 ## Website push
 If everything works and looks good, push your changes from the cloned repository. 
 
-## Implementation details
- > 👷 **Engine Developer**
 
+## 👷 Engine Developer
+### Implementation details
 The API and the Wiki are submodules, which means they are links to the repositories.
 
 The advantage of this is that the API and the wiki are always up-to-date.
