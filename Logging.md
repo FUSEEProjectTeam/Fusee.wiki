@@ -148,8 +148,8 @@ Diagnostics.SetMinDebugOutputLoggingSeverityLevel(SeverityLevel.DEBUG); // this 
 
 ---
 
-
-> 👷 **Engine Developer:** for more information browse [Diagnostics.cs](https://github.com/FUSEEProjectTeam/Fusee/blob/develop/src/Base/Core/Diagnostics.cs)
+## 👷 Engine Developer
+for more information browse [Diagnostics.cs](https://github.com/FUSEEProjectTeam/Fusee/blob/develop/src/Base/Core/Diagnostics.cs)
 
 
 
