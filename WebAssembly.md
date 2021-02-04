@@ -16,7 +16,7 @@ These tools enable Fusee to compile web applications without relying on [JSIL](h
 
 A minimal Fusee Wasm project needs, besides the actual Fusee core application, at least, the following two user generated files:
 
-### 1) index.html
+### index.html
 
 The following `*.js` files needs to be included within `<head>`:
 
@@ -39,7 +39,7 @@ The following javascript snippet starts the C# program inside `<body>`:
         };
 ```
 
-### 2) A C# class with this or a similar content (replace _NAMESPACE_ and _CLASS_NAME_ accordingly)
+### A C# class with this or a similar content (replace _NAMESPACE_ and _CLASS_NAME_ accordingly)
 
 ```csharp
 
