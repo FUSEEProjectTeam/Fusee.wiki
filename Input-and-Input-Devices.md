@@ -1,16 +1,11 @@
+# Input and Input Devices
 FUSEE's Input is prepared to handle arbitrary input devices and provide their values in a consistent
  and centralized way to user code. Users can easily integrate existing handlers for supported input 
 devices and also can provide input device handlers ("drivers") for new hardware.
 
-### On this page
-  - [Concepts](#Concepts)
+## Concepts
 
-
-Concepts
-========
-
-The Input singleton
--------------------
+### The Input singleton
 
 From the user code point of view all input access starts at the `Input` singleton object `Input.Instance`.
 Use this object for the following use cases:
@@ -30,8 +25,8 @@ use shortcut acces to all functionality. Use the C# 6 `using static Fusee.Engine
 access the the `Input` instance's static methods and properties.  
 
 
-Input Devices
----------------
+### Input Devices
+
 
 An instance of the class `InputDevice` represents a single, typically physical, input device. Input 
 devices expose axes and buttons providing an their current state. An axis consists of one single precision 
@@ -55,8 +50,8 @@ handler ("driver"). Additional use cases around Input Devices include
      buttons.
 
 
-Well-Known Input Device Types
------------------------------
+### Well-Known Input Device Types
+
 
 While user code can access any device listed by the Input singleton (`Input.Devices`) using the basic functionality
 provided by the `InputDevice` class, some common input devicves deserve special handlig. A mouse, for example, will
