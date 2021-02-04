@@ -1,4 +1,4 @@
-#Git flow
+# Git flow
 Basicaly git-flow is just a formalized workflow for git. The git-flow toolset is just a layer on top to make staying in the bounds of the workflow easier. More infos on git-flow at the end of this page.
 
 You can set up the git-flow toolset for your clone of FUSEE by simply executing `git flow init` in the repository. We are using the default settings so the Q&A dialog following the command should look like this:
