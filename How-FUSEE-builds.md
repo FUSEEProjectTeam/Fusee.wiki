@@ -1,15 +1,10 @@
+# How FUSEE builds
 This page describes how the FUSEE build system works. If you want to understand the build system, either because you 
 want to change it or add to it, or because you want to apply similar techniques in your own project's build, you will 
 find some information here.
 
-### On this page
- - [Background](#background)
- - [General Solution and Project Structure](#general-solution-and-project-structure)
- - [Desktop Builds](#desktop-builds)
- - [Web Builds](#web-builds)
+## Background
 
-Background
-==========
 The FUSEE build system is built on top of msbuild, which is the build engine running inside Visual Studio. msbuild
 can also be run stand-alone, e.g. in automated build environments. Due to FUSEE's multiplatform nature, its integration
 with cross-compiled Java-Script and the need to control and transform digital assets with tools other than the standard
@@ -19,8 +14,8 @@ in [FuseeRoot]\src\FuseeBuildActions.targets.xml. This file is included in all p
 (with some exceptions below Tools and Uniplug...). This file should also be included in all custom projects 
 _using_ FUSEE. 
 
-General Solution and Project Structure
-======================================
+## General Solution and Project Structure
+
 The entire FUSEE source code is located below [FuseeRoot]\src. Solutions for various aspects containing different 
 sub-sets of FUSEE projects are located directly below src. From there subfolders contain projects (mainly .csproj 
 files for C# projects; Some .vcproj files for C++ projects exist). All output is built into folders below 
@@ -30,15 +25,15 @@ any output to folders directly within the source tree. All temporary and binary 
 folders outside of src. To evoke a clean build users should be able to simply delete all contents below 
 [FuseeRoot]\bin and [FuseeRoot]\tmp.  
 
-Solutions
----------
+### Solutions
+
 There may be more than one solution referencing a subset of FUSEE projects. Solutions frequently used for 
 different purposes may be placed in the FUSEE development root folder. Solution names should start with FUSEE
 and then a dot-separated specification of the purpose. This could be the name of a root project, e.g. 
 Fusee.Engine.sln. Solutions should reside directly in the "[FuseeRoot]/src" directory.
 
-Projects
---------
+### Projects
+
 The following alterations to standard projects exist in all FUSEE .csproj files. These alterations should be made 
 to any new FUSEE project.
 Open any .csproj-file in the FUSEE source tree and identify these settings.
@@ -83,8 +78,8 @@ Finally, at the end of each FUSEE .csproj file you can find the include statemen
 	</Project>
 ```
 
-References and Dependencies
----------------------------
+### References and Dependencies
+
 FUSEE projects referencing other FUSEE projects should be created using "Project References" (using the 
 `<ProjectReference>` msbuild item). In earlier FUSEE implementations direct DLL file references were 
 favored over project references. The benefits of solution references are
@@ -109,8 +104,8 @@ code). Make sure that FUSEE solutions explicitely define injected dependencies s
 track of dependencies resulting from run-time injection. See the Platform-Dependent Application Projects of the 
 "Simple" example to see how to inject dependencies.
 
-Processor Platform
-------------------
+### Processor Platform
+
 Whenever possible, use `AnyCPU` as the only available processor platform. This might be impossible in cases where 
 a processor-platform-specific native (unmanaged) dll is referenced. This should happen ONLY to either _Imp-Libs_ 
 or platform-dependent Application projects. In these cases there should be NO `AnyCPU` processor defined within the 
@@ -118,8 +113,8 @@ or platform-dependent Application projects. In these cases there should be NO `A
 imlementations of the nativ library exist for other platforms.  
  
 
-Desktop Builds
-==============
+## Desktop Builds
+
 The FUSEE project types most similar to standard Visual Studio C# projects are Desktop projects. There are 
 _Imp-Lib_ as well as Application projects targeted towards the Desktop platform. Sometimes _Imp-Libs_ reference
 third-party libraries providing functionality needed by the implementation. These (managed) third party libs
@@ -128,8 +123,8 @@ references to the output, this is not the case for unmanaged dlls. The FUSEE bui
 to also copy native references whenever managed dlls referencing them are written to some output path during
 the build. 
 
-Declaring Native References
----------------------------
+### Declaring Native References
+
 A C# project requiring native references can include references by adding the following code directly to their 
 respective C# project file (.csproj):
 
@@ -164,8 +159,8 @@ This behavior is controlled by the following tasks implemented in [FuseeRoot]\sr
  - `FuseeResolveNativeDependencies` - performs steps 2 (dll) or 3 (exe) of the above listed steps. 
 
 
-Web Builds
-==========
+## Web Builds
+
 Web builds are projects that are cross-compiled by the JSIL IL-to-JavaScript compiler written by K. Gadd. To integrate JSIL into the 
 FUSEE build process, some custom actions need to be performed. This includes 
 
@@ -182,8 +177,8 @@ From a user perspective, you need to perform the following tasks
  1. Declare accompanying JavaScript files for _Log-Libs_ and _Imp-Libs_
  2. Setup Application projects for the Web platform in the proper way.
 
-Declaring JavaScript files
---------------------------
+### Declaring JavaScript files
+
 Put all JavaScript files below a Scripts subfolder under your .csproj and mark them as `FUSEE_External_JavaScript`. You can 
 do this directly in Visual Studio's Solution Explorer as long as the .js files physically reside in the Scripts folder:
 
@@ -213,8 +208,8 @@ implemented in [FuseeRoot]\src\FuseeBuildActions.targets.xml perform the (recurs
 to the final destination (typcally a Web application project).
 
 
-Setup an Application Project (html) for the Web Platform
--------------------------------------------------------
+### Setup an Application Project (html) for the Web Platform
+
 Any application project that should generate html/js output to be displayed in a web browser must be setup for JSIL cross
 compilation. To do this, the application project must generate an executable (instead of a dll). The only purpose of 
 this generated executable is to be passed as input to the JSIL cross-compiler. So this (dummy-) executable with all its
