@@ -38,7 +38,7 @@ var lowLevelScene = ProtoBuf.Serializer.Deserialize<FusFile>(fs);
 var scene = FusSceneConverter.ConvertFrom(lowLevelScene);
 ```
 
- > 👷 **Engine Developer**
+## 👷 Engine Developer
 
 ### Adding a new serializable class to `Fusee.Serialization`
 
