@@ -1,9 +1,10 @@
+# Update External Projects
 To update the external libraries navigate to your FUSEE folder and open the \Fusee\LICENSE file.
 Every external binary which is used in fusee is mentioned there. You can check the last updated version of the specific binary by the entry in the licence file.
 
 After updating a lib/bin please update the Version number in the **LICENSE** file to the version you have updated. Best process is to start at the top and move on to the bottom. Always test the fusee build after every update.
 
-### The LICENCE file looks like this:
+## The LICENCE file looks like this:
     Aforge - http://www.aforgenet.com/ - LGPL v3 / GPL v3 | Version: 2.2.5
     Bullet Physics - http://bulletphysics.org/ - zlib license | Version:
     Cabin.ttf - http://www.google.com/fonts/specimen/Cabin - SIL Open Font License 1.1
