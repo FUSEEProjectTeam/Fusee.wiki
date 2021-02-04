@@ -13,12 +13,12 @@ All editing takes place in the `docfx_project` folder.
 
 If you want to Change something in the Wiki or the API(besides the Index.md) you need to go to the corresponding repositories.
 
-## Change the CSS of the page
+### Change the CSS of the page
 `templates -> default -> styles` edit the main.css
 
 If you are looking for a specific class, the CSS class is found using the browser's inspector.
 
-## Editing the content in the template
+### Editing the content in the template
 open `templates -> default -> partials` folder
 
 here you can find all templates e.g. the footer or the navbar
