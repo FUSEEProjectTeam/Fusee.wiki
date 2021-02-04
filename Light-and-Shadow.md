@@ -93,14 +93,14 @@ var blueSpotLight = new SceneNodeContainer()
 
 ## Differences between forward and deferred rendering
 
-> ⚠️ The **forward** rendering pipeline supports **eight** light sources at the most!  
+> 💡 **Note:** The **forward** rendering pipeline supports **eight** light sources at the most!  
  Further lights will simply not be rendered.   
 
 In the deferred pipeline the number of lights is only limited by our hardware.
 
-# Shadow
+## Shadow
 
-> ⚠️ Shadow casting is only available in the **deferred** pipeline!  
+> 💡 **Note:** Shadow casting is only available in the **deferred** pipeline!  
 See the [Deferred Rendering Page](Deferred-Rendering) on how to use it.
 
 FUSEE is able to render shadows for every light in the scene. For this the engine uses _Shadow Mapping_. In short this done as follows:
@@ -118,7 +118,7 @@ For further information and OpenGL implementation details refer to this [tutoria
 
 To enable shadow casting for a specific light, we need to set the property ``IsCastingShadows`` of the ``LightComponent`` to ``true``. Furthermore it may be possible to adjust the ``Bias`` of the ``LightComponent``.
 
-## Bias
+### Bias
 
 The bias can have a massive impact on the quality of the shadow. 
 
@@ -127,13 +127,13 @@ If it is to big, peter panning (the shadow isn't attached to associated object a
 
 In the event that we do not see a shadow, but are sure that we have set all parameters of the light correctly, this may also be due to a incorrect bias. Try playing around with it to get the best results in terms of shadow quality.
 
-## Shadow Map resolution
+### Shadow Map resolution
 
 We can choose the resolution of the shadow maps in the ``SceneRendererDeferred`` by setting the value of ``ShadowMapRes``.  
 The higher the resolution we choose the clearer the shadow will appear, because we have a better texel to fragment assignment (step three of the short description above).  
 Keep in mind, that a higher resolution may have an impact on the performance of the application.
 
-## Cascades Shadow Mapping - shadows for parallel lights
+### Cascades Shadow Mapping - shadows for parallel lights
 
 If we encounter bad quality shadows coming from parallel lights (like those seen in the picture below), it may help to increase the ``numberOfCascades`` in the ``SceneRendererDeferred``. This will increase the number of shadow maps that are created for each parallel light. A number to great may result in performance loss. 
 
