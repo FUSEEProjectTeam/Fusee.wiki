@@ -2,14 +2,6 @@
 
 Logging is implemented within `Fusee.Base.Core.Diagnostics.cs`.
 
-- [1. Log levels](#1-log-levels)
-   - [1.1 Examples](#11-examples)
-- [2. Format](#2-format)
-   - [2.1 Example](#21-example)
-- [3. Log targets](#3-log-targets)
-- [4. Targets and severity levels with different build configurations](#4-targets-and-severity-levels-with-different-build-configurations)
-   - [4.1 Examples](#41-examples)
-
 ## 1. Log levels
 
 The following log levels are usable:
