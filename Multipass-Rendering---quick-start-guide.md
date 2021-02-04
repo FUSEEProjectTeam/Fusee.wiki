@@ -15,7 +15,7 @@ The following sections describe how to extend a standard Fusee app (for the crea
 
 ## Step by Step
 
-### 1. Initialization
+### Initialization
 
 First we need to create a new, standard Fusee app. Secondly we need to add five additional fields to the example class and initialize them in the ``Init`` method:
 ```C#
@@ -83,7 +83,7 @@ The ``_blurPassEffect`` is the ShaderEffect for rendering the second pass, that 
 To render the the blurred texture to the screen, we map it to a screen filled quad. Therefor we create the ``_quadScene``, consisting of a simple projection component, the ``_blurPassEffect`` and a Plane mesh. We do not need a TransformComponent here because the vertices are mapped to the screen via the vertex shader.  
 As the last step of the initialization we wrap a SceneRenderer around our ``_quadScene``.
 
-### 2. Rendering
+### Rendering
 
 If all of our additional components are initialized we are ready to render the two passes.
 To create the correct texture on the GPU we need to set the Viewport width and height to the texture resolution we defined above (``_texRes``). The boolean parameter in the Viewport method is called ``renderToScreen``. If we render to a texture we set this to false, to tell the engine it shouldn't adjust the projection matrix. To be able to set the widht and height back to the window size we cache the values first.  
@@ -105,7 +105,7 @@ If you run this now, you should see the blurred Fusee Rocket, as shown in the fo
 
 ![The blurred render output](https://raw.githubusercontent.com/wiki/FUSEEProjectTeam/Fusee/Images/Multipass-Rendering/blur.jpg)
 
-### 3. Debugging
+### Debugging
 
 For debugging multipass apps we can use the OpenSource tool [RenderDoc](https://renderdoc.org/). To do this we start our app in RenderDoc via ``File -> Launch Application``.  
 The Executable Path needs to be the path to the fusee.exe.  
@@ -127,7 +127,7 @@ To check the shader code we need to open up the ``glUseProgram`` field in the _A
 
 ![View Shader code in RenderDoc](https://raw.githubusercontent.com/wiki/FUSEEProjectTeam/Fusee/Images/Multipass-Rendering/renderDoc_ShaderCode.jpg)
 
-### 4. The vertex and fragment shaders used in the blur pass
+### The vertex and fragment shaders used in the blur pass
 
 The vertex shader maps the vertices of the quad to the screen:
 
