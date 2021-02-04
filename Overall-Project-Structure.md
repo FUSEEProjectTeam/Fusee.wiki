@@ -6,7 +6,6 @@ Note that these rules were created some time after the FUSEE project started. St
 contents may already obey to these rules.
 
 ## Coverage
-
 The guidelines in this document cover how to handle the following items
 
  - Namespaces / Class names
@@ -19,8 +18,7 @@ The guidelines in this document cover how to handle the following items
    RenderContextImp for OpenTK/Desktop vs OpenTK/Android)
 
 
-##FUSEE Project Details
-
+## FUSEE Project Details
 FUSEE's goal is to provide a software infrastructure for platform independent 3D realtime 
 applications. Mainly this infrastructure consists of libraries (dlls) providing pre-defined 
 functionality. In some cases FUSEE also contains deliverables like build-tools, plug-ins etc. 
@@ -35,8 +33,7 @@ in web browsers and a modified version of protobuf-net for automatic serializati
 These different technologies all come with a set of requirements 
 which have to be taken into account when designing a project strucure.
 
-## Android / iOS Requirements 
-
+### Android / iOS Requirements 
 To enable C# code to run on Android / iOS, it must be compiled using special project 
 settings. Either C# code is re-used in different projects directly aimed at each 
 platform (desktop, Android, iOS) - so called "shared libraries" - or code is compiled into
@@ -85,8 +82,7 @@ With this in mind, FUSEE C# library projects (.csproj generating a dll) come in 
       e.g. by the platform-specific application (in the future maybe by some dependency injection container).
 
 
-## JSIL requirements
-
+### JSIL requirements
 JSIL can handle most of the code by directly translating it from the dll's IL code to
 javascript, maintaining functionality of most of the standard .NET platform libraries
 (mscorlib, system, ...). This holds particularly for portable libraries, so _Dec-Libs_ as well as 
@@ -105,8 +101,7 @@ members (mostly methods) that need hand-coded javacript implementations are deco
 `[JSExternal]` attribute in the C# source. These libraries can then be accompanied by a hand-coded 
 .js file containing implementations for the  members declared `[JSExternal]`.
 
-## Application Projects
-
+### Application Projects
 In addition to FUSEE Library projects creating dlls, another family of project types exist producing 
 applications for the various platforms supported by FUSEE: Desktop-Apps (exe), Web-Apps (html/js), 
 Android (apk). These projects are platform dependent by nature. Still, applications determined to run
@@ -116,16 +111,12 @@ projects as thin as possible. Ideally, a platform dependent Application contains
 instantiations of the _Imp-Libs_ matching their platform and used by the application. Take a look at the "Simple"
 example to see how a multi-platform application can be set up.    
 
-##Tools
-
+### Tools
 tbd.
 
 
 ## FUSEE Project Conventions
-
-
-## Root Folder structure
-
+### Root Folder structure
 The FUSEE development root folder contains (at least) the following directories
 
  - _bin_: Contains all output. Generated DLLs, EXEs, comment-xml-files and javascript cross-compiled 
@@ -137,7 +128,7 @@ The FUSEE development root folder contains (at least) the following directories
  - _hlp_: Contains help files and documentation.
 
 
-## Contents of the _src_ Folder 
+### Contents of the _src_ Folder 
 The _src_ folder contains individual projects (called ***root projects*** from now on).
 There may be dependencies among these root projects. Actually each root project may be made up
 out of several ***sub projects***, so there are cases where there is no single .csproj file
@@ -156,8 +147,7 @@ FUSEE project. Root projects that can be found directly below _src_ are
  - ...
 
 
-## Project Granularity
-
+### Project Granularity
 To keep the number of projects and files low, there shouldn't be too many _Dec-Lib_ style projects. 
 As a recommendation, there should be only one such project per sub-project below _src_. In addition,
 any _Log-Lib_ style project should only expose zero or one single javascript file containting all the
@@ -167,52 +157,44 @@ Each _Imp-Lib_ project should consist of a self-containing set of functionality 
 point-of-view, can be considered being a component to be switched on or off. 
 
 ## Naming conventions
-
 The decisions listed here were made to offer developers creating new FUSEE sub- or root-projects a set
 of consistent rules. The goal is to keep developers from inventing new naming schemes for each project added
 (or refactored) which will lead to inconsistency over time. Especially the namespace naming rule will bloat
 FUSEE with a very fine granular spate of namespaces, but this drawback is outweighed by a clear and easy-to-obey
 convention keeping a concise project structure even after years of development. 
 
-## Namespaces / Class names / File names
-
+### Namespaces / Class names / File names
 Mainly like in Java - Namespace: project folder name below _src_, starting with Fusee. _src_ is omitted! 
 Each subfolder generates a new namespace. File names and class names: Exceptions to the Java rule may occur.
 Public Enums, Delegates and simple structs, especially if used as parameters or return types, may be declared
 within some "heavyweight" class file.  
 
-## Folders
-
+### Folders
 Each folder resembles a sub-namespace. Strict 1 on 1 correspondence between folder names and namespaces. If
 possible, no sub-folders within projects (as this will generate namespaces). Consider flattening the project or
 creating sub-projects. Keep exceptions to this rule minimal.
 
-## Declaration Libraries must be *Common*
-
+### Declaration Libraries must be *Common*
 Since the number of _Dec-Libs_ should be kept minimal (if possible, only one per sub-project below _src_), these
 _Dec-Libs_ must use the special name "Fusee.<Subproject>._Common_". As the other conventions require, this name is
 used as the name of the project as well as the name of the resulting dll.
 
-## Logic Libraries may be *Core*
-
+### Logic Libraries may be *Core*
 If a sub project below _src_ needs to be separated into declaration, logic and implementation parts (because the
 logic accesses platform-specific functionality), it might be appropriate to centralize common logic into one single
 library. The name of such a general library containing logic should be "core". It might as well be appropriate
 to separate the a sub project below _src_ into more than one logic library. This might be helpful in cases where
 a self-contained set of functionality is likely to be used only in some applications (and *not* in others).
 
-## Project file names
-
+### Project file names
 Project file names contain the complete name dot-separated starting with Fusee (and omitting _src_). Thus a
 project file is exactly the same as the namespace it defines (and where the classes/types it defines reside in).
 
-## Generated dll names
-
+### Generated dll names
 Same as project file name: The project Fusee.SomeNamespace.SomeSubNamespace.csproj will build
 Fusee.SomeNamespace.SomeSubNamespace.dll (and most likely Fusee.SomeNamespace.SomeSubNamespace.xml).
 
-## Implementation variants of _Imp-Libs_ for different platforms
-
+### Implementation variants of _Imp-Libs_ for different platforms
 Generally implementation libraries should reside below some Imp directory and thus both, the project file as well as the built dll file name (and the name space) will contain
 "Imp" in their respective name. Below "Imp" there might be a number of subdirectories
 for the different platforms. Common platform names are
@@ -228,7 +210,6 @@ In these cases further subdirectories (involving sub-namespaces, project names e
 should be introduced.
 
 ## Handwritten js files
-
 Handwritten implementations of _Imp-Libs_ as well as additional external 
 method implementations for  _Log-Libs_  obey to the already mentioned 
 naming rules. In addition to that  external Javascript files that replace single members (methods) 
@@ -237,8 +218,7 @@ should bear the accompanying Dll's full name with the ".Ext.js" extension (`Fuse
 implementing externals per library is recommended. additional javascript libraries containing implementation 
 required by imp-js or ext-js files. 
 
-## Project dependencies
-
+### Project dependencies
 Obviously, as enforced by Visual Studio, portable projects can only reference other portable projects.
 As _Dec-Libs_ and _Log-Libs_ must be portable, this restriction holds for these types of libraries.
 Generally, projects must not reference other projects in lower sub-directories than the referencing
@@ -258,7 +238,6 @@ to projects further up in the directory tree. In addition, the following rules m
 
 
 ## Example File Structure
-
 At the time of writing the following structure seems a good goal to be applied to the current 
 -rather historically grown- project structure. Each entry shows the directeroy level followed
 by the complete namespace/project name/assembly name until that level and finally the type
