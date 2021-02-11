@@ -195,7 +195,7 @@ If we don't set the parameters at all FUSEE will use predefined default values. 
   
 ## 👷 Engine Developer
 
-###Implementation details
+### Implementation details
 
 In order for the camera to work in the expected way, each ``SceneRenderer`` – whether it is a Forward, Deferred or a custom one – needs a pre-rendering pass (one traversal of the scene). This pre-pass is responsible for collecting the ``CameraComponents`` and calculating the view matrix for each one.
 
