@@ -1,5 +1,5 @@
 # Styleguide for Wikipages
-<br/><br/>
+
 ## Headinglevel and Headlines
 The first Headline must be the Title from the Wikipage and should have # as Headinglevel. Other Headline sould have ## as Headinglevel or ### if it is a sub-Healine from the ##. And headlines should not be numbered. 
 
