@@ -1,18 +1,8 @@
-- General Information
-  - [[Overall Project Structure]]
-  - [[Project Management]]
-  - [[Code Documentation Workflow]]
-  - [[Git flow]]
-  - [[Update External Projects]]
-  - [[Editing Website]]
-- Getting FUSEE and getting started
-  - [[Using FUSEE in Visual Studio Code]]
-  - [[Getting Started]] 
+- Using FUSEE
+  - Tutorials
+  - Examples
+-In-Depth Topics
   - [[Input and Input Devices]]
-  - [[FUSEE in different Browsers (locally)]]
-- Building the Engine
-  - [[How FUSEE Builds]]
-- Using FUSEE  
   - The Rendering Pipeline
     - [[Multipass Rendering - quick start guide]]
     - [[Deferred Rendering]]
@@ -26,5 +16,7 @@
   - [[WebAssembly]]
   - Miscellaneous
     - [[Logging]]
-  - FUSEE at HFU
-    - [[Studi Themen]]
+-Developing FUSEE
+  - [[Git flow]]
+  - [[Update External Projects]]
+  - [[Editing Website]]
