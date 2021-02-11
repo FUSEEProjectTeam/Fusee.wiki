@@ -1,3 +1,4 @@
+> ❌ **Outdated**
 # Using FUSEE in Visual Studio Code
 
 ## Your own PC
