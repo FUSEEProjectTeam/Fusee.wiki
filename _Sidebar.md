@@ -1,7 +1,7 @@
 - Using FUSEE
   - Tutorials
   - Examples
--In-Depth Topics
+- In-Depth Topics
   - [[Input and Input Devices]]
   - The Rendering Pipeline
     - [[Multipass Rendering - quick start guide]]
@@ -16,7 +16,7 @@
   - [[WebAssembly]]
   - Miscellaneous
     - [[Logging]]
--Developing FUSEE
+- Developing FUSEE
   - [[Git flow]]
   - [[Update External Projects]]
   - [[Editing Website]]
