@@ -20,3 +20,4 @@
   - [[Git flow]]
   - [[Update External Projects]]
   - [[Editing Website]]
+  - [[Styleguide for Wiki Pages]]
