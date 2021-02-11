@@ -1,5 +1,6 @@
 - Using FUSEE
   - Tutorials
+    - [[Create Assets with Blender]]
   - Examples
 - In-Depth Topics
   - [[Input and Input Devices]]
