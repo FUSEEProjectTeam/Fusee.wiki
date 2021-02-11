@@ -1,3 +1,4 @@
+> ❌ **Outdated**
 # Overall Project Structure
 
 This page describes the rules after that projects within FUSEE should be structured as well as
