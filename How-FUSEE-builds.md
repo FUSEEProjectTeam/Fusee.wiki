@@ -1,3 +1,4 @@
+> ❌ **Outdated**
 # How FUSEE builds
 This page describes how the FUSEE build system works. If you want to understand the build system, either because you 
 want to change it or add to it, or because you want to apply similar techniques in your own project's build, you will 
