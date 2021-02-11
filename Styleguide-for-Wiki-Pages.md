@@ -5,25 +5,25 @@ The first Headline must be the Title from the Wikipage and should have # as Head
 
 
 ## Outdated and Pre-Release content
-The outdated and pre-release content should be marked with "> [emoji] ** [Title] **" at the beginning of the site.
+The outdated and pre-release content should be marked with "> [emoji] ** [Title] **" at the beginning of the site.  
 Examples:
   > ❌ **Outdated**
   
   > ⚠️ **Pre-Release Content**
 
 ## Note content
-Like the outdated and pre-release content it should be marked with "> 💡 ** Note: **".
+Like the outdated and pre-release content it should be marked with "> 💡 ** Note: **".  
 Example:
 > 💡 **Note:** Here is an example for a Note
 
 ## Engine Developer content
-Like the outdated and pre-release content it should be marked with "## 👷 Engine Developer".
+Like the outdated and pre-release content it should be marked with "## 👷 Engine Developer".  
 Example:
 ## 👷 Engine Developer
 
 
 ## Step-by-Step instructions
-If step-by-step instructions are required, these should be done using bullet lists.
+If step-by-step instructions are required, these should be done using bullet lists.  
 Example:
 - Step 1
 - Step 2
@@ -33,7 +33,7 @@ Example:
 Don't create your own table of contents and use the headlines.
 
 ## Code snippets
-If you add code snippets they should start with ```csharp. for other information like Path or Commands it should be `` with the information between the two.
+If you add code snippets they should start with ```csharp. for other information like Path or Commands it should be `` with the information between the two.  
 
 Examples:
 ```csharp
