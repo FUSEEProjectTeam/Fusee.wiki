@@ -61,7 +61,7 @@ simply from (prefix `//`).
 
 The scene now consists of the content of the `.fus` file created in Blender.
 
-! [Blender next to FUSEE](Images/Create-Assets-with-Blender/BlenderFusee.png)
+![Blender next to FUSEE](Images/Create-Assets-with-Blender/BlenderFusee.png)
 
 To better understand how the FUSEE Export AddOn for Blender creates the scene,
 let's look at the contents of the .fus file after loading it in the application.
@@ -74,7 +74,7 @@ let's look at the contents of the .fus file after loading it in the application.
 > ``
 >
 
-[Blender next to FUSEE](Images/Create-Assets-with-Blender/Hierarchies.png)
+![Blender next to FUSEE](Images/Create-Assets-with-Blender/Hierarchies.png)
 
 Here can you see the hierarchies of Fusee and Blender. As you can see they are the same.
 
