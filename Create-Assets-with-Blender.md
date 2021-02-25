@@ -66,14 +66,6 @@ The scene now consists of the content of the `.fus` file created in Blender.
 To better understand how the FUSEE Export AddOn for Blender creates the scene,
 let's look at the contents of the .fus file after loading it in the application.
 
-> #### 👨‍🔧 TODO
->
-> - Sets a breakpoint BEHIND the line in which the model is loaded.
-> `` C #
-> _scene = AssetStorage.Get <SceneContainer> ("CubeCar.fus");
-> ``
->
-
 ![Blender next to FUSEE](Images/Create-Assets-with-Blender/Hierarchies.png)
 
 Here can you see the hierarchies of Fusee and Blender. As you can see they are the same.
