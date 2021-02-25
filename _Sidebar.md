@@ -2,7 +2,6 @@
   - Tutorials
     - [[Create Assets with Blender]]
     - [[Input]]
-    - [[Hierarchy]]
     - [[Picking]]
   - Examples
 - In-Depth Topics
