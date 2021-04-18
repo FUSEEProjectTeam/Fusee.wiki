@@ -2,7 +2,7 @@
 
 ## Tutorial Programm
 
-[Tutorial 1 Assets](Files/Tutorial_1_Assets/Tut1_Assets.zip)
+[Tutorial 1 Assets](https://github.com/FUSEEProjectTeam/Fusee/wiki/Files/Tutorial_1_Assets/Tut1_Assets.zip)
 
 
 ## Requirement: FUSEE export add-on for Blender
@@ -41,23 +41,23 @@ Assets added in this way can then be accessed in a FUSEE application using the m
 In our case, a .fus file always contains an object of the type `SceneContainer`.
 The name of the asset corresponds to the file name (WITH file name extension).
 
-
-- Replaces the call in the `Init` method
-``` C #
- _scene = CreateScene ();
-```
-through
-``` C #
- _scene = AssetStorage.Get <SceneContainer> ("CubeCar.fus");
-```
-If necessary, replace the name "CubeCar.fus" with the name of your own file.
-
-- Since `CreateScene ()` is no longer called, `_baseTransform` is not called either more initialized. Comment on the line for now
-
-``` C #
-// _baseTransform.Rotation = new float3 (0, M.MinAngle (TimeSinceStart), 0);
-```
-simply from (prefix `//`).
+> #### 👨‍🔧 TODO
+> - Replaces the call in the `Init` method
+>   ``` C #
+>   _scene = CreateScene();
+>   ```
+> - through
+>   ``` C #
+>   _scene = AssetStorage.Get<SceneContainer>("CubeCar.fus");
+>   ```
+> - If necessary, replace the name "CubeCar.fus" with the name of your own file.
+>
+> - Since `CreateScene ()` is no longer called, `_baseTransform` is not called either more initialized. Comment on the line for now
+> 
+>   ``` C #
+>   // _baseTransform.Rotation = new float3(0, M.MinAngle (TimeSinceStart), 0);
+>   ```
+> - simply from (prefix `//`).
 
 The scene now consists of the content of the `.fus` file created in Blender.
 
@@ -78,13 +78,13 @@ Since we no longer create the scene in the code itself, we have to define the co
 However, it is easier to identify the objects by their names and after loading them The scene simply looks for the components in the objects whose names we know.
 
 #### Change position / rotation / orientation
-For example, to find transform component of the right rear wheel in the above example scene, it can be searched for in the scene using the following call and saved in the `_rightRearTransform` field:
+For example, to find transform component of the right rear wheel in the above example scene, it can be searched for in the scene using the following call in the `Init` method and saved in the `_rightRearTransform` field:
 
-`` C #
+``` C #
   private Transform _rightRearTransform;
 ...
-  _rightRearTransform = _scene.Children.FindNodes (node ​​=> node.Name == "RightRearWheel") ?. FirstOrDefault () ?. GetTransform ();
-``
+  _rightRearTransform = _scene.Children.FindNodes(node => node.Name == "RightRearWheel")?.FirstOrDefault()?.GetTransform();
+```
 
 The statement put together in one line says something like:
 
@@ -107,7 +107,6 @@ If a material has been assigned to an object in Blender, it has a `SurfaceEffect
 ``` C #
   private SurfaceEffect _rightRearEffect;
 ...
-  _rightRearEffect = _scene.Children.FindNodes (node ​​=> node.Name == "RightRearWheel") ?. FirstOrDefault () ?. GetComponent <SurfaceEffect> ();
-  _rightRearEffect.SurfaceInput.Albedo = (float4) ColorUint.OrangeRed;
-
+  _rightRearEffect = _scene.Children.FindNodes(node => node.Name == "RightRearWheel")?.FirstOrDefault()?.GetComponent<SurfaceEffect>();
+  _rightRearEffect.SurfaceInput.Albedo = (float4)ColorUint.OrangeRed;
 ```

@@ -1,5 +1,6 @@
 - Using FUSEE
   - Tutorials
+    - [[Build Options in Visual Studio]]
     - [[Create Assets with Blender]]
     - [[Input]]
     - [[Picking]]
