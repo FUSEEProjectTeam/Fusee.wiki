@@ -1,8 +1,8 @@
 # Picking
 
-## Tutorial Programm
-
-[Tutorial 3 Picking](https://github.com/FUSEEProjectTeam/Fusee/wiki/Files/Tutorial_3_Picking/Tut3_Picking.zip)
+> #### 📥 
+> 
+> [Tutorial 3 Picking](https://github.com/FUSEEProjectTeam/Fusee/wiki/Files/Tutorial_3_Picking/Tut3_Picking.zip)
 
 A common task in realtime 3D applications is to find out which objects in the 3D scene are located below a certain 2D pixel position on the screen, e.g. where a user has just clicked with the mouse or performed a touch gesture with his finger. FUSEE provides the class 
 [`ScenePicker`](https://github.com/FUSEEProjectTeam/Fusee/blob/develop/src/Engine/Core/ScenePicker.cs#L155) which can be used to accomplish this task.
@@ -24,7 +24,7 @@ This information is stored in the class [`PickResult`](https://github.com/FUSEEP
 
 With this information not only the 3D objects lying under a screen pixel can be identified, these can also be sorted along the z-coordinate, so that e.g. the object lying furthest in front can be found out. In addition, the triangle that was hit can also be identified, as well as the exact position of the "point of impact" can be calculated, in model world or screen coordinates.
 
-> #### 👨🔧 TODO
+> #### 👨‍🔧 TODO
 >
 > - Add the following three fields ("class variables") to the app class:
 > ```C#

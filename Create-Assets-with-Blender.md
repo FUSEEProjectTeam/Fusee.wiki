@@ -1,8 +1,8 @@
 # Tutorial 1 Assets
 
-## Tutorial Programm
-
-[Tutorial 1 Assets](https://github.com/FUSEEProjectTeam/Fusee/wiki/Files/Tutorial_1_Assets/Tut1_Assets.zip)
+> #### 📥 
+> 
+> [Tutorial 1 Assets](https://github.com/FUSEEProjectTeam/Fusee/wiki/Files/Tutorial_1_Assets/Tut1_Assets.zip)
 
 
 ## Requirement: FUSEE export add-on for Blender

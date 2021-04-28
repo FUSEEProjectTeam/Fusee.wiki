@@ -1,8 +1,8 @@
 # Tutorial 2 Input
 
-## Tutorial Programm
-
-[Tutorial 2 Input](https://github.com/FUSEEProjectTeam/Fusee/wiki/Files/Tutorial_2_Input/Tut2_Input.zip)
+> #### 📥 
+> 
+> [Tutorial 2 Input](https://github.com/FUSEEProjectTeam/Fusee/wiki/Files/Tutorial_2_Input/Tut2_Input.zip)
 
 
 Now we want to control the car's wheels interactively. To do this, we have to take user input and convert it into rotations.
