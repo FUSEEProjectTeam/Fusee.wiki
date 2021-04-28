@@ -4,8 +4,6 @@
     - [[Input]]
     - [[Picking]]
   - Examples
-    - [[Labyrinth]]
-    - [[Starkiller]]
 - In-Depth Topics
   - [[Input and Input Devices]]
   - The Rendering Pipeline
