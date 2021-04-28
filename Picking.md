@@ -80,4 +80,4 @@ With this information not only the 3D objects lying under a screen pixel can be 
 > highlight color `(1, 0.4f, 0.4f)`.
 
 Congratulations you have completed the tutorial. Here you can find the finished application with all three functions
-Tutorial Finished](https://github.com/FUSEEProjectTeam/Fusee/wiki/Files/Tutorial_Finished/Tut_Finished.zip)
+[Tutorial Finished](https://github.com/FUSEEProjectTeam/Fusee/wiki/Files/Tut_Finished/Tut_Finished.zip)
