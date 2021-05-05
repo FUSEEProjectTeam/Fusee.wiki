@@ -1,6 +1,6 @@
 # Picking
 
-> #### 📥 
+> 📥 
 > 
 > [Tutorial 3 Picking](https://github.com/FUSEEProjectTeam/Fusee/wiki/Files/Tutorial_3_Picking/Tut3_Picking.zip)
 

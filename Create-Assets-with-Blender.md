@@ -1,6 +1,6 @@
 # Tutorial 1 Assets
 
-> #### 📥 
+> 📥 
 > 
 > [Tutorial 1 Assets](https://github.com/FUSEEProjectTeam/Fusee/wiki/Files/Tutorial_1_Assets/Tut1_Assets.zip)
 

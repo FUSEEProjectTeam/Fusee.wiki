@@ -1,6 +1,6 @@
 # Tutorial 2 Input
 
-> #### 📥 
+> 📥 
 > 
 > [Tutorial 2 Input](https://github.com/FUSEEProjectTeam/Fusee/wiki/Files/Tutorial_2_Input/Tut2_Input.zip)
 
