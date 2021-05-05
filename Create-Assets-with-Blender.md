@@ -36,7 +36,7 @@ Assets added in this way can then be accessed in a FUSEE application using the m
 In our case, a .fus file always contains an object of the type `SceneContainer`.
 The name of the asset corresponds to the file name (WITH file name extension).
 
-> #### 👨‍🔧 TODO
+> 👨‍🔧 **TODO**
 > - Replaces the call in the `Init` method
 >   ``` C #
 >   _scene = CreateScene();

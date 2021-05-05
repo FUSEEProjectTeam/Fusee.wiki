@@ -16,14 +16,20 @@ Like the outdated and pre-release content it should be marked with "> 💡 ** No
 Example:
 > 💡 **Note:** Here is an example for a Note
 
+## TODO content
+Like the above it should be marked with "> 👨‍🔧 ** TODO **".  
+Example:
+> 👨‍🔧  **TODO** 
+> Here is an example for a Note
+
 ## Engine Developer content
 Like the outdated and pre-release content it should be marked with "## 👷 Engine Developer".  
 Example:
 ## 👷 Engine Developer
 
 ## Downloadable files
-If you want to link a file for download, it should be placed in the Files folder in the Wiki, if it is a self-made file. Important is when it's linked it must be as an absolute link. And should marked with "> #### 📥"
-
+If you want to link a file for download, it should be placed in the Files folder in the Wiki, if it is a self-made file. Important is when it's linked it must be as an absolute link. And should marked with "> 📥"
+> 📥
 
 ## Step-by-Step instructions
 If step-by-step instructions are required, these should be done using bullet lists.  

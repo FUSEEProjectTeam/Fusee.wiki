@@ -24,7 +24,7 @@ This information is stored in the class [`PickResult`](https://github.com/FUSEEP
 
 With this information not only the 3D objects lying under a screen pixel can be identified, these can also be sorted along the z-coordinate, so that e.g. the object lying furthest in front can be found out. In addition, the triangle that was hit can also be identified, as well as the exact position of the "point of impact" can be calculated, in model world or screen coordinates.
 
-> #### 👨‍🔧 TODO
+> 👨‍🔧 **TODO**
 >
 > - Add the following three fields ("class variables") to the app class:
 > ```C#
