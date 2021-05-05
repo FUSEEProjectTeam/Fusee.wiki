@@ -5,18 +5,13 @@
 > [Tutorial 1 Assets](https://github.com/FUSEEProjectTeam/Fusee/wiki/Files/Tutorial_1_Assets/Tut1_Assets.zip)
 
 
-## Requirement: FUSEE export add-on for Blender
+## Requirement: FUSEE Blender Add-on for Blender
 
-Hierarchies in FUSEE scene graph format (consisting of nodes and components)
-can be saved and loaded as `.fus` files. To save 3D models created with Blender as .fus files, the FUSEE Export AddOn for Blender must be installed.
-
-
-If Blender has been installed at the default location, the command `fusee install --blender` creates the Blender-Add-On at that location. It then has to be in the list in Blender under Preferences -> Add-Ons
-the add-on should be in `Testing` and is activated with a tick.
+To use the FUSEE Blender Add-on you need to install and enable it for instructions click on the following link [Install FUSEE Blender Add-on](http://fusee3d.org/getting-started/install-fusee.html#installenable-the-fusee-export-add-on-within-blender)
 
 ### Features of the FUSEE exporter
 
-With the FUSEE Export AddOn for Blender, some features that are possible in Blender can be exported as FUSEE content. What exactly these are is described in the [FUSEE Wiki](https://github.com/FUSEEProjectTeam/Fusee/wiki/FUSEE-Exporter-Blender-Add-on#exported-features) - here is a short summary:
+With the FUSEE Blender Add-on for Blender, some features that are possible in Blender can be exported as FUSEE content. What exactly these are is described in the [FUSEE Exporter Blender Add on](FUSEE-Exporter-Blender-Add-on.html) - here is a short summary:
   - Parent-child relationships of Blender objects as hierarchies of `SceneNode` instances.
   - The names of the Blender objects as the `Name` property of the respective` SceneNode` object
   - 3D geometries as `mesh`
@@ -63,7 +58,7 @@ The scene now consists of the content of the `.fus` file created in Blender.
 
 ![Blender next to FUSEE](Images/Create-Assets-with-Blender/BlenderFusee.png)
 
-To better understand how the FUSEE Export AddOn for Blender creates the scene,
+To better understand how the FUSEE Blender Add-on creates the scene,
 let's look at the contents of the .fus file after loading it in the application.
 
 ![Blender next to FUSEE](Images/Create-Assets-with-Blender/Hierarchies.png)

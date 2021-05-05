@@ -12,6 +12,7 @@
   - [[Camera]]
   - Textures
     - [[Texture types and their usage]]
+  -[[FUSEE Exporter Blender Add on]]
   - [[Assets]]  
   - Lighting
     - [[Light and Shadow]]
