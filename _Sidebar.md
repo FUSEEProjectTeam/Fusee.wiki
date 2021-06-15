@@ -4,10 +4,10 @@
     - [[Input]]
     - [[Picking]]
   - Examples
-    -[[Labyrinth]]
-    -[[Starkiller]]
-    -[[Starship]]
-    -[[Robot Arm]]
+    - [[Labyrinth]]
+    - [[Starkiller]]
+    - [[Starship]]
+    - [[Robot Arm]]
 - In-Depth Topics
   - [[Input and Input Devices]]
   - The Rendering Pipeline
