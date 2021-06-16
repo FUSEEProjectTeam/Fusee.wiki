@@ -8,7 +8,7 @@ Auf GitHub
 
 ## Controls
 - AD move the robot to the left or right 
-- WS AD move the robot to the forward or backward
+- WS move the robot to the forward or backward
 - While the left mouse button is pressed and the mouse is moved, you can look around.
 - With a click of the right mouse button you can switch between first person and third person.
 - With E you can see the maze from above, but you can't move during it.
