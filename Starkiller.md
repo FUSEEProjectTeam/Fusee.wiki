@@ -3,7 +3,7 @@ In this example a simple space shooter was programmed. It also uses a normal map
 
 ![Starkiller Image](Images/Examples/Starkiller.png)
 
-Auf GitHub
+On GitHub
 [Starkiller Example](https://github.com/FUSEEProjectTeam/Fusee/tree/develop/Examples/Complete/Starkiller/Core)
 
 ## Controls

@@ -1,9 +1,9 @@
 # Starship
-This example is about an endless car dodging game. The goal is to dodge cars and achieve a high score.The dodging can be done with the help of the controls or special items like invulnerability, a shield, laser and a timeslower. There is also a bonus points item. which get you points directly.
+This example is about an endless car dodging game. The goal is to dodge cars and achieve a high score. The dodging can be done with the help of the controls or special items like invulnerability, a shield, laser and a timeslower. There is also a bonus points item, which give you points directly.
 
 ![Starship Image](Images/Examples/Starship.png)
 
-Auf GitHub
+On GitHub
 [Starship Example](https://github.com/FUSEEProjectTeam/Fusee/tree/develop/Examples/Light/Starship)
 
 ## Controls
