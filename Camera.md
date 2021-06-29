@@ -18,29 +18,7 @@ The cumulated Translation and Rotation values describe the cameras position in w
 
 ### CameraComponent
 
-The CameraComponent consists of the following properties:
-
-| Type        | Name           | Description  |
-| ------------- |-------------| -----|
-| ``bool``      | Active | If set to ``true`` this camera generates a render output. |
-| ``WritableTexture`` | RenderTexture | If this is not ``null`` the output gets rendered into the texture, otherwise to the screen. |
-| ``float4``    | Viewport | The output is rendered to the section of the application window defined by the Viewport values (see [table below](#Viewport)). |
-| ``float2``    | ClippingPlanes | Distance to the near (x value) and far (y value) clipping planes.|
-| ``float``      | Fov | Vertical field of view in radians. |
-| ``ProjectionMethod``  | ProjectionMethod | Sets the projection method. At the moment we can choose between perspective and orthographic. |
-| ``int``      | Layer | If there is more than one CameraComponent in one scene, the rendered output of the camera with a higher layer will be drawn above the output of a camera with a lower layer. |
-| ``float4``      | BackgroundColor | The background color of the render output. |
-| ``bool``      | ClearColor | Is ``true`` per default. If set to ``false``, the color bit won't be cleared before this camera is rendered. Set this to ``false`` if the background color should be transparent. |
-| ``bool``      | ClearDepth | Is ``true`` per default. If set to ``false``, the depth bit won't be cleared before this camera is rendered. |
-| ``CustomCameraUpdate``  | CustomCameraUpdate | Is ``null`` by default. This delegate enables us to add a custom projection method. If we choose to use this delegate we need to provide a method that calculates a projection matrix and outputs a Viewport in percent in the range [0, 100]. Note that this is **optional** but if this delegate is not ``null`` its ``out`` values (Projection matrix and Viewport) will overwrite  the ones calculated from the other camera parameters.|
-
-#### Viewport
-
-The values are given in percent in the range [0, 100].
-
-| ``float4``        | x           | y  | z| w| 
-| ------------- |-------------| -----| -----| -----|
-| | x value of the lower left corner| y value of the lower left corner | width | height |
+To see the properties of the CameraComponent click [here](http://fusee3d.org/api/Fusee.Engine.Core.Scene.Camera.html) to get to the API documentation of the camera.
 
 ## Examples
 
@@ -142,16 +120,8 @@ public override async Task<bool> Init()
 
 ### First Person Camera
 
-To achieve a fps camera we can use ``TransformComponent.FpsView()``. This method will modify the ``Translation`` and ``Rotation`` of the camera according to the parameters we pass.  
-It expects the following parameters:
-
-| Type        | Name           | Description  |
-| ------------- |-------------| -----|
-| ``float``      | angleHorz |  The horizontal rotation angle in radians. Should probably come from Mouse input (``Mouse.XVel``).|
-| ``float``      | angleVert |  The vertical rotation angle in radians. Should probably come from Mouse input (``Mouse.YVel``).|
-| ``float``      | inputWSAxis |  The value we want to translate the camera when pressing the W or S key (``Keyboard.WSAxis``).|
-| ``float``      | inputADAxis |  The value we want to translate the camera when pressing the A or D key (``Keyboard.ADAxis``).|
-| ``float``      | speed |  Changes the speed of the camera movement.|
+To achieve a fps camera we can use ``TransformComponent.FpsView()``. This method will modify the ``Translation`` and ``Rotation`` of the camera according to the parameters we pass. 
+To see the properties of the FpsView click [here](https://fusee3d.org/api/Fusee.Engine.Core.Scene.SceneExtensions.html#Fusee_Engine_Core_Scene_SceneExtensions_FpsView_Fusee_Engine_Core_Scene_Transform_System_Single_System_Single_System_Single_System_Single_System_Single_) to get to the API documentation.
 
 ```C#
 public override void RenderAFrame()
