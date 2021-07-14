@@ -7,7 +7,7 @@
 
 Now we want to control the car's wheels interactively. To do this, we have to take user input and convert it into rotations.
 
-In FUSEE we can access user input from various input devices via the `Input` class. This already has static fields (class variables) for the most common input devices, such as
+In FUSEE we can access user input from various input devices via the [Input](https://fusee3d.org/api/Fusee.Engine.Core.Input.html) class. This already has static fields (class variables) for the most common input devices, such as
 
 - Mouse 
 - Keyboard 
@@ -20,7 +20,7 @@ using static Fusee.Engine.Core.Input;
 at the top of the file we can access the input devices in the code. 
 
 
-The following shows the most important properties that can be read out for the mouse and keyboard input devices. These can be read out in `RenderAFrame ()` and the values ​​returned can be used for the interaction.
+The following shows the most important properties that can be read out for the mouse and keyboard input devices. These can be read out in [RenderAFrame()](https://fusee3d.org/api/Fusee.Engine.Core.RenderCanvas.html#Fusee_Engine_Core_RenderCanvas_RenderAFrame) and the values ​​returned can be used for the interaction.
 
 ### Mouse
 
@@ -46,11 +46,11 @@ Property             | Datatype | Description
 
 With the `... Axis`, game-like control for the arrows and the 'WASD' keys can be implemented via the keyboard, without time-consuming individual queries via" GetKey ". The values of the axes in the interval [-1 ... 1] can be used as speed. The current axis value is also accelerated / decelerated with a certain amount of inertia when the key is changed.
 
-We now want to use the current value of the `WSAxis` to control the rotation of the wheels on the car and simulate the car driving forward. We also want to turn the car with the `ADAxis`
+We now want to use the current value of the [WSAxis](https://fusee3d.org/api/Fusee.Engine.Core.KeyboardDevice.html#Fusee_Engine_Core_KeyboardDevice_WSAxis) to control the rotation of the wheels on the car and simulate the car driving forward. We also want to turn the car with the [ADAxis](https://fusee3d.org/api/Fusee.Engine.Core.KeyboardDevice.html#Fusee_Engine_Core_KeyboardDevice_ADAxis).
 
 > 👨‍🔧 **TODO**
 >
-> - Add the following code to the beginning of the body of `RenderAFrame ()`
+> - Add the following code to the beginning of the body of [RenderAFrame()](https://fusee3d.org/api/Fusee.Engine.Core.RenderCanvas.html#Fusee_Engine_Core_RenderCanvas_RenderAFrame)
 >
 >   ```C#
 >    public override void RenderAFrame()

@@ -43,7 +43,7 @@ Task<T[]> AssetStorage.GetAssetsAsync<T>(IEnumerable<string> ids);
 
 ## Check status of assets
 
-When using the `async/await` pattern, a user usually wants to check if all files the `AssetStorage` should load are present:
+When using the `async/await` pattern, a user usually wants to check if all files the [AssetStorage](https://fusee3d.org/api/Fusee.Base.Core.AssetStorage.html) should load are present:
 
 ```csharp
 bool AssetsStorage.AllAssetsFinishedLoading { get; }
@@ -69,7 +69,7 @@ which returns `true` only upon a successful and complete load.
 
 ## Implementing an asset decoder
 
-For convenience, Fusee already implements the file handling logic for a few selected file types (images, text, fonts, SceneContainer) within the examples. Usually, this is done once per build target (Desktop, Android, etc.) via the creation of an `AssetHandler` in which the information on how to decode and handle a filetype is deposited. All `AssetHandler`s are then registered at a `FileAssetProvider` which itself is registered at the `AssetStorage`,  eventually.
+For convenience, Fusee already implements the file handling logic for a few selected file types (images, text, fonts, SceneContainer) within the examples. Usually, this is done once per build target (Desktop, Android, etc.) via the creation of an [AssetHandler](https://fusee3d.org/api/Fusee.Base.Common.AssetHandler.html in which the information on how to decode and handle a filetype is deposited. All [AssetHandler](https://fusee3d.org/api/Fusee.Base.Common.AssetHandler.htmls are then registered at a [FileAssetProvider](https://fusee3d.org/api/Fusee.Base.Imp.Desktop.FileAssetProvider.html) which itself is registered at the [AssetStorage](https://fusee3d.org/api/Fusee.Base.Core.AssetStorage.html),  eventually.
 The `FileAssetStorage` is platform-specific, too, and provides the logic on how to read a file from the build target's file storage.
 
 A full example could look like this

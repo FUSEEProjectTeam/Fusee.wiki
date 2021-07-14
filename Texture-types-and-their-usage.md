@@ -3,29 +3,29 @@
 ## Overview
 
 At the moment FUSEE supports two types of textures. Standard textures, that offer access to the pixel data and Writable Textures, that don't.  
-The latter are used if we want to render to a texture or a G-Buffer, standard textures are used e. g. in ``ShaderEffects`` as albedo or normal texture.
+The latter are used if we want to render to a texture or a G-Buffer, standard textures are used e. g. in [ShaderEffects](https://fusee3d.org/api/Fusee.Engine.Core.Effects.ShaderEffect.html) as albedo or normal texture.
 
 The following class diagram breaks down the implementation:
 
 ![Class Diagram: Textures](https://raw.githubusercontent.com/wiki/FUSEEProjectTeam/Fusee/Images/Textures/textures.png)
 
-``Textures``, ``WritableTextures`` and ``WritableCubeMaps`` are meant to be used directly in application code.
-Furthermore the associated interfaces ``ITexture``, ``IWritableTexture`` and ``IWritableCubeMap`` -- here marked in green -- serve as their abstraction and allow us to use the texture classes in a cross-platform context.
+[Textures](https://fusee3d.org/api/Fusee.Engine.Core.Texture.html), [WritableTextures](https://fusee3d.org/api/Fusee.Engine.Core.WritableTexture.html) and [WritableCubeMaps](https://fusee3d.org/api/Fusee.Engine.Common.IWritableCubeMap.html) are meant to be used directly in application code.
+Furthermore the associated interfaces [ITexture](https://fusee3d.org/api/Fusee.Engine.Common.ITexture.html), [IWritableTexture](https://fusee3d.org/api/Fusee.Engine.Common.IWritableTexture.html) and [IWritableCubeMap](https://fusee3d.org/api/Fusee.Engine.Common.IWritableCubeMap.html) -- here marked in green -- serve as their abstraction and allow us to use the texture classes in a cross-platform context.
 
 ## Textures
 
 ### Loading
 
-Images can be loaded via the ``AssetStorage``:
+Images can be loaded via the [AssetStorage](https://fusee3d.org/api/Fusee.Base.Core.AssetStorage.html):
 
 ```C#
 var imgData = AssetStorage.Get<ImageData>("someTexture.png");
 var tex = new Texture(imgData);
 ```
 
-The first line creates a object of type ``ImageData``, which carries the payload of the image (the pixel data) and offers ``Blt`` functionality, which is also inherited by the standard ``Texture``. The second wraps it into a texture object.
+The first line creates a object of type [ImageData](https://fusee3d.org/api/Fusee.Base.Core.ImageData.html), which carries the payload of the image (the pixel data) and offers [Blt](https://fusee3d.org/api/Fusee.Base.Core.ImageData.html#Fusee_Base_Core_ImageData_Blt_System_Int32_System_Int32_Fusee_Base_Common_IImageData_System_Int32_System_Int32_System_Int32_System_Int32_) functionality, which is also inherited by the standard [Texture](https://fusee3d.org/api/Fusee.Engine.Core.Texture.html). The second wraps it into a texture object.
 
-Currently the engine supports the following image formats to be loaded by the ``AssetStorage``:
+Currently the engine supports the following image formats to be loaded by the [AssetStorage](https://fusee3d.org/api/Fusee.Base.Core.AssetStorage.html):
 - jpg
 - jpeg
 - png
@@ -34,7 +34,7 @@ Currently the engine supports the following image formats to be loaded by the ``
 ## Writable Textures
 
 They are not meant to be manipulated directly by the user, but can serve as render target, e. g. in multipass rendering. Therefor we do not have access to the actual pixel data here.
-To create a ``WritableTexture`` the class offers a handful of static methods for special types, that make sure the texture is created correctly on the gpu. The types reflect the ones used in the deferred rendering pipeline:
+To create a [WritableTexture](https://fusee3d.org/api/Fusee.Engine.Core.WritableTexture.html) the class offers a handful of static methods for special types, that make sure the texture is created correctly on the gpu. The types reflect the ones used in the deferred rendering pipeline:
 
 - Albedo
 - Position
@@ -43,12 +43,12 @@ To create a ``WritableTexture`` the class offers a handful of static methods for
 - SSAO
 - Depth
 
-If we want to use a ``WritableTexture`` in an arbitrary case, ``CreateAlbedoTex`` may be the safest choice. Alternatively we can call the constructor directly, but we have to pass a set of texture options (see [Texture Options](#Texture-Options))
+If we want to use a [WritableTexture](https://fusee3d.org/api/Fusee.Engine.Core.WritableTexture.html) in an arbitrary case, [CreateAlbedoTex](https://fusee3d.org/api/Fusee.Engine.Core.WritableTexture.html#Fusee_Engine_Core_WritableTexture_CreateAlbedoTex_System_Int32_System_Int32_) may be the safest choice. Alternatively we can call the constructor directly, but we have to pass a set of texture options (see [Texture Options](#Texture-Options))
 
 
 ## Using textures in ShaderEffects
 
-To feed a texture to a ``ShaderEffect`` and use it as a uniform variable in the associated shader code,  we can pass it a ``EffectParameterDeclaration`` to the constructor of the ``ShaderEffect``:
+To feed a texture to a [ShaderEffect](https://fusee3d.org/api/Fusee.Engine.Core.Effects.ShaderEffect.html) and use it as a uniform variable in the associated shader code,  we can pass it a ``EffectParameterDeclaration`` to the constructor of the [ShaderEffect](https://fusee3d.org/api/Fusee.Engine.Core.Effects.ShaderEffect.html):
 
 ```C#
 
@@ -70,7 +70,7 @@ Make sure to set the name of the ``EffectParameterDeclaration`` to the name of t
 
 ## Texture Options
 
-The options of a texture define how it is created and handled on the gpu. The engine offers the following:
+The options of a [texture ](https://fusee3d.org/api/Fusee.Engine.Core.Texture.html) define how it is created and handled on the gpu. The engine offers the following:
 
 | Type | Name             | Function  |
 | ---- |------------------| ----- |

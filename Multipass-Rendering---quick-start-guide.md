@@ -9,7 +9,7 @@ Basic knowledge about the computer graphics pipeline and shader programming.
 Usually we have one `Render`call per frame to draw the scene to the screen. With Multipass Rendering we perform two to _n_ `Render` calls, depending on what we want to achieve. A simple example is a blur effect, applied to our whole render output.  
 To do this we need two passes. The first one does not render to the screen but to a texture. The second one gets this render texture as input, applies the blur and renders to the screen.
 
-In more advanced scenarios like deferred rendering, it will become neccesary to render into a Framebuffer Object, which is represented as a ``RenderTarget`` in FUSEE and is able to store multiple textures. The instructions given here focus on the basics, the usage of ``RenderTargets`` are covered in [[Deferred-Rendering]].
+In more advanced scenarios like deferred rendering, it will become neccesary to render into a Framebuffer Object, which is represented as a [RenderTarget](https://fusee3d.org/api/Fusee.Engine.Core.RenderTarget.html) in FUSEE and is able to store multiple textures. The instructions given here focus on the basics, the usage of [RenderTargets](https://fusee3d.org/api/Fusee.Engine.Core.RenderTarget.html) are covered in [[Deferred-Rendering]].
 
 The following sections describe how to extend a standard Fusee app (for the creation see [[NuGet-Fusee]], in order to render a blurred scene, like it is described above.
 
@@ -87,7 +87,7 @@ As the last step of the initialization we wrap a SceneRenderer around our ``_qua
 
 If all of our additional components are initialized we are ready to render the two passes.
 To create the correct texture on the GPU we need to set the Viewport width and height to the texture resolution we defined above (``_texRes``). The boolean parameter in the Viewport method is called ``renderToScreen``. If we render to a texture we set this to false, to tell the engine it shouldn't adjust the projection matrix. To be able to set the widht and height back to the window size we cache the values first.  
-To render the first pass, all we need to do now is to hand the ``_renderTex`` over to the ``Render`` call in ``RenderAFrame``, to let the engine know we want to render into the texture and not to the screen:
+To render the first pass, all we need to do now is to hand the ``_renderTex`` over to the ``Render`` call in [RenderAFrame](https://fusee3d.org/api/Fusee.Engine.Core.RenderCanvas.html#Fusee_Engine_Core_RenderCanvas_RenderAFrame)`, to let the engine know we want to render into the texture and not to the screen:
 ```C#
 var width = Width;
 var height = Height;
