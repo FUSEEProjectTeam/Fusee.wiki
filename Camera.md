@@ -120,7 +120,7 @@ public override void Init()
 ### First Person Camera
 
 To achieve a fps camera we can use [Transform.FpsView()](https://fusee3d.org/api/Fusee.Engine.Core.Scene.SceneExtensions.html#Fusee_Engine_Core_Scene_SceneExtensions_FpsView_Fusee_Engine_Core_Scene_Transform_System_Single_System_Single_System_Single_System_Single_System_Single_). This method will modify the ``Translation`` and ``Rotation`` of the camera according to the parameters we pass. 
-To see the properties of the FpsView click [here](https://fusee3d.org/api/Fusee.Engine.Core.Scene.SceneExtensions.html#Fusee_Engine_Core_Scene_SceneExtensions_FpsView_Fusee_Engine_Core_Scene_Transform_System_Single_System_Single_System_Single_System_Single_System_Single_) to get to the API documentation.
+To see the properties of the [FpsView] (https://fusee3d.org/api/Fusee.Engine.Core.Scene.SceneExtensions.html#Fusee_Engine_Core_Scene_SceneExtensions_FpsView_Fusee_Engine_Core_Scene_Transform_System_Single_System_Single_System_Single_System_Single_System_Single_) go to the API documentation.
 
 ```C#
 public override void RenderAFrame()

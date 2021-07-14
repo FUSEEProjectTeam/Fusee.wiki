@@ -37,7 +37,7 @@ In our case, a .fus file always contains an object of the type [SceneContainer](
 The name of the asset corresponds to the file name (WITH file name extension).
 
 > 👨‍🔧 **TODO**
-> - Replaces the call in the [Init()](https://fusee3d.org/api/Fusee.Engine.Core.RenderCanvas.html#Fusee_Engine_Core_RenderCanvas_Init) method
+> - Replaces the call in the `Init()` method
 >   ``` C #
 >   _scene = CreateScene();
 >   ```
