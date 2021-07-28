@@ -48,25 +48,25 @@ If we want to use a [WritableTexture](https://fusee3d.org/api/Fusee.Engine.Core.
 
 ## Using textures in ShaderEffects
 
-To feed a texture to a [ShaderEffect](https://fusee3d.org/api/Fusee.Engine.Core.Effects.ShaderEffect.html) and use it as a uniform variable in the associated shader code,  we can pass it a ``EffectParameterDeclaration`` to the constructor of the [ShaderEffect](https://fusee3d.org/api/Fusee.Engine.Core.Effects.ShaderEffect.html):
+To feed a texture to a [ShaderEffect](https://fusee3d.org/api/Fusee.Engine.Core.Effects.ShaderEffect.html) and use it as a uniform variable in the associated shader code,  we can pass it a [EffectParameterDeclaration](https://fusee3d.org/api/Fusee.Engine.Core.Effects.FxParamDeclaration-1.html) to the constructor of the [ShaderEffect](https://fusee3d.org/api/Fusee.Engine.Core.Effects.ShaderEffect.html):
 
 ```C#
 
-var effectParams = new EffectParameterDeclaration[]
+var effectParams = new IFxParamDeclaration[]
 {
-    new EffectParameterDeclaration
+    new FxParamDeclaration<Texture>
     {
-        Name = "DiffuseTexture",
+        Name = UniformNameDeclarations.AlbedoTexture,
         Value = tex
     },
 
     [...]
 }
 
-var effect = new ShaderEffect(effectPassDeclarations, effectParams);
+var effect = new ShaderEffect(fxPassDeclaration, effectParams);
 
 ```
-Make sure to set the name of the ``EffectParameterDeclaration`` to the name of the uniform variable.
+Make sure to set the name of the [EffectParameterDeclaration](https://fusee3d.org/api/Fusee.Engine.Core.Effects.FxParamDeclaration-1.html) to the name of the uniform variable.
 
 ## Texture Options
 

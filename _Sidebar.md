@@ -13,6 +13,7 @@
   - The Rendering Pipeline
     - [[Multipass Rendering - quick start guide]]
     - [[Deferred Rendering]]
+  - [[Render Layer]]
   - [[Camera]]
   - Textures
     - [[Texture types and their usage]]
