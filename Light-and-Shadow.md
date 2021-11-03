@@ -2,7 +2,7 @@
 
 ## Types
 
-In FUSEE we are capable to place various light sources in the scene by using [LightComponent](https://fusee3d.org/api/Fusee.Engine.Core.Scene.Light.html). They should be one of the [LightTypes](https://fusee3d.org/api/Fusee.Base.Common.LightType.html.
+In FUSEE we are capable to place various light sources in the scene by using [LightComponent](https://fusee3d.org/api/Fusee.Engine.Core.Scene.Light.html). They should be one of the [LightTypes](https://fusee3d.org/api/Fusee.Base.Common.LightType.html).
 
 ### Universal properties
 
