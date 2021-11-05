@@ -19,14 +19,14 @@ The following sections are focused on how to setup and use deferred Rendering in
 Every FUSEE Application is able to render deferred by just using a [SceneRendererDeferred](https://fusee3d.org/api/Fusee.Engine.Core.SceneRendererDeferred.html) instead of a [SceneRendererForward](https://fusee3d.org/api/Fusee.Engine.Core.SceneRendererForward.html) and that's just it. The G-Buffer used in this scene renderer is composed as follows (geometric information is stored in screen space):
 
 Geometric information
-* Position  (x, y, z, w)    
+* Position  (x, y, z, shading model)    
 * Normal    (x, y, z)
 
 Note that we need to store the geometric information in a texture that can store negative values. When using OpenGL we can use the data type float to achieve this.
 
 Material information
 * Albedo    (r, g, b)
-* Specular  (strength, shininess)
+* Specular  (shading model dependent)
 
 Depth information
 * Depth     (d)
