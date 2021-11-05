@@ -49,11 +49,12 @@ A [RenderTarget]([RenderTarget](https://fusee3d.org/api/Fusee.Engine.Core.Render
 
 ```glsl
 
-layout (location = 0) out vec4 PositionTexture;
-layout (location = 1) out vec4 NormalTexture;
-layout (location = 2) out vec4 AlbedoTexture;
-layout (location = 3) out vec4 SpecularTexture;
-layout (location = 4) out vec4 DepthTexture;
+layout (location = 0) out vec4 Position;
+layout (location = 1) out vec4 Albedo;
+layout (location = 2) out vec4 Normal;
+layout (location = 3) out vec4 Depth;
+layout (location = 4) out vec4 Specular;
+layout (location = 5) out vec4 Emission;
 
 ```
 
