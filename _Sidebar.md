@@ -19,8 +19,9 @@
     - [[Texture types and their usage]]
   - [[FUSEE Exporter Blender Add on]]
   - [[Assets]]  
-  - Lighting
+  - Lighting & Materials
     - [[Light and Shadow]]
+    - [[SurfaceEffects]]
   - [[Serialization and protobuf-net]]
   - [[WebAssembly]]
   - Miscellaneous
