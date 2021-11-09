@@ -244,4 +244,33 @@ void main()
 
 > 💡 **Note:** If no custom _Shader Shards_ are given to the constructor of the ``SurfaceEffect`` FUSEE will determine standard ones that only transfer the given values into the shaders ``main`` method, as we can see in the code above.
 
+## 👷 Engine Developer
 
+### Notes on how to write a new SurfaceEffect
+
+- Always derive from ``SurfaceEffectBase`` (or its subclasses).
+
+- If you want to add uniforms directly to it do it as a property and use the appropriate Attributes, for example:
+
+```C#
+//Example of how to add a uniform to a custom SurfaceEffect
+
+[FxShader(ShaderCategory.Fragment)]
+[FxShard(ShardCategory.Uniform)]
+public int ColorMode
+{
+    get { return _colorMode; }
+    set
+    {
+        _colorMode = value;
+        SetFxParam(nameof(ColorMode), _colorMode);
+    }
+}
+private int _colorMode;
+
+```
+> ⚠️ **Caution:** You __need__ to call ```SetFxParam``` in the setter to ensure the value is passed form the C# code to the shader.
+
+- If you want to insert custom shader code, think about whether it can be done inside the ``ChangeSurf`` methods (injected via _Shader Shards_). If this isn't possible refer to the files in the ``Fusee.Engine.Core.ShaderShards`` namespace to get an idea on how to add shader code. 
+
+- __Make sure the surface effect can be used with forward and deferred rendering__.
