@@ -44,7 +44,7 @@ _scene.Children[0].Components[1] = _surfFx;
 ```
 This will yield in a red object with a specular highlight.  
 
-Where the input that _DiffuseSpecular_ method expects are relatively self-explanatory, even without in-depth knowledge of different shading approaches, _BRDF_ (short for bidirectional reflectance distribution function) provides a more complicated but on the other hand more physically correct way to shade objects.
+The input that _DiffuseSpecular_ method expects is relatively self-explanatory, even without in-depth knowledge of different shading approaches. This may not be the case for _BRDF_ (short for bidirectional reflectance distribution function) methods, but they do provide a more physically correct way to shade objects.
 With those methods we can create ``SurfaceEffects`` that are capable of simulating a wide range of real-world materials with a single Shader - simply by adjusting the different ``uniform`` variables.
 Examples can be seen in the picture below. You can find further information regarding BRDF Materials here: [_learnopengl/PBR/Theory_](https://learnopengl.com/PBR/Theory).
 
