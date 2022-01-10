@@ -14,7 +14,7 @@ FUSEE cannot handle Blender's system of storing the parent's inverse matrix at t
 
 ### Geometry
 
-Blender's capabilities of representing 3D geometry is much richer than FUSEE's. In general, only Blender Mesh Objects will exported resulting in FUSEE geometry. To export as much of the geometry's visual impression within the FUSEE file format's  limited capabilities, the Blender exporter automatically takes the following actions
+Blender's capabilities of representing 3D geometry is much richer than FUSEE's. In general, only Blender Mesh Objects will be exported resulting in FUSEE geometry. To export as much of the geometry's visual impression within the FUSEE file format's  limited capabilities, the Blender exporter automatically takes the following actions
 
 1. Re-calculate all normal directions to make them face to the object's outside
 2. Apply Modifiers such as Multiresolution, Subdivision Surface, Mirror or Edge Split 
