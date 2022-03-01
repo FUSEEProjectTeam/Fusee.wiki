@@ -1,5 +1,5 @@
 # Render Layer
-The [Render Layer](https://fusee3d.org/api/Fusee.Engine.Core.Scene.RenderLayer.html) is used to render different Camaras on different layers. This way you can add a kind of minimap for example.
+The [RenderLayer](https://fusee3d.org/api/Fusee.Engine.Core.Scene.RenderLayer.html) component is used control the visibility of object when rendered with different [Cameras](https://fusee3d.org/api/Fusee.Engine.Core.Scene.Camera.html). This feature can be used in various situations, e. g. to implement an overview map using an individual camera rendering different objects than the camera used to render the 3D main view.
 
 ## Using Render Layer
 
@@ -9,6 +9,10 @@ The camera itself also needs to specify which Render Layer it should use. This c
 
 ## Example
 ```C#
+    // This example builds two rockets rendered by 2 cameras.
+    // - The left camera is on RenderLayers.Layer01 the right is on RenderLayers.Layer02.
+    // - The left rocket is on RenderLayers.Layer01 => only rendered by the left camera.
+    // - The right rocket is on RenderLayers.Layer02 => only rendered by the right camera.
       public override void Init()
         {
             _scene = new SceneContainer();

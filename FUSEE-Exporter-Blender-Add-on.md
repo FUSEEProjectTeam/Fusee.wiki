@@ -60,7 +60,30 @@ Currently the exporter only support textures as Image Texture nodes connected to
 A Blender mesh referencing more than one material will be split up into a as many FUSEE nodes as there are materials referenced from the mesh geometry. All of these FUSEE nodes belonging to a single original Blender Mesh are sub-grouped under a FUSEE node with the same name as the original Mesh object. The geometry part belonging to a single material is possibly further subdivided if the part will generate more than 65K vertices on export (see [Huge Meshes](#Huge-Meshes)).
 
 
+### Animation
+Currently only simple NLA animations are exportable. This means changing the location, scale and rotation. These are then written into the fus file. At the moment an animation cannot be played or stopped manually. If an animation exists it will be played directly.
+
+> 💡 **Note:** Scaling is only exported if you don't check the Do Apply Scaling box when exporting.
+
 ## 👷 Developer Information
+
+### Simple NLA-Animation Exporter for Blender
+#### The animation system has the following classes:
+Blender Level:
+- FusAnimation
+- FusAnimationChannel
+- FusAnimationKeyBase and children
+
+FUSEE level:
+- Animation
+- FusSceneConverter
+- SceneRendererForward
+
+#### The Blenderexporter
+In Blender there are NLA strips these are strips with individual tracks. These in turn have individual channels. For example, an NLA strip has a location and scale track, which in turn consist of the X,Y and Z channel. The BlenderExporter checks if there are one or more NLA-Strips in the Blender file. If this is the case, empty temporary lists are created for the individual tracks. These are filled with the existing tracks. If there is a track that is not used, this list is simply deleted. The reading must be done so that you can change the values in these without changing anything in Blender. When these are filled, it is checked if you have all channels. It can be possible that a location track only has the channels X and Y but not Z. If this is the case, a new Z channel is created. It is the same if another channel or several channels are missing. Now that all channels have been created for the existing tracks, the keyframes can be compared, and if there are differences, the missing ones are created. When they are created, they are stored in another temporary list. This is done so that they can be deleted again afterwards, so that nothing changes in the Blender file and everything is the same as before exporting. Finally, this data is written to the Fus file. 
+
+#### In FUSEE
+When a .fus file with animations is loaded into FUSEE it is processed using the FusSceneConverter. When it gets to the FusAnimation component, a high-level animation component is created. This component has a single variable and that is a Xirkit animation component. In the FusSceneConverter this Xirkit animation component is filled with the data from the FusAnimation. Finally, the SceneRendererForward class has a VisitMethod method that plays the animation. 
 
 ### Overall Structure
 
