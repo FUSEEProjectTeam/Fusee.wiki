@@ -1,5 +1,3 @@
-  > ⚠️ **Pre-Release Content**  
-
 # Blazor/WebAssembly
 
 ## Introduction
