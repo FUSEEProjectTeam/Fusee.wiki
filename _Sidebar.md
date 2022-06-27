@@ -23,7 +23,7 @@
     - [[Light and Shadow]]
     - [[SurfaceEffects]]
   - [[Serialization and protobuf-net]]
-  - [[WebAssembly|Blazor/WebAssembly]]
+  - [[Blazor/WebAssembly|WebAssembly]]
   - Miscellaneous
     - [[Logging]]
 - Developing FUSEE
