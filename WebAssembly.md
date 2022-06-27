@@ -1,6 +1,6 @@
   > ⚠️ **Pre-Release Content**  
 
-# WebAssembly
+# Blazor/WebAssembly
 
 ## Introduction
 
