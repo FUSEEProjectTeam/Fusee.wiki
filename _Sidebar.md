@@ -23,6 +23,7 @@
     - [[Light and Shadow]]
     - [[SurfaceEffects]]
   - [[Serialization and protobuf-net]]
+  - [[ImGui]]
   - [[Blazor/WebAssembly|WebAssembly]]
   - Miscellaneous
     - [[Logging]]
