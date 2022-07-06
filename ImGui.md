@@ -351,6 +351,19 @@ private bool _buttonClickedState;
 private int _comboSelectionIdx = 2; // set "Item3" as default
 ```
 
+### File picking
+
+For a file selection one can use the rather wonky and undocumented `Fusee.ImGuiDesktop.Templates.ImGuiFileDialog`. However, if the platform is windows and runtime and size is no issue, add `<UseWpf>true</UseWpf>` to your project file. 
+This enables `WPF` and one can use the simple `OpenFileDialog` inside an `ImGui` project:
+
+```csharp
+// Todo: pin to *.txt extension, add all checks, etc.
+OpenFileDialog openFileDialog = new();
+    // example code, do not call this construct every frame!
+    if(openFileDialog.ShowDialog())
+        ImGui.TextWrapped(File.ReadAllText(openFileDialog.FileName)); 
+```
+
 ### `MultisampleTexture` for smooth borders
 
 Besides the usual `WritableTexture` a user can utilize the class `WritableMultisampleTexture` which enables anti aliasing for the texture rendering and generates smooth edges.
