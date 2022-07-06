@@ -6,6 +6,21 @@ Fusee implements `Dear ImGui.NET` via NuGet.
 
 > :warning: Currently only `Desktop` is supported. 
 
+For a documentation and/or examples of `Dear ImGui` visit: 
+
+- `General documentation/intro`: https://github.com/ocornut/imgui#readme
+- `Dear ImGui Wiki`: https://github.com/ocornut/imgui/wiki
+- `Dear ImGui FAQ`: https://github.com/ocornut/imgui/blob/master/docs/FAQ.md
+- `Intermediate Mode paradigm`: https://github.com/ocornut/imgui/wiki/About-the-IMGUI-paradigm
+- `Using Begin() and BeginChild()`: https://github.com/ocornut/imgui/wiki/Tips#using-beginbeginchild
+- `CPP demo application`: https://github.com/ocornut/imgui/blob/master/imgui_demo.cpp
+- `Simple example inside this readme`: [Simple example](#simple-example)
+
+
+Note: `Dear ImGui` is written in and for C++. However, due to the direct translation of `ImGui.NET` all functions can be called with the exact naming as the C++ examples/code snippets. Replace all `ImGui::` namespace calls with `ImGui.` static class calls. All enum calls to `ImGuiStyleVar_...` with `ImGuiStyleVar.` enums, etc. For the data types, replace `ImGui::Vec2` et al. with `System.Numerics.Vector2/3/4/<T>`. 
+
+Another very good resource for learning is `Dear ImGui`'s GitHub issue tracker: https://github.com/ocornut/imgui/issues
+
 ## Usage
 
 i) Generate a new `Desktop` project. Replace the `RenderCanvasImp` and `InputDriverImp` with the `ImGui` flavored onces:
@@ -235,6 +250,100 @@ This looks and feels like an "usual" `Fusee` application with the exception, tha
     }
 ```
 
+### Simple example
+
+How to start.
+
+`ImGui` works like a state machine: "Push and pop settings, generate commands and execute them, draw inside a window until the window is finished, etc.".
+
+```csharp
+ void Render()
+{
+    // ImGui needs to have at least one window / panel in which elements can be renderer
+    // When no window is present, a default Debug window is being created
+    // in this example we generate a new window with ImGui.Begin()
+    // The way to specify a window size is by setting the size beforehand
+
+    // Set size of the next window
+    ImGui.SetNextWindowSize(new Vector2(200, 200));
+
+    // Generate a new window, title is "Title"
+    ImGui.Begin("Title");
+
+    // everything that follows is drawn in this window
+
+    // Generate an input field which expects an int value
+    // The value is being passed and updated via a reference to the actual value
+    // Therefore, do not generate any variables inside the main loop, as they are being overwritten every frame
+    // and we can't use them. Just generate a private attribute "_myIntValue" inside your class.
+    // The initial value is also the initial default value. This is important for e. g. a selection dropdown menu.
+    // ImGui references the index inside an array. The initial value inside the index specifies the default selected menu item
+    ImGui.InputInt("Enter an int here", ref _myIntValue);
+
+    // Generate a new Button
+    // If the button is being clicked the method returns true for a single frame.
+    // Therefore, if this button shouldn't trigger a one time action but a state, one needs to set all state variables by themselves
+    if(ImGui.Button("Click me!"))
+    {
+        Console.WriteLine("Someone clicked me!");
+        _buttonClickedState = !_buttonClickedState;
+    }
+
+    // For any style changes for any element one has to use the built in stack
+    // Push changes to it, pop styles from it, if not longer needed
+
+    // Color all following text elements red
+    ImGui.PushStyleColor(ImGuiCol.Text, new Vector4(1, 0, 0, 1).ToUintColor());
+
+    ImGui.Text("Red text");
+
+    // Stop coloring text elements
+    // The parameter defines how many elements are being popped
+    // Do not pop more than available -> exception
+    ImGui.PopStyleColor(1);
+
+    // Same as style color. However be careful, the PushStyleVar methods accepts an "object" as the second parameter
+    // WindowRounding for example expects a float value. Other ImGuiStyleVars expect a Vector2, an array or something else.
+    // If one pushes the wrong datatype the best outcome is no visible changes, the worst is an exception while setting or, worse, after popping
+    ImGui.PushStyleVar(ImGuiStyleVar.WindowRounding, 2f);
+
+    ImGui.PopStyleVar();
+
+    // For placing elements on the same line, use SameLine()
+    // One can pass a x-offset to this method for spacing between the elements
+    ImGui.Text("This text is ");
+    ImGui.SameLine();
+    ImGui.Text("besides this text");
+
+    // Add a new line
+    ImGui.NewLine();
+
+     // This is dropdown selection, the default value is specified by the default value of the index ref variable (as described above)
+    // After user input one needs to process the index which is best be done by using the new switch-case syntax
+    // Method parameters are as follows: Name, index, array with values which can be selected, size of array (needed because of cpp invocation)
+    ImGui.Combo("Combo Selection Box", ref _comboSelectionIdx, new string[] { "Item1", "Item2", "Item3" }, 3);
+
+    // just an example, no production code ;)
+    var selectedString = _comboSelectionIdx switch
+    {
+        0 => "Item1",
+        1 => "Item2",
+        2 => "Item2",
+        _ => "<null>",
+    };
+
+    ImGui.Text("EOF");
+
+    // Finish current window
+    ImGui.End();
+}
+
+// variables used inside Render()
+private int _myIntValue;
+private bool _buttonClickedState;
+
+```
+
 ### `MultisampleTexture` for smooth borders
 
 Besides the usual `WritableTexture` a user can utilize the class `WritableMultisampleTexture` which enables anti aliasing for the texture rendering and generates smooth edges.
@@ -291,6 +400,13 @@ public void RenderAFrame()
     ImGui.End();
 }            
 ```
+
+### Changing font
+
+Currently there is no easy way to change the font. It is set inside the class `Fusee.ImGuiDesktop.ImGuiRenderCanvasImp` from the `DoInit()` method. Change the path to the desired font and font size there.
+
+ To use two or more fonts one currently has to combine them. For a documentation visit: https://github.com/ocornut/imgui/blob/master/docs/FONTS.md#font-loading-instructions 
+
 
 ## 👷 Engine Developer
 
