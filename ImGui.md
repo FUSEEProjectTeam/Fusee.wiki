@@ -1,5 +1,25 @@
 # Fusee's Dear ImGui implementation
 
+Table of Contents
+=================
+
+* [Introduction](#introduction)
+* [Usage](#usage)
+    * [Example code](#example-code)
+        * [ImGuiCore](#imguicore)
+        * [FuseeControl](#fuseecontrol)
+    * [Simple example](#simple-example)
+    * [File picking](#file-picking)
+    * [MultisampleTexture for smooth borders](#multisampletexture-for-smooth-borders)
+    * [Multiple cameras/viewport](#multiple-camerasviewport)
+    * [Image rendering](#image-rendering)
+    * [Changing font](#changing-font)
+* [Engine Developer](#-engine-developer)
+    * [Short implementation overview](#short-implementation-overview)
+    * [On the usage of [assembly: InternalsVisibleTo("OtherAssembly")]](#on-the-usage-of-assembly-internalsvisibletootherassembly)
+        * [Changes inside FuseeControlToTexture.cs](#changes-inside-fuseecontroltotexturecs)
+        * [Added [assembly: InternalsVisibleTo("Fusee.ImGuiDesktop")] at these places](#added-assembly-internalsvisibletofuseeimguidesktop-at-these-places)
+
 ## Introduction
 
 Fusee implements `Dear ImGui.NET` via NuGet.
