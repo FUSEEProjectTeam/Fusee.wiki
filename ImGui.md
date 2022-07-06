@@ -55,15 +55,7 @@ ii) Generate a `Core` file and a `FuseeControl`
 
 Generate a new `RenderCanvas` `ImGuiCore` file. This is our main render loop. Within this class the `ImGui` is being rendered. The `Fusee` window however, is being rendered to a `WritableTexture` and displayed as an image inside an `ImGui.Image()`. This is achieved by generating another class which inherits from `ImGuiDesktop.Templates.FuseeControlToTexture` and implements a render loop that renders to a texture and returns the `IntPtr` from this texture for usage with `ImGui.Image()`. The render loop inside this `FuseeControl` is triggered from the `ImGuiCore` file (see diagram and example code below). __Attention:__ one must override the `Resize()` method in `ImGuiCore` and pass the changed width and height values to the `FuseeControl`. Otherwise the window isn't resized properly after rendering everything inside `FuseeControl`!
 
-```mermaid
-graph TD
-    A[RenderCanvas]
-    C[ImGuiDesktop.Templates.FuseeControlToTexture]
-    D[FuseeControl - Renders Fusee to Texture] -->|Returns IntPtr to Texture| B
-    A -->|Parent of| B
-    C -->|Parent of| D
-    B[ImGuiCore - Renders ImGui] -->|Updates methods of| D
-```
+![grafik](https://user-images.githubusercontent.com/4386896/177519526-c7d7531f-0848-43c4-9db3-7940a7e01897.png)
 
 ### Example code
 
