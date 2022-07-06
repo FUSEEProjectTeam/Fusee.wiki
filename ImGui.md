@@ -341,7 +341,7 @@ How to start.
 // variables used inside Render()
 private int _myIntValue;
 private bool _buttonClickedState;
-
+private int _comboSelectionIdx = 2; // set "Item3" as default
 ```
 
 ### `MultisampleTexture` for smooth borders
