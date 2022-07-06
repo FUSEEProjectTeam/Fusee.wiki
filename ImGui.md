@@ -318,7 +318,7 @@ How to start.
     // Add a new line
     ImGui.NewLine();
 
-     // This is dropdown selection, the default value is specified by the default value of the index ref variable (as described above)
+    // This is dropdown selection, the default value is specified by the default value of the index ref variable (as described above)
     // After user input one needs to process the index which is best be done by using the new switch-case syntax
     // Method parameters are as follows: Name, index, array with values which can be selected, size of array (needed because of cpp invocation)
     ImGui.Combo("Combo Selection Box", ref _comboSelectionIdx, new string[] { "Item1", "Item2", "Item3" }, 3);
@@ -333,6 +333,13 @@ How to start.
     };
 
     ImGui.Text("EOF");
+
+    // For raw geometric figures use the following method
+
+    // Add a filled circle with radius 2 and pink color to the current window only.
+    // There also exist methods for foreground, background, ... -drawing via GetForegroundDrawList(), etc.
+    var windowPos = ImGui.GetWindowPos();
+    ImGui.GetWindowDrawList().AddCircleFilled(windowPos, 2, new Vector4(1, 0, 1, 1).ToUintColor());
 
     // Finish current window
     ImGui.End();
