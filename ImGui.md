@@ -412,6 +412,8 @@ Unfortunately `Fusee`'s `ImGui` implementation is unable to work directly with o
 // Inside ImGuiControl.cs
 
 private ExposedTexture _imageTexture;
+private static Vector2 _imgUv1 = new(0, 1);
+private static Vector2 _imgUv2 = new(1, 0);
 
 public async void Load()
 {
@@ -427,7 +429,8 @@ public void RenderAFrame()
     ImGui.Begin("WindowWithImage");
                 
     var hndl = ((TextureHandle)_imageTexture.TextureHandle).TexHandle;
-    ImGui.Image(new IntPtr(hndl), new Vector2(_imageTexture.Width, _imageTexture.Height));
+    //Note: by default images will be upside down. Pass uv coodinates to fix this. 
+    ImGui.Image(new IntPtr(hndl), new Vector2(_imageTexture.Width, _imageTexture.Height), _imgUv1 , _imgUv2);
 
     ImGui.End();
 }            
