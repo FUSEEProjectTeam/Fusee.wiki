@@ -33,7 +33,7 @@ Currently the engine supports the following image formats to be loaded by the [A
 
 ## Writable Textures
 
-They are not meant to be manipulated directly by the user, but can serve as render target, e. g. in multipass rendering. Therefor we do not have access to the actual pixel data here.
+They are not meant to be manipulated directly by the user, but can serve as render target, e. g. in multipass rendering. Therefore we do not have access to the actual pixel data here.
 To create a [WritableTexture](https://fusee3d.org/api/Fusee.Engine.Core.WritableTexture.html) the class offers a handful of static methods for special types, that make sure the texture is created correctly on the gpu. The types reflect the ones used in the deferred rendering pipeline:
 
 - Albedo
